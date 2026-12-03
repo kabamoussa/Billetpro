@@ -42,7 +42,7 @@
   <script>window.BILLETPRO_API_URL = "https://billetpro-backend-production.up.railway.app";</script>
   <script defer>
 (() => {
-  const API = String(window.BILLETPRO_API_URL || '').replace(/\/$/, '');
+  const API = String(window.BILLETPRO_API_URL || 'https://billetpro-backend-production.up.railway.app').replace(/\/$/, '');
   const $ = (s, root=document) => root.querySelector(s);
   const $$ = (s, root=document) => [...root.querySelectorAll(s)];
   const safeStoredUser = (() => { try { return JSON.parse(localStorage.getItem('bp_user') || 'null'); } catch (_) { localStorage.removeItem('bp_user'); return null; } })();
