@@ -109,7 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
       toast(mode==='register'?'Compte créé et connecté. Aucun e-mail de confirmation n’est requis.':'Connexion réussie.');
       await openAccount('orders');
     }catch(err){message.textContent=err.message||'Impossible de joindre le serveur. Vérifiez votre connexion.';}
-    finally{submit.disabled=false;setAuthMode(state.authMode);}
+    finally{submit.disabled=false;submit.textContent=state.authMode==='register'?'Créer mon compte →':'Se connecter →';}
   }
   async function openEvent(id){const event=state.events.find(e=>e.id===id);if(!event)return;const types=event.ticketTypes||[];$('#eventDetail').innerHTML=`<div class="event-detail-image" style="background-image:url('${esc(event.imageUrl||'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1000&q=80')}')"></div><div class="event-date">${esc(date(event.eventDate))} · ${esc(event.venue||'Lieu à confirmer')}</div><h2 class="event-detail-title">${esc(event.title)}</h2><p class="event-detail-description">${esc(event.description||'Les informations détaillées de cet événement seront communiquées par l’organisateur.')}</p><h3>Choisissez votre billet</h3>${types.length?types.map(t=>`<div class="ticket-choice"><span><strong>${esc(t.name)}</strong><br>${money(t.priceGnf)} · ${Math.max(0,Number(t.quantity)-Number(t.sold||0)-Number(t.reserved||0))} disponible(s)</span><button data-buy="${esc(t.id)}" data-event-id="${esc(event.id)}">Réserver</button></div>`).join(''):'<p>Les catégories de billets ne sont pas encore disponibles.</p>'}`;
     $('[data-buy]',$('#eventDetail')).forEach(b=>b.addEventListener('click',()=>createOrder(b.dataset.buy,b.dataset.eventId)));$('#eventDialog').showModal();}
