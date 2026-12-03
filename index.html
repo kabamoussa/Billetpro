@@ -36,7 +36,28 @@
     grid.innerHTML=list.map((e,i)=>{const types=e.ticketTypes||[];const min=types.length?Math.min(...types.map(t=>Number(t.priceGnf||0))):null;return `<article class="event-card"><div class="event-image" style="background-image:linear-gradient(0deg,#1118,transparent 55%),url('${esc(e.imageUrl||'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75')}')"><span class="event-category">${esc(e.category||'Événement')}</span></div><div class="event-body"><div class="event-date">${esc(date(e.eventDate))}</div><h3 class="event-title">${esc(e.title)}</h3><div class="event-place">⌖ ${esc(e.venue||'Lieu communiqué prochainement')}</div><div class="event-foot"><span class="event-price">${min===null?'Billets à venir':`Dès ${money(min)}`}</span><a href="#evenements" class="event-open" data-event="${esc(e.id)}">Découvrir →</a></div></div></article>`}).join('');
     $$('[data-event]',grid).forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openEvent(a.dataset.event)}));
   }
-  async function loadEvents(){try{const data=await request('/api/events');state.events=Array.isArray(data)?data:(Array.isArray(data.events)?data.events:[]);renderEvents();}catch(err){$('#eventsGrid').innerHTML=`<div class="empty-card"><strong>Le catalogue sera bientôt disponible.</strong><p>${esc(err.message)}</p></div>`;}}
+  async function loadEvents(){
+    const grid=$('#eventsGrid');
+    grid.innerHTML='<div class="loading-card"><span class="spinner"></span><p>Chargement des événements…</p></div>';
+    try {
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),12000);
+      let data;
+      try { data=await request('/api/events',{signal:controller.signal,cache:'no-store'}); }
+      finally { clearTimeout(timeout); }
+      state.events=Array.isArray(data)?data:(Array.isArray(data.events)?data.events:[]);
+      renderEvents();
+      $('#catalogNote').textContent=state.events.length
+        ? 'Découvrez les événements publiés par les organisateurs.'
+        : 'Aucun événement n’est encore publié. Le catalogue se remplira dès les premières publications.';
+    } catch(err) {
+      const message=err.name==='AbortError'
+        ? 'Le serveur met trop de temps à répondre. Réessayez dans quelques instants.'
+        : err.message;
+      grid.innerHTML='<div class="empty-card"><strong>Le catalogue est momentanément indisponible.</strong><p>'+esc(message)+'</p><button class="btn btn-outline" id="retryEvents" type="button">Réessayer</button></div>';
+      $('#retryEvents').addEventListener('click',loadEvents);
+    }
+  }
   function filterEvents(){const q=$('#searchInput').value.trim().toLocaleLowerCase('fr');const c=$('#categoryFilter').value.toLocaleLowerCase('fr');const list=state.events.filter(e=>(!q||`${e.title} ${e.description||''} ${e.venue||''}`.toLocaleLowerCase('fr').includes(q))&&(!c||String(e.category||'').toLocaleLowerCase('fr').includes(c)));renderEvents(list);}
   function setAuthMode(mode){state.authMode=mode;const reg=mode==='register';$('#authTitle').textContent=reg?'Créez votre compte.':'Connectez-vous.';$('#authDescription').textContent=reg?'Inscrivez-vous pour réserver et retrouver vos billets.':'Accédez à vos réservations et à vos billets.';$('#nameField').classList.toggle('hidden',!reg);$('#authName').required=reg;$('#authPassword').autocomplete=reg?'new-password':'current-password';$('#authSubmit').innerHTML=reg?'Créer mon compte <span>→</span>':'Se connecter <span>→</span>';$('#authSwitch').textContent=reg?'Vous avez déjà un compte ? Se connecter':'Pas encore de compte ? Créer un compte';$('#authMessage').textContent='';}
   function openAuth(mode){setAuthMode(mode);$('#authDialog').showModal();}
