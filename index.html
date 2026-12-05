@@ -218,7 +218,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Navigation mobile type application : chaque onglet affiche son écran dédié.
   const mobileTabs={home:'mobileAppHome',wallet:'mobileWalletScreen',tickets:'mobileTicketsScreen',account:'mobileAccountScreen'};
   function showMobileTab(tab){
+    if(!window.matchMedia('(max-width:650px)').matches)return;
     Object.entries(mobileTabs).forEach(([key,id])=>{const el=$('#'+id);if(el)el.style.display=key===tab?'block':'none';});
+    const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display=tab==='home'?'block':'none';
     $('#mobileBottomNav [data-mobile-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.mobileTab===tab));
     if(tab==='tickets')loadMobileTickets();
     if(tab==='account')renderMobileAccount();
@@ -259,8 +261,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const originalAuthSubmit=authSubmit;
 
   if(state.user)$('#loginOpen').textContent='Mon espace';syncMobileUser();
-  const feature=$('#heroEvents');if(feature)$('#mobileFeatureHost').appendChild(feature);
-  showMobileTab('home');loadEvents();
+  function syncMobileShell(){const feature=$('#heroEvents');if(!feature)return;if(window.matchMedia('(max-width:650px)').matches){$('#mobileFeatureHost').appendChild(feature);showMobileTab('home');}else{const hero=$('.hero');if(hero&&!hero.contains(feature))hero.appendChild(feature);const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display='';}}
+  syncMobileShell();window.addEventListener('resize',syncMobileShell);loadEvents();
 });
 
 </script>
@@ -361,13 +363,13 @@ document.addEventListener('DOMContentLoaded', () => {
   .mobile-app-home{display:block;padding:22px 18px 8px;background:#fff}
   .mobile-profile{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}
   .mobile-profile-main{display:flex;align-items:center;gap:12px}
-  .mobile-avatar{width:54px;height:54px;border:2px solid #c85a19;border-radius:50%;display:grid;place-items:center;font-size:23px;color:#7b8795;background:#fff8f2}
+  .mobile-avatar{width:54px;height:54px;border:2px solid #a77c00;border-radius:50%;display:grid;place-items:center;font-size:23px;color:#7b8795;background:#fff8f2}
   .mobile-greeting small{display:block;color:#7c8490;font-size:13px}
   .mobile-greeting strong{display:block;color:#101a2d;font:800 20px var(--display);margin-top:2px}
   .mobile-notify{width:48px;height:48px;border:1px solid #edf0f4;border-radius:50%;background:#fff;color:#101a2d;font-size:21px}
   .mobile-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
   .mobile-shortcut{min-height:112px;border:1px solid #edf0f4;background:#fff;border-radius:18px;box-shadow:0 5px 16px #0f1b3308;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#111b2e;font-weight:800;font-size:13px}
-  .mobile-shortcut span{font-size:26px;color:#c85a19;font-weight:400}
+  .mobile-shortcut span{font-size:26px;color:#a77c00;font-weight:400}
   .mobile-feature{margin:0 0 28px}
   .mobile-feature #heroEvents{height:210px;display:grid;grid-template-columns:1fr;gap:0}
   .mobile-feature .hero-event-card{grid-row:auto!important;border-radius:18px;min-height:210px}
@@ -376,10 +378,10 @@ document.addEventListener('DOMContentLoaded', () => {
   .mobile-feature .hero-events-empty{min-height:170px;border-radius:18px}
   .mobile-feature-dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
   .mobile-feature-dots i{width:7px;height:7px;border-radius:50%;background:#d6d9df}
-  .mobile-feature-dots i:first-child{background:#c85a19}
+  .mobile-feature-dots i:first-child{background:#a77c00}
   .mobile-section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}
   .mobile-section-head h2{font:800 19px var(--display);margin:0;color:#101a2d;letter-spacing:-.04em}
-  .mobile-section-head button{border:0;background:none;color:#c85a19;font-weight:800;font-size:12px}
+  .mobile-section-head button{border:0;background:none;color:#a77c00;font-weight:800;font-size:12px}
   .mobile-app-home .events-section{padding:0;margin:0}
   .mobile-app-home .events-section>.section-heading{display:none}
   .mobile-app-home .events-section .category-row{margin:0 0 12px}
@@ -403,14 +405,14 @@ document.addEventListener('DOMContentLoaded', () => {
   .mobile-wallet-card button{border:0;border-radius:16px;background:#c94e0a;color:white;padding:15px 17px;font-weight:800;white-space:nowrap}
   .mobile-transactions-head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 15px}
   .mobile-transactions-head h3{font:800 18px var(--display);margin:0}
-  .mobile-transactions-head button{border:0;background:none;color:#c85a19;font-weight:800}
+  .mobile-transactions-head button{border:0;background:none;color:#a77c00;font-weight:800}
   .mobile-empty-state{text-align:center;padding:75px 12px;color:#7b8491;font-size:13px}
   .mobile-empty-state .empty-symbol{font-size:46px;color:#c8d0da;display:block;margin-bottom:14px}
   .mobile-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:30;bottom:0;left:0;right:0;padding:9px 7px max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eceff3;box-shadow:0 -8px 24px #101a2d08}
   .mobile-bottom-nav button{border:0;background:transparent;color:#777d86;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:700;padding:4px 0}
   .mobile-bottom-nav button span{font-size:22px;line-height:1}
-  .mobile-bottom-nav button.active{color:#c85a19}
-  .mobile-bottom-nav button.active span{background:#fff0e6;border-radius:22px;padding:7px 22px}
+  .mobile-bottom-nav button.active{color:#a77c00}
+  .mobile-bottom-nav button.active span{background:#fff4d2;border-radius:22px;padding:7px 22px}
   .mobile-ticket{border:1px solid #e9edf2;border-radius:18px;padding:15px;margin:12px 0;display:grid;grid-template-columns:1fr 104px;gap:12px;align-items:center}
   .mobile-ticket strong{display:block;color:#101a2d;font-size:14px}
   .mobile-ticket small{display:block;color:#737d8b;line-height:1.5;margin-top:5px}
