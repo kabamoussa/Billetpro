@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - djomy-checkout-integration
+      - maquette-billetpro
   pull_request:
     branches:
       - main
