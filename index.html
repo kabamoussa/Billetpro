@@ -119,16 +119,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if(!Number.isInteger(quantity)||quantity<1||quantity>10)return;
     let payerNumber=prompt('Numéro Orange Money ou MTN MoMo (ex. +224622000000) :','+224');
     if(payerNumber===null)return;
-    payerNumber=payerNumber.replace(/[\\s-]/g,'');
-    if(/^6[0-9]{8}$/.test(payerNumber))payerNumber='+224'+payerNumber;
-    if(!/^(?:00224|\\+224)[0-9]{9}$/.test(payerNumber)){toast('Numéro invalide. Saisissez un numéro guinéen à 9 chiffres avec +224.');return;}
+    payerNumber=payerNumber.replace(/[\s-]/g,'');
+    const localNumber=payerNumber.replace(/^(?:00224|\+224)/,'');
+    if(!/^[0-9]{9}$/.test(localNumber)){toast('Numéro invalide. Saisissez un numéro guinéen à 9 chiffres avec +224.');return;}
+    if(!payerNumber.startsWith('00224')&&!payerNumber.startsWith('+224'))payerNumber='+224'+localNumber;
     try{
       const created=await request('/api/orders',{method:'POST',body:JSON.stringify({eventId,ticketTypeId,quantity})});
       const order=created.order;
       if(!order?.id)throw new Error('La commande a été créée sans identifiant exploitable. Contactez le support BilletPro.');
       toast('Réservation créée. Préparation du paiement sécurisé…');
       const payment=await request('/api/orders/'+encodeURIComponent(order.id)+'/pay',{method:'POST',body:JSON.stringify({payerNumber,allowedPaymentMethods:['OM','MOMO']})});
-      if(!payment.paymentUrl||!/^https:\\/\\//i.test(payment.paymentUrl))throw new Error('Djomy n’a pas fourni de lien de paiement sécurisé.');
+      if(typeof payment.paymentUrl!=='string'||!payment.paymentUrl.startsWith('https://'))throw new Error('Djomy n’a pas fourni de lien de paiement sécurisé.');
       $('#eventDialog').close();
       toast('Redirection vers la page de paiement Djomy…');
       window.location.assign(payment.paymentUrl);
