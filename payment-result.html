@@ -35,6 +35,8 @@ const params=new URLSearchParams(location.search);
 const orderId=params.get("orderId");
 const token=localStorage.getItem("bp_token")||"";
 const $=id=>document.getElementById(id);
+let pollCount=0;
+let pollTimer=null;
 $("reference").textContent=orderId?"Référence de commande : "+orderId:"Référence de commande absente.";
 function show(status,order){
   const titles={PAID:"Paiement confirmé",PENDING:"Paiement en attente",EXPIRED:"Réservation expirée",FAILED:"Paiement échoué",CANCELLED:"Commande annulée",REFUNDED:"Paiement remboursé"};
@@ -47,6 +49,7 @@ function show(status,order){
   }
 }
 async function refresh(){
+  if(pollTimer)clearTimeout(pollTimer);
   $("refresh").disabled=true;
   try{
     if(!orderId)throw new Error("La référence de commande est absente de l’adresse.");
@@ -55,6 +58,10 @@ async function refresh(){
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.message||"Impossible de vérifier la commande.");
     show(data.order.status,data.order);
+    if(data.order.status==="PENDING" && pollCount<24){
+      pollCount++;
+      pollTimer=setTimeout(refresh,5000);
+    }
   }catch(error){$("title").textContent="Vérification indisponible";$("message").textContent=error.message;}
   finally{$("refresh").disabled=false;}
 }
