@@ -135,7 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
       window.location.assign(payment.paymentUrl);
     }catch(err){
       toast('Paiement non démarré : '+err.message);
-      openAccount('orders');
+      // Keep the buyer on the event reservation instead of opening the organizer dashboard.
+      console.error('BilletPro checkout error:', err);
     }
   }
   async function openAccount(tab='orders'){if(!state.token){openAuth('login');return;}try{const fresh=await request('/api/auth/me');if(fresh?.user){state.user=fresh.user;localStorage.setItem('bp_user',JSON.stringify(state.user));}}catch(err){toast('Impossible de vérifier les droits du compte.');}state.accountTab=tab;$('#accountName').textContent=state.user?.name||'Mon espace';const role=String(state.user?.role||'CUSTOMER').toUpperCase();$('#accountEmail').textContent=(state.user?.email||'')+' · '+(role==='ADMIN'?'ADMINISTRATEUR':role==='ORGANIZER'?'ORGANISATEUR':'CLIENT');$('#adminActivationOpen').classList.toggle('hidden',role==='ADMIN'||String(state.user?.email||'').toLowerCase()!=='kabamoussa624@gmail.com');const canManage=role==='ADMIN'||role==='ORGANIZER';$('#adminOrganizerPanel').classList.toggle('admin-hidden',role!=='ADMIN');$('#adminDashboard').classList.toggle('admin-hidden',!canManage);$('.account-tabs').classList.toggle('admin-hidden',canManage);$('#accountContent').classList.toggle('admin-hidden',canManage);$('#accountDialog').showModal();if(canManage)await loadAdminDashboard();else await loadAccountTab();}
