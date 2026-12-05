@@ -155,6 +155,94 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 </script>
+
+  <style id="billetpro-maquette-theme">
+  :root{--ink:#0f1b33;--muted:#647087;--gold:#ffc21a;--gold2:#ffd34d;--paper:#faf9f5;--line:#e4e8f0;--white:#fff;--dark:#0f1b33;--serif:Georgia,'Times New Roman',serif;--sans:'Manrope','DM Sans',Arial,sans-serif;--display:'Sora','Manrope',Arial,sans-serif}
+  body{background:#faf9f5;color:#0f1b33;font-family:var(--sans)}
+  .announcement{background:#0f1b33;color:#fff0bd}
+  .site-header{background:#fff;border-bottom:1px solid #e4e8f0;box-shadow:0 4px 20px #0f1b3308}
+  .brand{font-family:var(--display);letter-spacing:-.055em;color:#0f1b33}
+  .brand-mark{background:#0f1b33;color:#ffc21a;border-radius:12px}
+  .gold{color:#bd8900}
+  .desktop-nav{color:#4b566d;font-size:13px}
+  .btn{border-radius:999px;font-size:13px;padding:14px 22px}
+  .btn-gold{background:#ffc21a;color:#0f1b33;box-shadow:0 8px 22px #ffc21a40}
+  .btn-gold:hover{background:#ffd34d}
+  .btn-dark{background:#0f1b33;color:#fff}
+  .hero{background:#0f1b33;min-height:590px;padding:76px max(8vw,30px);grid-template-columns:1.05fr .95fr}
+  .hero:before{background:radial-gradient(ellipse at 76% 32%,#29466f99,transparent 46%),linear-gradient(115deg,#0b1529 0%,#142748 100%)}
+  .hero h1{font-family:var(--display);letter-spacing:-.06em}
+  .hero h1 em{color:#ffc21a}
+  .eyebrow{color:#f2c84e}
+  .eyebrow-line{background:#ffc21a}
+  .hero-copy{color:#d0d7e4}
+  .text-link{color:#fff}
+  .hero-art{height:395px}
+  .art-image{border-radius:30px;clip-path:none;border:1px solid #ffffff25;box-shadow:0 28px 70px #0005}
+  .floating-ticket{border-radius:18px;background:#fff;color:#0f1b33;transform:rotate(-4deg);box-shadow:0 22px 55px #0005}
+  .ticket-big{font-family:var(--display)}
+  .search-band{border:1px solid #e4e8f0;border-radius:22px;margin:24px auto 0;padding:18px 20px;box-shadow:0 16px 40px #0f1b3312}
+  .search-input{border-radius:14px;background:#f7f8fb}
+  .search-input input{font-size:13px}
+  .search-form select{border-radius:14px;background:#f3f5f9;max-width:190px}
+  .section{padding:88px max(8vw,30px)}
+  .section h2,.how-copy h2,.organizer-section h2{font-family:var(--display);letter-spacing:-.055em}
+  .section h2 em,.how-copy h2 em{color:#bd8900}
+  .category-row{gap:10px}
+  .chip{border-radius:999px;border-color:#d3d8e2;padding:11px 18px;font-weight:700}
+  .chip.active,.chip:hover{background:#0f1b33;border-color:#0f1b33}
+  .events-grid{gap:22px}
+  .event-card{border-radius:22px;border:1px solid #e4e8f0;box-shadow:0 10px 28px #0f1b330b}
+  .event-card:hover{box-shadow:0 18px 40px #0f1b3318}
+  .event-image{height:200px}
+  .event-category{border-radius:999px;background:#fff;color:#0f1b33}
+  .event-title{font-family:var(--display);color:#0f1b33}
+  .event-place{color:#647087}
+  .event-foot{border-top:2px dashed #e4e8f0}
+  .event-open{color:#8a6100}
+  .how-section{background:#fff8e3}
+  .phone-card{border-radius:28px;background:#0f1b33;border-color:#293d60}
+  .phone-brand span{color:#ffc21a}
+  .how-orbit{border-color:#e0d4b2}
+  .how-sticker{background:#ffc21a;color:#0f1b33}
+  .steps article{border-color:#e5dcbf}
+  .step-number{color:#8a6100}
+  .organizer-section{background:#0f1b33;border-radius:0;color:#fff}
+  .organizer-section h2 em{color:#ffc21a}
+  .organizer-section p{color:#c3cbdc}
+  .organizer-stat{background:#fff;color:#0f1b33;border:0;border-radius:22px;min-width:270px}
+  .organizer-stat span:last-child{color:#647087}
+  .trust-strip{background:#f3f5f9}
+  .trust-icon{color:#bd8900}
+  .footer{background:#f3f5f9;color:#0f1b33}
+  .footer p,.footer-bottom{color:#647087}
+  .footer .brand{color:#0f1b33}
+  .support-contact{border-color:#dce2ec}
+  .support-contact strong,.support-contact a{color:#8a6100}
+  .support-contact span{color:#647087}
+  .modal-card{border-radius:22px;background:#fff;box-shadow:0 25px 80px #0f1b3326}
+  .modal-card h2{font-family:var(--display);color:#0f1b33}
+  .field input,.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{border-radius:12px}
+  .ticket-choice{border-radius:14px}
+  .ticket-choice button{border-radius:999px;background:#0f1b33}
+  .admin-stat,.admin-panel,.admin-event-card{border-radius:14px}
+  .admin-stat{background:#f3f5f9;border-color:#e4e8f0}
+  .admin-stat strong{color:#0f1b33}
+  .admin-progress span{background:#ffc21a}
+  .toast{border-radius:999px;background:#0f1b33}
+  @media(max-width:650px){
+    .site-header{padding:0 14px}
+    .hero{padding:48px 22px 54px}
+    .hero h1{font-size:42px}
+    .hero-art{height:265px}
+    .search-band{margin:14px 12px 0;border-radius:18px}
+    .section{padding:62px 20px}
+    .events-grid>.event-card{flex-basis:86%;min-width:86%}
+    .organizer-stat{border-radius:18px}
+    .modal-card{border-radius:20px}
+  }
+  </style>
+
 </head>
 <body>
   <div class="announcement"><span class="pulse"></span> La billetterie qui rapproche la Guinée de ses événements</div>
