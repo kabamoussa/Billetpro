@@ -2,7 +2,8 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const html = fs.readFileSync("index.html", "utf8");
-const blocks = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)]
+const scriptPattern = /<script\b[^>]*>([\s\S]*?)<\/script>/gi;
+const blocks = [...html.matchAll(scriptPattern)]
   .map(match => match[1].trim())
   .filter(Boolean);
 
