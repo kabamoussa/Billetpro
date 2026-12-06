@@ -42,6 +42,96 @@
 #accountDialog .account-card{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
 #accountDialog .modal-close{position:sticky;float:right;top:0;right:auto;margin:-10px -8px 0 0;z-index:5;background:#fbfaf6;line-height:1;padding:2px 8px;}
 #accountDialog .admin-dashboard{min-width:0;}
+
+/* BilletPro — modern polish layer: visual refinement without changing page structure or features. */
+:root{
+ --ink:#111827;--muted:#697386;--gold:#f5b91b;--gold2:#ffd66b;
+ --paper:#f5f7fb;--line:#e5eaf2;--white:#fff;--dark:#101a2e;
+ --bp-navy:#101a2e;--bp-blue:#17345e;--bp-blue2:#245b9b;
+}
+body{background:var(--paper);color:var(--ink)}
+.announcement{background:linear-gradient(90deg,#101a2e,#1b3458);color:#fff0c5}
+.site-header{height:78px;background:#ffffffed;border-bottom:1px solid #e7edf5;backdrop-filter:blur(16px);box-shadow:0 5px 25px #10213b08}
+.brand{letter-spacing:-.055em}.brand-mark{background:linear-gradient(145deg,#13223b,#24558e);color:#ffd66b;border-radius:11px;box-shadow:0 7px 18px #10213b25}
+.desktop-nav{color:#536176}.desktop-nav a{transition:color .2s}.desktop-nav a:hover{color:#bd8500}
+.btn{border-radius:10px;min-height:42px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #10213b18}
+.btn-gold{background:linear-gradient(135deg,#ffd45c,#f3b51b);box-shadow:0 8px 20px #e3a81735}
+.btn-gold:hover{background:linear-gradient(135deg,#ffe08a,#f5c33d)}
+.btn-dark{background:linear-gradient(135deg,#14233c,#24558e)}
+.btn-outline{border-color:#d8e0ec;background:#fff;color:#26354b}
+.hero{background:#101a2e}
+.hero:before{background:radial-gradient(ellipse at 78% 28%,#245b9b88,transparent 43%),radial-gradient(ellipse at 10% 90%,#dcae2830,transparent 38%),linear-gradient(115deg,#101a2e 35%,#172d4e)}
+.hero h1{letter-spacing:-.075em}
+.hero-copy{color:#c4cfdf}
+.hero-events-loading,.hero-events-empty{background:linear-gradient(145deg,#142746,#2467ad);border:1px solid #ffffff35}
+.hero-event-card{border-radius:22px;box-shadow:0 22px 50px #02081765}
+.hero-event-card .hero-event-category{background:#ffd04d;color:#14213a;border-radius:999px}
+.search-band{border:1px solid #e8edf5;border-radius:18px;box-shadow:0 18px 50px #14213b12;padding:24px 28px}
+.search-input,.search-form select{border-radius:10px;border-color:#dce4ef;background:#fbfcfe}
+.search-input:focus-within{border-color:#e2ad28;box-shadow:0 0 0 3px #f5bd2a20}
+.search-input input{color:#18243a}
+.section{scroll-margin-top:90px}
+.section h2,.how-copy h2,.organizer-section h2{letter-spacing:-.07em}
+.chip{border-radius:999px;border-color:#dce3ed;background:#fff;transition:.2s}
+.chip.active,.chip:hover{background:#14233c;border-color:#14233c;box-shadow:0 5px 14px #14233c20}
+.events-grid{scrollbar-color:#e2b53d #e9edf4}
+.event-card{border:1px solid #e7ecf3;border-radius:18px;box-shadow:0 8px 24px #14213b08;transition:transform .25s,box-shadow .25s}
+.event-card:hover{transform:translateY(-6px);box-shadow:0 20px 42px #14213b17}
+.event-image{background-color:#dce5f0}
+.event-category{border-radius:999px;background:#fff4d4;color:#775400}
+.event-body{padding:20px}
+.event-title{color:#14213a}
+.event-foot{border-color:#edf0f5}
+.how-section{background:linear-gradient(135deg,#edf2f8,#e7edf5)}
+.experience-photo{box-shadow:0 26px 60px #14213b25}
+.experience-badge{background:linear-gradient(145deg,#ffe078,#f4b91e);box-shadow:0 14px 30px #a8791e35}
+.phone-card{background:linear-gradient(155deg,#14233c,#203e68);border-color:#344d70}
+.organizer-section{background:radial-gradient(ellipse at 90% 20%,#244d7c88,transparent 40%),linear-gradient(120deg,#101a2e,#172b49)}
+.organizer-stat{border:1px solid #52647e;border-radius:18px;background:#ffffff08;backdrop-filter:blur(8px)}
+.trust-strip{background:#eef2f7}
+.footer{background:#0c1526}
+.modal::backdrop{background:#091426bb;backdrop-filter:blur(8px)}
+.modal-card{border:1px solid #e8edf5;border-radius:20px;background:#fff;box-shadow:0 30px 90px #06132955}
+.modal-card h2{color:#14213a}
+.field input,.field select,.field textarea{border:1px solid #dce4ef;border-radius:10px;background:#fbfcfe;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:#dca91d;box-shadow:0 0 0 3px #f5bd2a22}
+.account-tabs{gap:5px;border-bottom-color:#e8edf4}
+.account-tab{border-radius:9px 9px 0 0;padding:11px 12px;transition:.2s}
+.account-tab.active{color:#9a6c00;border-bottom:3px solid #f2b91d;background:#fff9e8}
+.account-row{border-bottom-color:#edf0f5}
+.admin-stat{border:1px solid #e5eaf2;border-radius:14px;background:linear-gradient(145deg,#fff,#f4f7fb);padding:17px}
+.admin-stat strong{color:#142b4c}
+.admin-panel{border:1px solid #e5eaf2;border-radius:15px;box-shadow:0 7px 22px #14213b06}
+.admin-panel h4{color:#142b4c}
+.admin-row{border-color:#edf0f5}
+.admin-tag{background:#fff5d9;border-radius:999px;padding:5px 9px;color:#8b6200;white-space:nowrap}
+.admin-event-card{border-radius:13px;border-color:#e5eaf2}
+.toast{border-radius:12px;box-shadow:0 12px 35px #06132935;background:#14233c}
+button:focus-visible,a:focus-visible{outline:3px solid #f2bd35;outline-offset:3px}
+@media(max-width:650px){
+ .site-header{height:66px;box-shadow:0 4px 18px #10213b0b}
+ .hero{background:#101a2e}
+ .hero h1{font-size:clamp(39px,11vw,48px);line-height:1.04}
+ .hero-art{height:260px}
+ .search-band{border-radius:16px;padding:18px 14px;box-shadow:0 12px 30px #14213b12}
+ .section{padding-top:58px;padding-bottom:58px}
+ .events-grid>.event-card{flex-basis:88%;min-width:88%}
+ .event-card{border-radius:16px}
+ .event-image{height:205px}
+ .organizer-stat{border-radius:15px}
+ .modal{max-width:calc(100vw - 22px)}
+ .modal-card{border-radius:18px;padding:25px 19px}
+ .admin-panel{padding:14px}
+ .admin-heading{align-items:flex-start;flex-direction:column}
+ .admin-actions{justify-content:flex-start}
+ .admin-actions .btn{font-size:10px;padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
 </style>
   <script>
     window.openBilletProAuth = function(mode) {
