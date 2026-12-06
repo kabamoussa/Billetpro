@@ -589,6 +589,65 @@ document.addEventListener('DOMContentLoaded', () => {
   .how-section,.organizer-section,.trust-strip{display:none}
 }
 </style>
+
+<style id="billetpro-finish-polish">
+/* Cohérence visuelle et confort d'utilisation */
+:root{
+  --bp-navy:#0f1b33;
+  --bp-blue:#24558e;
+  --bp-gold:#d6b45f;
+  --bp-gold-soft:#ead9ad;
+  --bp-gold-ink:#8b6b2d;
+  --bp-surface:#f3f6fb;
+  --bp-border:#dce4ef;
+}
+:focus-visible{
+  outline:3px solid #24558e!important;
+  outline-offset:3px!important;
+}
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
+.btn-gold,.how-sticker,.experience-badge{
+  background:var(--bp-gold);
+  color:var(--bp-navy);
+}
+.btn-gold:hover{background:var(--bp-gold-soft)}
+.chip:focus-visible,.btn:focus-visible,.mobile-bottom-nav button:focus-visible{
+  outline-offset:4px!important;
+}
+.event-card,.mobile-shortcut,.mobile-wallet-card,.mobile-ticket{
+  transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease;
+}
+.event-card:hover,.mobile-shortcut:hover{
+  border-color:#c7d4e5;
+}
+@media(max-width:650px){
+  .mobile-avatar{border-color:var(--bp-gold);background:#f7f3e8}
+  .mobile-shortcut span,.mobile-section-head button,
+  .mobile-transactions-head button,.mobile-bottom-nav button.active{
+    color:var(--bp-gold-ink);
+  }
+  .mobile-feature-dots i:first-child{background:var(--bp-gold-ink)}
+  .mobile-wallet-card button:not(:disabled){
+    background:var(--bp-gold);
+    color:var(--bp-navy);
+    box-shadow:0 5px 14px #0f1b3318;
+  }
+  .mobile-bottom-nav button.active span{
+    background:#f7f3e8;
+  }
+  .mobile-screen-title{color:var(--bp-navy)}
+  .mobile-wallet-card strong{color:var(--bp-navy)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <div class="announcement"><span class="pulse"></span> La billetterie qui rapproche la Guinée de ses événements</div>
