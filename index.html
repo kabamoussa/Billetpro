@@ -302,7 +302,7 @@ document.addEventListener('DOMContentLoaded', () => {
       $('#checkoutMessage').textContent='Commande créée. Connexion à Djomy…';
       const payment=await request('/api/orders/'+encodeURIComponent(order.id)+'/pay',{method:'POST',body:JSON.stringify({payerNumber,allowedPaymentMethods:['OM','MOMO']})});
       if(typeof payment.paymentUrl!=='string'||!payment.paymentUrl.startsWith('https://'))throw new Error('Djomy n’a pas fourni de lien de paiement sécurisé.');
-      state.pendingCheckout=null;$('#checkoutDialog').close();toast('Redirection vers le paiement sécurisé…');window.location.assign(payment.paymentUrl);
+      localStorage.setItem('bp_last_order_id',String(order.id));state.pendingCheckout=null;$('#checkoutDialog').close();toast('Redirection vers le paiement sécurisé…');window.location.assign(payment.paymentUrl);
     }catch(err){$('#checkoutMessage').textContent='Achat non finalisé : '+err.message+'. Vos informations restent affichées ; vous pouvez réessayer.';console.error('BilletPro checkout error:',err);}
     finally{submit.disabled=false;submit.textContent='Continuer vers le paiement';}
   }
