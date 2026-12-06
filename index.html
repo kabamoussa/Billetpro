@@ -404,7 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const originalAuthSubmit=authSubmit;
 
   if(state.user)$('#loginOpen').textContent='Mon espace';syncMobileUser();
-  function syncMobileShell(){const feature=$('#heroEvents');if(!feature)return;if(window.matchMedia('(max-width:650px)').matches){$('#mobileFeatureHost').appendChild(feature);showMobileTab('home');}else{const hero=$('.hero');if(hero&&!hero.contains(feature))hero.appendChild(feature);const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display='';}}
+  function syncMobileShell(){const feature=$('#heroEvents');if(!feature)return;if(window.matchMedia('(max-width:650px)').matches){$('#mobileFeatureHost').appendChild(feature);const selected=$('#mobileBottomNav [data-mobile-tab].active')?.dataset.mobileTab||'home';showMobileTab(selected);}else{const hero=$('.hero');if(hero&&!hero.contains(feature))hero.appendChild(feature);const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display='';}}
   syncMobileShell();window.addEventListener('resize',syncMobileShell);loadEvents();
 });
 
@@ -546,6 +546,9 @@ document.addEventListener('DOMContentLoaded', () => {
   .mobile-wallet-card small{display:block;color:#7c8490;font-weight:700;font-size:12px}
   .mobile-wallet-card strong{display:block;font:800 24px var(--display);color:#111;margin-top:5px}
   .mobile-wallet-card button{border:0;border-radius:16px;background:#c94e0a;color:white;padding:15px 17px;font-weight:800;white-space:nowrap}
+  .mobile-wallet-card button:disabled{background:#d8dde5;color:#687386;cursor:not-allowed;box-shadow:none}
+  .wallet-status-note{display:block;color:#7c8490;font-size:10px;line-height:1.45;margin-top:7px;max-width:190px}
+  .mobile-transactions-head button:disabled{color:#aab1bc;cursor:not-allowed}
   .mobile-transactions-head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 15px}
   .mobile-transactions-head h3{font:800 18px var(--display);margin:0}
   .mobile-transactions-head button{border:0;background:none;color:#a77c00;font-weight:800}
@@ -591,8 +594,8 @@ document.addEventListener('DOMContentLoaded', () => {
 </section>
 <section class="mobile-app-screen" id="mobileWalletScreen">
   <h1 class="mobile-screen-title">Portefeuille</h1>
-  <div class="mobile-wallet-card"><div><small>Portefeuille BilletPro</small><strong style="font-size:17px">Bientôt disponible</strong></div><button type="button" id="walletRecharge">＋ Recharger</button></div>
-  <div class="mobile-transactions-head"><h3>Transactions</h3><button type="button" id="walletAllTransactions">Tout voir</button></div>
+  <div class="mobile-wallet-card"><div><small>Portefeuille BilletPro</small><strong style="font-size:17px">Bientôt disponible</strong><span class="wallet-status-note">Recharge et paiements en cours d’activation</span></div><button type="button" id="walletRecharge" disabled aria-disabled="true" title="Service bientôt disponible">＋ Recharger</button></div>
+  <div class="mobile-transactions-head"><h3>Transactions</h3><button type="button" id="walletAllTransactions" disabled aria-disabled="true">Tout voir</button></div>
   <div class="mobile-empty-state"><span class="empty-symbol">▤</span><strong>Aucune transaction récente</strong><p>Le portefeuille sera activé dès que le service de paiement et de recharge sera disponible.</p></div>
 </section>
 <section class="mobile-app-screen" id="mobileTicketsScreen">
