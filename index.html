@@ -3,16 +3,136 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#11110f" />
+  <meta name="theme-color" content="#080d18" />
   <meta name="description" content="BilletPro — découvrez les événements, réservez vos places et retrouvez vos billets au même endroit." />
   <title>BilletPro — Vos événements, vos billets</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#171713;--muted:#77766f;--gold:#d8ae52;--gold2:#f0d18a;--paper:#f7f6f2;--line:#e7e4dc;--white:#fff;--dark:#11110f;--serif:Georgia,'Times New Roman',serif;--sans:'DM Sans',Arial,sans-serif;--display:'Manrope','DM Sans',sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-y:auto}body{margin:0;min-height:100vh;overflow-x:hidden;overflow-y:auto;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.announcement{height:34px;background:#1b1b17;color:#e8d9b8;display:flex;align-items:center;justify-content:center;gap:9px;font-size:10px;letter-spacing:.09em;text-transform:uppercase}.pulse,.caption-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 0 4px #d8ae5222}.site-header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5.5vw,24px);background:#fbfaf7;border-bottom:1px solid #e9e6de;position:relative;z-index:5}.brand{display:flex;align-items:center;gap:10px;font:800 20px var(--display);letter-spacing:-.06em}.brand-mark{height:34px;width:34px;display:grid;place-items:center;background:var(--dark);color:var(--gold2);font:800 14px var(--display);border-radius:10px;letter-spacing:-.08em}.brand-mark span{color:#fff}.gold{color:var(--gold)}.desktop-nav{display:flex;gap:38px;color:#5e5c54;font-size:12px;font-weight:600}.desktop-nav a:hover,.text-link:hover{color:#a47b2e}.header-actions{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:5px;padding:13px 18px;cursor:pointer;font-size:11px;font-weight:700;display:inline-flex;gap:15px;align-items:center;justify-content:center;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-gold{background:var(--gold);color:#1b1913;box-shadow:0 7px 18px #b68b3526}.btn-gold:hover{background:var(--gold2)}.btn-ghost{background:transparent;color:#333}.btn-dark{background:var(--dark);color:white}.btn-large{padding:17px 22px}.btn-full{width:100%;margin-top:10px}.btn-outline{border:1px solid var(--line);background:transparent}.menu-toggle{display:none;background:none;border:0;font-size:22px}.hero{min-height:590px;background:#191a16;color:white;padding:82px max(8vw,30px) 78px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 35%,#54452b66,transparent 42%),linear-gradient(110deg,#171814 45%,#202019)}.hero-content,.hero-art{position:relative;z-index:1}.eyebrow{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.2em;font-weight:700;color:#b6a77f}.eyebrow-line{height:1px;width:27px;background:var(--gold)}h1,h2,h3,p{margin-top:0}.hero h1{font:700 clamp(42px,5.1vw,72px)/1.08 var(--display);letter-spacing:-.065em;margin:27px 0 20px}.hero h1 em,.section h2 em,.how-copy h2 em,.organizer-section h2 em{font-family:var(--serif);font-weight:400;color:var(--gold2);letter-spacing:-.04em}.hero-copy{max-width:475px;color:#b9b8ae;font-size:14px;line-height:1.85}.hero-buttons{display:flex;align-items:center;gap:27px;margin-top:31px}.text-link{font-size:11px;font-weight:700;color:#e7dfca}.text-link span{color:var(--gold);padding-left:5px}.hero-proof{display:flex;align-items:center;gap:12px;margin-top:53px;color:#aaa99f;font-size:10px}.hero-proof i{height:3px;width:3px;border-radius:50%;background:#706d60}.proof-icon{height:17px;width:17px;border-radius:50%;display:grid;place-items:center;background:#d8ae5225;color:var(--gold);font-size:10px}.hero-art{height:395px;max-width:520px;width:100%;justify-self:end}.art-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:#d1a64c22;filter:blur(40px);top:12px;left:80px}.art-image{position:absolute;inset:0 10px 0 45px;border-radius:46% 46% 5px 5px;background:linear-gradient(180deg,#12120e33,#15150e99),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1100&q=85') center/cover;filter:saturate(.72);clip-path:polygon(13% 0,100% 0,100% 100%,0 100%,0 18%)}.floating-ticket{position:absolute;left:0;bottom:29px;width:218px;padding:19px 18px;background:#f3eee1;color:#211f19;box-shadow:0 20px 55px #0008;transform:rotate(-5deg)}.ticket-top,.ticket-bottom{display:flex;justify-content:space-between;align-items:center;font:800 9px var(--display);letter-spacing:.08em}.ticket-top .gold{color:#9b762d}.ticket-dot{font-size:7px;color:#a49a83}.ticket-label{font-size:7px;letter-spacing:.18em;color:#8a806b;margin-top:28px}.ticket-big{font:700 26px/1.08 var(--display);letter-spacing:-.06em;margin:8px 0 27px}.ticket-bottom{border-top:1px dashed #c6bda9;padding-top:11px;font-size:7px;color:#817762}.ticket-code{color:#a47b2e}.art-caption{position:absolute;right:5px;bottom:3px;color:#bdb8a8;font-size:9px;letter-spacing:.06em;display:flex;align-items:center;gap:9px}.hero-index{position:absolute;bottom:26px;right:6vw;color:#bcb7a7;font-size:10px;letter-spacing:.1em}.hero-index span{color:var(--gold);padding:0 6px}.search-band{margin:-1px auto 0;max-width:1120px;background:white;box-shadow:0 15px 45px #1717130b;padding:22px 27px;display:grid;grid-template-columns:.8fr 1.7fr;gap:25px;align-items:center;position:relative;z-index:2}.search-intro{display:flex;flex-direction:column;gap:7px}.mini-label{font-size:8px;letter-spacing:.2em;color:#a47b2e;font-weight:700}.search-intro strong{font:700 14px var(--display);letter-spacing:-.03em}.search-form{display:flex;gap:8px}.search-input{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:0 12px;min-width:100px}.search-input span{font-size:22px;color:#9c8a62}.search-input input{border:0;outline:0;width:100%;padding:13px 0;font-size:10px;background:transparent}.search-form select{border:1px solid var(--line);background:white;padding:0 10px;font-size:10px;color:#5e5b53;max-width:160px}.section{padding:100px max(8vw,30px)}.events-section{max-width:1440px;margin:auto}.section-heading{display:flex;align-items:end;justify-content:space-between}.section h2,.how-copy h2,.organizer-section h2{font:700 clamp(31px,3.4vw,46px)/1.15 var(--display);letter-spacing:-.06em;margin:17px 0 0}.section h2 em,.how-copy h2 em{color:#b18a42}.dark-link{color:#292820;margin-bottom:8px}.category-row{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 25px}.chip{border:1px solid #dedbd2;background:transparent;padding:9px 15px;border-radius:30px;font-size:10px;color:#68665e;cursor:pointer}.chip.active,.chip:hover{background:#1b1b17;color:#fff;border-color:#1b1b17}.events-grid{display:flex;gap:18px;min-height:185px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 18px;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c6a45c #e9e6de}.events-grid>.event-card{flex:0 0 min(340px,32%);min-width:270px;scroll-snap-align:start}.events-grid>.loading-card,.events-grid>.empty-card{flex:0 0 100%;min-width:100%;grid-column:auto}.loading-card,.empty-card{grid-column:1/-1;border:1px dashed #d8d4c9;padding:38px;text-align:center;color:#77746a;font-size:12px}.spinner{display:inline-block;width:20px;height:20px;border:2px solid #e4ddcc;border-top-color:#b18a42;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.event-card{background:white;border:1px solid #e9e6de;overflow:hidden;transition:.25s}.event-card:hover{transform:translateY(-5px);box-shadow:0 18px 35px #17171310}.event-image{height:185px;background:#24241e center/cover;position:relative}.event-category{position:absolute;left:14px;top:14px;background:#f7f1e5;color:#6f5423;padding:7px 10px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.event-body{padding:19px}.event-date{font-size:9px;color:#a27c36;letter-spacing:.1em;font-weight:700}.event-title{font:700 19px var(--display);letter-spacing:-.04em;margin:9px 0}.event-place{font-size:10px;color:#77746b}.event-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eeeae2;margin-top:18px;padding-top:14px}.event-price{font-size:12px;font-weight:700}.event-open{font-size:10px;font-weight:700;color:#99732f}.catalog-note{text-align:center;color:#99958a;font-size:9px;margin-top:23px}.how-section{background:#eae7df;padding:90px max(9vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center;overflow:hidden}.how-visual{height:400px;position:relative;display:grid;place-items:center}.how-orbit{position:absolute;border:1px solid #c9c1ae;border-radius:50%;width:370px;height:370px}.orbit-two{width:300px;height:300px;border-style:dashed}.phone-card{height:330px;width:190px;background:#1b1b17;border:5px solid #34342c;border-radius:28px;box-shadow:0 25px 50px #17171330;padding:29px 17px;color:#fff;position:relative;z-index:1;transform:rotate(-7deg)}.phone-notch{position:absolute;top:7px;left:67px;width:48px;height:8px;border-radius:8px;background:#080807}.phone-brand{font:800 13px var(--display);margin-bottom:28px}.phone-brand span{color:var(--gold)}.phone-kicker{font-size:7px;color:#c4ad76;letter-spacing:.17em}.phone-event{font:700 24px/1.05 var(--display);letter-spacing:-.06em;margin:8px 0 20px}.qr-demo{width:91px;height:91px;background:white;margin:0 auto;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.qr-demo span{background:#171713}.qr-demo span:nth-child(2n){background:white;border:3px solid #171713}.phone-ref{text-align:center;font-size:7px;letter-spacing:.2em;color:#c4b994;margin-top:14px}.how-sticker{position:absolute;right:9%;bottom:24px;background:var(--gold);color:#1d1a12;width:82px;height:82px;border-radius:50%;display:grid;place-content:center;text-align:center;font:700 16px var(--display);line-height:1}.how-sticker b{font-size:10px}.how-copy h2{margin-bottom:30px}.steps{display:flex;flex-direction:column;gap:22px}.steps article{display:grid;grid-template-columns:40px 1fr;gap:14px;border-top:1px solid #d5d0c4;padding-top:17px}.step-number{font:700 11px var(--display);color:#ad873e}.steps h3{font:700 14px var(--display);margin:0 0 6px}.steps p{font-size:11px;line-height:1.7;color:#77746a;margin:0;max-width:390px}.organizer-section{background:#191a16;color:#fff;padding:75px max(9vw,30px);display:flex;justify-content:space-between;align-items:center;gap:35px}.organizer-section h2{margin:17px 0}.organizer-section p{font-size:12px;color:#aaa99e;line-height:1.8;max-width:490px;margin-bottom:24px}.organizer-stat{border:1px solid #494638;padding:32px;min-width:250px;display:flex;flex-direction:column;gap:12px}.stat-symbol{font-size:30px;color:var(--gold)}.organizer-stat strong{font:700 19px var(--display)}.organizer-stat span:last-child{font-size:10px;color:#aaa99e}.trust-strip{padding:35px max(9vw,30px);display:grid;grid-template-columns:repeat(3,1fr);gap:20px;background:#f0eee8}.trust-strip>div{display:grid;grid-template-columns:35px 1fr;column-gap:12px;align-items:center}.trust-icon{grid-row:span 2;color:#a77f37;font-size:22px}.trust-strip strong{font:700 11px var(--display)}.trust-strip small{font-size:9px;color:#89867d;margin-top:4px}.footer{background:#11110f;color:white;padding:35px max(6vw,25px) 20px}.footer .brand{margin-bottom:13px}.footer p{color:#99968b;font-size:10px}.footer-bottom{border-top:1px solid #34342c;margin-top:30px;padding-top:17px;display:flex;justify-content:space-between;color:#77766d;font-size:9px}.modal{border:0;padding:0;background:transparent;max-width:min(94vw,480px);width:100%;max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:auto}.modal::backdrop{background:#0b0b09c9;backdrop-filter:blur(5px)}.modal-card{background:#fbfaf6;padding:35px;position:relative;box-shadow:0 25px 80px #0005}.modal-card h2{font:700 29px var(--display);letter-spacing:-.06em;margin:15px 0 8px}.modal-card>p{font-size:11px;color:#77746b;margin-bottom:24px}.modal-close{position:absolute;right:16px;top:13px;border:0;background:transparent;font-size:27px;color:#777;cursor:pointer}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:10px;font-weight:700;color:#555248}.field input{border:1px solid #dedbd2;background:white;padding:13px;font-size:12px;outline-color:#c49a47}.hidden{display:none}.form-message{min-height:17px;color:#a04434;font-size:10px}.switch-auth{display:block;border:0;background:none;margin:17px auto 0;font-size:10px;color:#80612a;cursor:pointer}.account-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:22px 0 15px}.account-tab{border:0;background:none;padding:10px 5px;font-size:10px;color:#777;cursor:pointer}.account-tab.active{color:#9b742d;border-bottom:2px solid var(--gold)}.account-content{font-size:11px;color:#6f6c62;min-height:100px;line-height:1.7}.account-row{padding:12px 0;border-bottom:1px solid var(--line)}.account-row strong{display:block;color:#222;font-size:12px}.event-modal{padding:0 0 30px}.event-modal #eventDetail{padding:0 30px}.event-detail-image{height:210px;margin-bottom:23px;background:#333 center/cover}.event-detail-title{font:700 26px var(--display);letter-spacing:-.05em;margin:8px 0}.event-detail-description{font-size:11px;line-height:1.8;color:#706d64}.ticket-choice{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);padding:12px;margin:9px 0;font-size:11px}.ticket-choice button{border:0;background:#1b1b17;color:white;padding:8px 11px;font-size:10px;cursor:pointer}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#1b1b17;color:#fff;padding:13px 18px;font-size:11px;z-index:20;opacity:0;pointer-events:none;transition:.25s;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:850px){.desktop-nav{gap:17px}.hero{padding-top:65px;grid-template-columns:1fr .8fr}.hero-art{height:330px}.hero-proof{flex-wrap:wrap;margin-top:35px}.search-band{margin:0 20px;grid-template-columns:1fr}.section{padding:75px 6vw}.how-section{gap:35px;padding:75px 6vw}.organizer-section{padding:65px 6vw}}@media(max-width:650px){.announcement{font-size:8px;letter-spacing:.04em}.site-header{height:68px;padding:0 12px;gap:8px}.brand{font-size:16px}.header-actions{gap:5px}.header-actions .btn-ghost{display:inline-flex;padding:10px 8px;font-size:9px;white-space:nowrap}.header-actions .btn-gold{padding:10px 8px;font-size:9px;white-space:nowrap}.menu-toggle{display:none}.desktop-nav{display:none}.hero{display:block;padding:58px 24px 58px;min-height:0}.hero h1{font-size:45px}.hero-copy{font-size:12px}.hero-art{height:275px;width:100%;margin:35px auto 0;max-width:390px}.art-image{left:45px;right:0}.floating-ticket{width:170px;padding:14px;bottom:20px}.ticket-big{font-size:21px;margin:7px 0 19px}.art-caption{font-size:7px}.hero-proof{font-size:8px;gap:8px}.hero-index{bottom:15px}.search-band{padding:20px 16px;margin:0 12px;gap:15px}.search-intro strong{font-size:13px}.search-form{display:grid;grid-template-columns:1fr 1fr}.search-input{grid-column:1/-1}.search-form select{max-width:none;padding:12px 8px}.search-form .btn{padding:12px 8px}.section{padding:65px 20px}.section-heading{align-items:start;gap:15px}.section h2,.how-copy h2,.organizer-section h2{font-size:33px}.section-heading>.text-link{font-size:9px;white-space:nowrap;margin-top:40px}.category-row{flex-wrap:nowrap;overflow:auto;padding-bottom:5px}.chip{white-space:nowrap}.events-grid{gap:14px}.events-grid>.event-card{flex-basis:84%;min-width:84%}.event-image{height:195px}.how-section{grid-template-columns:1fr;padding:60px 24px;gap:25px}.how-visual{height:340px}.how-orbit{width:300px;height:300px}.orbit-two{width:245px;height:245px}.phone-card{transform:rotate(-5deg) scale(.9)}.how-sticker{right:8%;bottom:10px}.how-copy h2{margin-bottom:23px}.organizer-section{padding:55px 24px;display:block}.organizer-stat{margin-top:30px;min-width:0}.trust-strip{padding:27px 24px;grid-template-columns:1fr;gap:19px}.footer-bottom{flex-direction:column;gap:9px}.modal-card{padding:28px 22px}.event-modal #eventDetail{padding:0 20px}.event-detail-image{height:170px}}
+:root{--ink:#0f1b33;--muted:#647087;--gold:#d6b45f;--gold2:#ead9ad;--paper:#f3f6fb;--line:#dce4ef;--white:#fff;--dark:#080d18;--serif:Georgia,'Times New Roman',serif;--sans:'DM Sans',Arial,sans-serif;--display:'Manrope','DM Sans',sans-serif}*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-y:auto}body{margin:0;min-height:100vh;overflow-x:hidden;overflow-y:auto;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.announcement{height:34px;background:#0f1b33;color:#ead9ad;display:flex;align-items:center;justify-content:center;gap:9px;font-size:10px;letter-spacing:.09em;text-transform:uppercase}.pulse,.caption-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 0 4px #d6b45f22}.site-header{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 max(5.5vw,24px);background:#ffffff;border-bottom:1px solid #dce4ef;position:relative;z-index:5}.brand{display:flex;align-items:center;gap:10px;font:800 20px var(--display);letter-spacing:-.06em}.brand-mark{height:34px;width:34px;display:grid;place-items:center;background:var(--dark);color:var(--gold2);font:800 14px var(--display);border-radius:10px;letter-spacing:-.08em}.brand-mark span{color:#fff}.gold{color:var(--gold)}.desktop-nav{display:flex;gap:38px;color:#5e5c54;font-size:12px;font-weight:600}.desktop-nav a:hover,.text-link:hover{color:#a77c00}.header-actions{display:flex;gap:10px;align-items:center}.btn{border:0;border-radius:5px;padding:13px 18px;cursor:pointer;font-size:11px;font-weight:700;display:inline-flex;gap:15px;align-items:center;justify-content:center;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn-gold{background:var(--gold);color:#1b1913;box-shadow:0 7px 18px #b68b3526}.btn-gold:hover{background:var(--gold2)}.btn-ghost{background:transparent;color:#333}.btn-dark{background:var(--dark);color:white}.btn-large{padding:17px 22px}.btn-full{width:100%;margin-top:10px}.btn-outline{border:1px solid var(--line);background:transparent}.menu-toggle{display:none;background:none;border:0;font-size:22px}.hero{min-height:590px;background:#0f1b33;color:white;padding:82px max(8vw,30px) 78px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 35%,#d6b45f22,transparent 42%),linear-gradient(110deg,#0b1730 45%,#142b4c)}.hero-content,.hero-art{position:relative;z-index:1}.eyebrow{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.2em;font-weight:700;color:#d9b33a}.eyebrow-line{height:1px;width:27px;background:var(--gold)}h1,h2,h3,p{margin-top:0}.hero h1{font:700 clamp(42px,5.1vw,72px)/1.08 var(--display);letter-spacing:-.065em;margin:27px 0 20px}.hero h1 em,.section h2 em,.how-copy h2 em,.organizer-section h2 em{font-family:var(--serif);font-weight:400;color:var(--gold2);letter-spacing:-.04em}.hero-copy{max-width:475px;color:#cbd5e1;font-size:14px;line-height:1.85}.hero-buttons{display:flex;align-items:center;gap:27px;margin-top:31px}.text-link{font-size:11px;font-weight:700;color:#e4e8f0}.text-link span{color:var(--gold);padding-left:5px}.hero-proof{display:flex;align-items:center;gap:12px;margin-top:53px;color:#aab5c5;font-size:10px}.hero-proof i{height:3px;width:3px;border-radius:50%;background:#647087}.proof-icon{height:17px;width:17px;border-radius:50%;display:grid;place-items:center;background:#d6b45f25;color:var(--gold);font-size:10px}.hero-art{height:395px;max-width:520px;width:100%;justify-self:end}
+.hero-events{display:grid;grid-template-columns:1.12fr .88fr;grid-template-rows:1fr 1fr;gap:13px;height:395px}
+.hero-events-loading{grid-column:1/-1;display:grid;place-items:center;border:1px solid #ffffff30;border-radius:26px;color:#fff9;background:linear-gradient(145deg,#182b50,#0877d8);font-size:13px;text-align:center;padding:24px}
+.hero-event-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;overflow:hidden;border:1px solid #ffffff35;border-radius:24px;background:#172b4d center/cover no-repeat;text-decoration:none;color:white;box-shadow:0 18px 45px #02081755}
+.hero-event-card:first-of-type{grid-row:1/3}
+.hero-event-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07132905 15%,#071329e8 100%)}
+.hero-event-card>*{position:relative;z-index:1}
+.hero-event-card .hero-event-category{align-self:flex-start;margin:15px 15px auto;padding:6px 10px;border-radius:99px;background:#d6b45f;color:#0f1b33;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.hero-event-meta{padding:0 17px 17px}
+.hero-event-meta small{display:block;color:#ffda73;font-size:9px;font-weight:700;letter-spacing:.08em;margin-bottom:7px}
+.hero-event-meta strong{display:block;font:700 clamp(17px,2vw,25px)/1.12 var(--display);letter-spacing:-.04em}
+.hero-event-meta span{display:block;color:#e2e8f0;font-size:10px;margin-top:7px}
+.hero-events-empty{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:34px;border:1px solid #ffffff30;border-radius:26px;background:linear-gradient(145deg,#122344,#0877d8);color:#fff}
+.hero-events-empty strong{font:700 26px var(--display);max-width:300px}
+.hero-events-empty span{color:#d8e5fa;font-size:12px;margin-top:10px}
+@media(max-width:760px){.hero-events{height:330px;gap:9px}.hero-event-card{border-radius:18px}.hero-event-meta{padding:0 11px 13px}.hero-event-meta strong{font-size:16px}.hero-event-meta span{font-size:9px}.hero-events-empty{padding:23px}.hero-events-empty strong{font-size:22px}}.art-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:#d6b45f22;filter:blur(40px);top:12px;left:80px}.art-image{position:absolute;inset:0 10px 0 45px;border-radius:46% 46% 5px 5px;background:linear-gradient(180deg,#0f1b3333,#142b4c99),url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1100&q=85') center/cover;filter:saturate(.72);clip-path:polygon(13% 0,100% 0,100% 100%,0 100%,0 18%)}.floating-ticket{position:absolute;left:0;bottom:29px;width:218px;padding:19px 18px;background:#ffffff;color:#0f1b33;box-shadow:0 20px 55px #0008;transform:rotate(-5deg)}.ticket-top,.ticket-bottom{display:flex;justify-content:space-between;align-items:center;font:800 9px var(--display);letter-spacing:.08em}.ticket-top .gold{color:#a77c00}.ticket-dot{font-size:7px;color:#a49a83}.ticket-label{font-size:7px;letter-spacing:.18em;color:#8a806b;margin-top:28px}.ticket-big{font:700 26px/1.08 var(--display);letter-spacing:-.06em;margin:8px 0 27px}.ticket-bottom{border-top:1px dashed #c6bda9;padding-top:11px;font-size:7px;color:#817762}.ticket-code{color:#a77c00}.art-caption{position:absolute;right:5px;bottom:3px;color:#cbd5e1;font-size:9px;letter-spacing:.06em;display:flex;align-items:center;gap:9px}.hero-index{position:absolute;bottom:26px;right:6vw;color:#bcb7a7;font-size:10px;letter-spacing:.1em}.hero-index span{color:var(--gold);padding:0 6px}.search-band{margin:-1px auto 0;max-width:1120px;background:white;box-shadow:0 15px 45px #0f1b330b;padding:22px 27px;display:grid;grid-template-columns:.8fr 1.7fr;gap:25px;align-items:center;position:relative;z-index:2}.search-intro{display:flex;flex-direction:column;gap:7px}.mini-label{font-size:8px;letter-spacing:.2em;color:#a77c00;font-weight:700}.search-intro strong{font:700 14px var(--display);letter-spacing:-.03em}.search-form{display:flex;gap:8px}.search-input{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:0 12px;min-width:100px}.search-input span{font-size:22px;color:#9c8a62}.search-input input{border:0;outline:0;width:100%;padding:13px 0;font-size:10px;background:transparent}.search-form select{border:1px solid var(--line);background:white;padding:0 10px;font-size:10px;color:#5e5b53;max-width:160px}.section{padding:100px max(8vw,30px)}.events-section{max-width:1440px;margin:auto}.section-heading{display:flex;align-items:end;justify-content:space-between}.section h2,.how-copy h2,.organizer-section h2{font:700 clamp(31px,3.4vw,46px)/1.15 var(--display);letter-spacing:-.06em;margin:17px 0 0}.section h2 em,.how-copy h2 em{color:#bd8900}.dark-link{color:#292820;margin-bottom:8px}.category-row{display:flex;gap:8px;flex-wrap:wrap;margin:32px 0 25px}.chip{border:1px solid #dce4ef;background:transparent;padding:9px 15px;border-radius:30px;font-size:10px;color:#68665e;cursor:pointer}.chip.active,.chip:hover{background:#0f1b33;color:#fff;border-color:#0f1b33}.events-grid{display:flex;gap:18px;min-height:185px;overflow-x:auto;overflow-y:hidden;padding:4px 2px 18px;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#c6a45c #dce4ef}.events-grid>.event-card{flex:0 0 min(340px,32%);min-width:270px;scroll-snap-align:start}.events-grid>.loading-card,.events-grid>.empty-card{flex:0 0 100%;min-width:100%;grid-column:auto}.loading-card,.empty-card{grid-column:1/-1;border:1px dashed #d8d4c9;padding:38px;text-align:center;color:#77746a;font-size:12px}.spinner{display:inline-block;width:20px;height:20px;border:2px solid #e4ddcc;border-top-color:#bd8900;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.event-card{background:white;border:1px solid #dce4ef;overflow:hidden;transition:.25s}.event-card:hover{transform:translateY(-5px);box-shadow:0 18px 35px #0f1b3310}.event-image{height:185px;background:#24241e center/cover;position:relative}.event-category{position:absolute;left:14px;top:14px;background:#fff4c2;color:#775900;padding:7px 10px;font-size:8px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}.event-body{padding:19px}.event-date{font-size:9px;color:#a27c36;letter-spacing:.1em;font-weight:700}.event-title{font:700 19px var(--display);letter-spacing:-.04em;margin:9px 0}.event-place{font-size:10px;color:#77746b}.event-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eeeae2;margin-top:18px;padding-top:14px}.event-price{font-size:12px;font-weight:700}.event-open{font-size:10px;font-weight:700;color:#99732f}.catalog-note{text-align:center;color:#99958a;font-size:9px;margin-top:23px}.how-section{background:#eae7df;padding:90px max(9vw,30px);display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center;overflow:hidden}.how-visual{height:400px;position:relative;display:grid;place-items:center}
+.experience-visual{height:430px;display:block;isolation:isolate}
+.experience-photo{position:absolute;overflow:hidden;background-position:center;background-size:cover;border-radius:26px;box-shadow:0 24px 55px #0f1b3330;border:5px solid #fff}
+.experience-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#08152bd9)}
+.experience-photo span{position:absolute;z-index:1;left:18px;right:18px;bottom:17px;color:#fff;font:700 14px var(--display);letter-spacing:-.02em}
+.experience-photo-main{left:3%;top:2%;width:76%;height:83%;transform:rotate(-3deg);background-image:url('https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1100&q=85')}
+.experience-photo-small{right:1%;top:8%;width:40%;height:43%;transform:rotate(5deg);background-image:url('https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=85')}
+.experience-photo-detail{right:5%;bottom:0;width:45%;height:39%;transform:rotate(3deg);background-image:url('https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=85')}
+.experience-badge{position:absolute;z-index:4;left:0;bottom:6%;width:94px;height:94px;border-radius:50%;background:#d6b45f;color:#0f1b33;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 28px #0f1b3330;transform:rotate(-8deg)}
+.experience-badge strong{font:800 22px var(--display)}.experience-badge span{font-size:11px;font-weight:700}
+@media(max-width:760px){.experience-visual{height:340px}.experience-photo{border-width:3px;border-radius:18px}.experience-photo-main{width:78%;height:82%}.experience-photo-small{width:42%;height:40%}.experience-photo-detail{width:44%;height:36%}.experience-photo span{font-size:11px;left:12px;bottom:12px}.experience-badge{width:76px;height:76px}.experience-badge strong{font-size:18px}}.how-orbit{position:absolute;border:1px solid #c9c1ae;border-radius:50%;width:370px;height:370px}.orbit-two{width:300px;height:300px;border-style:dashed}.phone-card{height:330px;width:190px;background:#0f1b33;border:5px solid #263b5c;border-radius:28px;box-shadow:0 25px 50px #0f1b3330;padding:29px 17px;color:#fff;position:relative;z-index:1;transform:rotate(-7deg)}.phone-notch{position:absolute;top:7px;left:67px;width:48px;height:8px;border-radius:8px;background:#080807}.phone-brand{font:800 13px var(--display);margin-bottom:28px}.phone-brand span{color:var(--gold)}.phone-kicker{font-size:7px;color:#c4ad76;letter-spacing:.17em}.phone-event{font:700 24px/1.05 var(--display);letter-spacing:-.06em;margin:8px 0 20px}.qr-demo{width:91px;height:91px;background:white;margin:0 auto;padding:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.qr-demo span{background:#0f1b33}.qr-demo span:nth-child(2n){background:white;border:3px solid #0f1b33}.phone-ref{text-align:center;font-size:7px;letter-spacing:.2em;color:#c4b994;margin-top:14px}.how-sticker{position:absolute;right:9%;bottom:24px;background:var(--gold);color:#0f1b33;width:82px;height:82px;border-radius:50%;display:grid;place-content:center;text-align:center;font:700 16px var(--display);line-height:1}.how-sticker b{font-size:10px}.how-copy h2{margin-bottom:30px}.steps{display:flex;flex-direction:column;gap:22px}.steps article{display:grid;grid-template-columns:40px 1fr;gap:14px;border-top:1px solid #d5d0c4;padding-top:17px}.step-number{font:700 11px var(--display);color:#ad873e}.steps h3{font:700 14px var(--display);margin:0 0 6px}.steps p{font-size:11px;line-height:1.7;color:#77746a;margin:0;max-width:390px}.organizer-section{background:#0f1b33;color:#fff;padding:75px max(9vw,30px);display:flex;justify-content:space-between;align-items:center;gap:35px}.organizer-section h2{margin:17px 0}.organizer-section p{font-size:12px;color:#aab5c5;line-height:1.8;max-width:490px;margin-bottom:24px}.organizer-stat{border:1px solid #494638;padding:32px;min-width:250px;display:flex;flex-direction:column;gap:12px}.stat-symbol{font-size:30px;color:var(--gold)}.organizer-stat strong{font:700 19px var(--display)}.organizer-stat span:last-child{font-size:10px;color:#aab5c5}.trust-strip{padding:35px max(9vw,30px);display:grid;grid-template-columns:repeat(3,1fr);gap:20px;background:#f0eee8}.trust-strip>div{display:grid;grid-template-columns:35px 1fr;column-gap:12px;align-items:center}.trust-icon{grid-row:span 2;color:#a77f37;font-size:22px}.trust-qr{grid-row:span 2;width:35px;height:35px;display:block;background:#fff;padding:2px;shape-rendering:crispEdges}.trust-strip strong{font:700 11px var(--display)}.trust-strip small{font-size:9px;color:#89867d;margin-top:4px}.footer{background:#080d18;color:white;padding:35px max(6vw,25px) 20px}.footer .brand{margin-bottom:13px}.footer p{color:#99968b;font-size:10px}.footer-bottom{border-top:1px solid #263b5c;margin-top:30px;padding-top:17px;display:flex;justify-content:space-between;color:#77766d;font-size:9px}.modal{border:0;padding:0;background:transparent;max-width:min(94vw,480px);width:100%;overflow:visible}.modal::backdrop{background:#0b0b09c9;backdrop-filter:blur(5px)}.modal-card{background:#ffffff;padding:35px;position:relative;box-shadow:0 25px 80px #0005}.modal-card h2{font:700 29px var(--display);letter-spacing:-.06em;margin:15px 0 8px}.modal-card>p{font-size:11px;color:#77746b;margin-bottom:24px}.modal-close{position:absolute;right:16px;top:13px;border:0;background:transparent;font-size:27px;color:#777;cursor:pointer}.field{display:flex;flex-direction:column;gap:7px;margin:14px 0}.field label{font-size:10px;font-weight:700;color:#555248}.field input{border:1px solid #dce4ef;background:white;padding:13px;font-size:12px;outline-color:#c49a47}.hidden{display:none}.form-message{min-height:17px;color:#a04434;font-size:10px}.switch-auth{display:block;border:0;background:none;margin:17px auto 0;font-size:10px;color:#80612a;cursor:pointer}.account-tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin:22px 0 15px}.account-tab{border:0;background:none;padding:10px 5px;font-size:10px;color:#777;cursor:pointer}.account-tab.active{color:#9b742d;border-bottom:2px solid var(--gold)}.account-content{font-size:11px;color:#6f6c62;min-height:100px;line-height:1.7}.account-row{padding:12px 0;border-bottom:1px solid var(--line)}.account-row strong{display:block;color:#222;font-size:12px}.event-modal{padding:0 0 30px}.event-modal #eventDetail{padding:0 30px}.event-detail-image{height:210px;margin-bottom:23px;background:#333 center/cover}.event-detail-title{font:700 26px var(--display);letter-spacing:-.05em;margin:8px 0}.event-detail-description{font-size:11px;line-height:1.8;color:#706d64}.ticket-choice{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);padding:12px;margin:9px 0;font-size:11px}.ticket-choice button{border:0;background:#0f1b33;color:white;padding:8px 11px;font-size:10px;cursor:pointer}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#0f1b33;color:#fff;padding:13px 18px;font-size:11px;z-index:20;opacity:0;pointer-events:none;transition:.25s;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}@media(max-width:850px){.desktop-nav{gap:17px}.hero{padding-top:65px;grid-template-columns:1fr .8fr}.hero-art{height:330px}.hero-proof{flex-wrap:wrap;margin-top:35px}.search-band{margin:0 20px;grid-template-columns:1fr}.section{padding:75px 6vw}.how-section{gap:35px;padding:75px 6vw}.organizer-section{padding:65px 6vw}}@media(max-width:650px){.announcement{font-size:8px;letter-spacing:.04em}.site-header{height:68px;padding:0 12px;gap:8px}.brand{font-size:16px}.header-actions{gap:5px}.header-actions .btn-ghost{display:inline-flex;padding:10px 8px;font-size:9px;white-space:nowrap}.header-actions .btn-gold{padding:10px 8px;font-size:9px;white-space:nowrap}.menu-toggle{display:none}.desktop-nav{display:none}.hero{display:block;padding:58px 24px 58px;min-height:0}.hero h1{font-size:45px}.hero-copy{font-size:12px}.hero-art{height:275px;width:100%;margin:35px auto 0;max-width:390px}.art-image{left:45px;right:0}.floating-ticket{width:170px;padding:14px;bottom:20px}.ticket-big{font-size:21px;margin:7px 0 19px}.art-caption{font-size:7px}.hero-proof{font-size:8px;gap:8px}.hero-index{bottom:15px}.search-band{padding:20px 16px;margin:0 12px;gap:15px}.search-intro strong{font-size:13px}.search-form{display:grid;grid-template-columns:1fr 1fr}.search-input{grid-column:1/-1}.search-form select{max-width:none;padding:12px 8px}.search-form .btn{padding:12px 8px}.section{padding:65px 20px}.section-heading{align-items:start;gap:15px}.section h2,.how-copy h2,.organizer-section h2{font-size:33px}.section-heading>.text-link{font-size:9px;white-space:nowrap;margin-top:40px}.category-row{flex-wrap:nowrap;overflow:auto;padding-bottom:5px}.chip{white-space:nowrap}.events-grid{gap:14px}.events-grid>.event-card{flex-basis:84%;min-width:84%}.event-image{height:195px}.how-section{grid-template-columns:1fr;padding:60px 24px;gap:25px}.how-visual{height:340px}.how-orbit{width:300px;height:300px}.orbit-two{width:245px;height:245px}.phone-card{transform:rotate(-5deg) scale(.9)}.how-sticker{right:8%;bottom:10px}.how-copy h2{margin-bottom:23px}.organizer-section{padding:55px 24px;display:block}.organizer-stat{margin-top:30px;min-width:0}.trust-strip{padding:27px 24px;grid-template-columns:1fr;gap:19px}.footer-bottom{flex-direction:column;gap:9px}.modal-card{padding:28px 22px}.event-modal #eventDetail{padding:0 20px}.event-detail-image{height:170px}}
 
-.support-contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 25px;border-top:1px solid #34342c;border-bottom:1px solid #34342c;padding:20px 0;margin-top:22px}.support-contact>div{display:flex;flex-direction:column;gap:5px;flex:1 1 230px}.support-contact strong{font:700 13px var(--display);color:#f0d18a}.support-contact span{font-size:10px;color:#99968b}.support-contact a{font-size:11px;color:#f0d18a;text-decoration:underline;text-underline-offset:3px}.support-contact a:hover{color:#fff}.admin-dashboard{margin-top:22px}.admin-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.admin-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0}.admin-heading h3{font:800 20px var(--display);margin:0}.admin-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.admin-stat{background:#f2efe6;border:1px solid #e7dfca;padding:15px;border-radius:8px}.admin-stat small{display:block;color:#77746a;font-size:10px}.admin-stat strong{display:block;font:800 20px var(--display);margin-top:6px}.admin-panel{border:1px solid var(--line);padding:16px;margin:14px 0;background:#fff;border-radius:8px}.admin-panel h4{font:700 14px var(--display);margin:0 0 13px}.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-form-grid .field{margin:0 0 10px}.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:12px}.admin-list{display:grid;gap:9px}.admin-row{border-bottom:1px solid var(--line);padding:10px 0;font-size:11px;display:flex;justify-content:space-between;gap:12px}.admin-row small{display:block;color:var(--muted);margin-top:4px}.admin-tag{color:#9b762d;font-weight:700}.admin-hidden{display:none!important}@media(max-width:520px){.admin-form-grid{grid-template-columns:1fr}.admin-stats{grid-template-columns:1fr 1fr}}.admin-event-card{border:1px solid var(--line);padding:14px;border-radius:8px;margin:10px 0;background:#fff}.admin-event-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.admin-event-top strong{font:700 14px var(--display)}.admin-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.admin-metrics div{background:#f3f0e8;padding:9px;border-radius:6px}.admin-metrics small{display:block;font-size:9px;color:#777}.admin-metrics b{font:700 13px var(--display)}.admin-progress{height:7px;background:#e8e3d7;border-radius:8px;overflow:hidden}.admin-progress span{display:block;height:100%;background:#c49a45}.ticket-type-row{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:7px;margin:8px 0}.ticket-type-row input{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;font-size:11px}.admin-subtitle{font-size:10px;color:var(--muted);margin:4px 0 8px}@media(max-width:520px){.admin-metrics{grid-template-columns:repeat(2,1fr)}.ticket-type-row{grid-template-columns:1fr 1fr}.ticket-type-row input:first-child{grid-column:span 2}}</style>
+.support-contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 25px;border-top:1px solid #263b5c;border-bottom:1px solid #263b5c;padding:20px 0;margin-top:22px}.support-contact>div{display:flex;flex-direction:column;gap:5px;flex:1 1 230px}.support-contact strong{font:700 13px var(--display);color:#ead9ad}.support-contact span{font-size:10px;color:#99968b}.support-contact a{font-size:11px;color:#ead9ad;text-decoration:underline;text-underline-offset:3px}.support-contact a:hover{color:#fff}.admin-dashboard{margin-top:22px}.admin-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.admin-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0}.admin-heading h3{font:800 20px var(--display);margin:0}.admin-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.admin-stat{background:#f2efe6;border:1px solid #e4e8f0;padding:15px;border-radius:8px}.admin-stat small{display:block;color:#77746a;font-size:10px}.admin-stat strong{display:block;font:800 20px var(--display);margin-top:6px}.admin-panel{border:1px solid var(--line);padding:16px;margin:14px 0;background:#fff;border-radius:8px}.admin-panel h4{font:700 14px var(--display);margin:0 0 13px}.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-form-grid .field{margin:0 0 10px}.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:12px}.admin-list{display:grid;gap:9px}.admin-row{border-bottom:1px solid var(--line);padding:10px 0;font-size:11px;display:flex;justify-content:space-between;gap:12px}.admin-row small{display:block;color:var(--muted);margin-top:4px}.admin-tag{color:#a77c00;font-weight:700}.admin-hidden{display:none!important}@media(max-width:520px){.admin-form-grid{grid-template-columns:1fr}.admin-stats{grid-template-columns:1fr 1fr}}.admin-event-card{border:1px solid var(--line);padding:14px;border-radius:8px;margin:10px 0;background:#fff}.admin-event-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.admin-event-top strong{font:700 14px var(--display)}.admin-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.admin-metrics div{background:#f3f0e8;padding:9px;border-radius:6px}.admin-metrics small{display:block;font-size:9px;color:#777}.admin-metrics b{font:700 13px var(--display)}.admin-progress{height:7px;background:#e8e3d7;border-radius:8px;overflow:hidden}.admin-progress span{display:block;height:100%;background:#c49a45}.ticket-type-row{display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:7px;margin:8px 0}.ticket-type-row input{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;font-size:11px}.admin-subtitle{font-size:10px;color:var(--muted);margin:4px 0 8px}@media(max-width:520px){.admin-metrics{grid-template-columns:repeat(2,1fr)}.ticket-type-row{grid-template-columns:1fr 1fr}.ticket-type-row input:first-child{grid-column:span 2}}
+/* Correctif mobile : le tableau de bord long doit défiler dans sa propre fenêtre. */
+#accountDialog .account-card{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;}
+#accountDialog .modal-close{position:sticky;float:right;top:0;right:auto;margin:-10px -8px 0 0;z-index:5;background:#ffffff;line-height:1;padding:2px 8px;}
+#accountDialog .admin-dashboard{min-width:0;}
+
+/* BilletPro — modern polish layer: visual refinement without changing page structure or features. */
+:root{
+ --ink:#111827;--muted:#697386;--gold:#d6b45f;--gold2:#ead9ad;
+ --paper:#f5f7fb;--line:#e5eaf2;--white:#fff;--dark:#101a2e;
+ --bp-navy:#101a2e;--bp-blue:#17345e;--bp-blue2:#245b9b;
+}
+body{background:var(--paper);color:var(--ink)}
+.announcement{background:linear-gradient(90deg,#101a2e,#1b3458);color:#fff0c5}
+.site-header{height:78px;background:#ffffffed;border-bottom:1px solid #e7edf5;backdrop-filter:blur(16px);box-shadow:0 5px 25px #10213b08}
+.brand{letter-spacing:-.055em}.brand-mark{background:linear-gradient(145deg,#13223b,#24558e);color:#ead9ad;border-radius:11px;box-shadow:0 7px 18px #10213b25}
+.desktop-nav{color:#536176}.desktop-nav a{transition:color .2s}.desktop-nav a:hover{color:#bd8500}
+.btn{border-radius:10px;min-height:42px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px #10213b18}
+.btn-gold{background:linear-gradient(135deg,#ffd45c,#f3b51b);box-shadow:0 8px 20px #e3a81735}
+.btn-gold:hover{background:linear-gradient(135deg,#ffe08a,#f5c33d)}
+.btn-dark{background:linear-gradient(135deg,#14233c,#24558e)}
+.btn-outline{border-color:#d8e0ec;background:#fff;color:#26354b}
+.hero{background:#101a2e}
+.hero:before{background:radial-gradient(ellipse at 78% 28%,#245b9b88,transparent 43%),radial-gradient(ellipse at 10% 90%,#dcae2830,transparent 38%),linear-gradient(115deg,#101a2e 35%,#172d4e)}
+.hero h1{letter-spacing:-.075em}
+.hero-copy{color:#c4cfdf}
+.hero-events-loading,.hero-events-empty{background:linear-gradient(145deg,#142746,#2467ad);border:1px solid #ffffff35}
+.hero-event-card{border-radius:22px;box-shadow:0 22px 50px #02081765}
+.hero-event-card .hero-event-category{background:#ffd04d;color:#14213a;border-radius:999px}
+.search-band{border:1px solid #e8edf5;border-radius:18px;box-shadow:0 18px 50px #14213b12;padding:24px 28px}
+.search-input,.search-form select{border-radius:10px;border-color:#dce4ef;background:#fbfcfe}
+.search-input:focus-within{border-color:#e2ad28;box-shadow:0 0 0 3px #f5bd2a20}
+.search-input input{color:#18243a}
+.section{scroll-margin-top:90px}
+.section h2,.how-copy h2,.organizer-section h2{letter-spacing:-.07em}
+.chip{border-radius:999px;border-color:#dce3ed;background:#fff;transition:.2s}
+.chip.active,.chip:hover{background:#14233c;border-color:#14233c;box-shadow:0 5px 14px #14233c20}
+.events-grid{scrollbar-color:#e2b53d #e9edf4}
+.event-card{border:1px solid #e7ecf3;border-radius:18px;box-shadow:0 8px 24px #14213b08;transition:transform .25s,box-shadow .25s}
+.event-card:hover{transform:translateY(-6px);box-shadow:0 20px 42px #14213b17}
+.event-image{background-color:#dce5f0}
+.event-category{border-radius:999px;background:#fff4d4;color:#775400}
+.event-body{padding:20px}
+.event-title{color:#14213a}
+.event-foot{border-color:#edf0f5}
+.how-section{background:linear-gradient(135deg,#edf2f8,#e7edf5)}
+.experience-photo{box-shadow:0 26px 60px #14213b25}
+.experience-badge{background:linear-gradient(145deg,#ffe078,#f4b91e);box-shadow:0 14px 30px #a8791e35}
+.phone-card{background:linear-gradient(155deg,#14233c,#203e68);border-color:#344d70}
+.organizer-section{background:radial-gradient(ellipse at 90% 20%,#244d7c88,transparent 40%),linear-gradient(120deg,#101a2e,#172b49)}
+.organizer-stat{border:1px solid #52647e;border-radius:18px;background:#ffffff08;backdrop-filter:blur(8px)}
+.trust-strip{background:#eef2f7}
+.footer{background:#0c1526}
+.modal::backdrop{background:#091426bb;backdrop-filter:blur(8px)}
+.modal-card{border:1px solid #e8edf5;border-radius:20px;background:#fff;box-shadow:0 30px 90px #06132955}
+.modal-card h2{color:#14213a}
+.field input,.field select,.field textarea{border:1px solid #dce4ef;border-radius:10px;background:#fbfcfe;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:#dca91d;box-shadow:0 0 0 3px #f5bd2a22}
+.account-tabs{gap:5px;border-bottom-color:#e8edf4}
+.account-tab{border-radius:9px 9px 0 0;padding:11px 12px;transition:.2s}
+.account-tab.active{color:#9a6c00;border-bottom:3px solid #f2b91d;background:#fff9e8}
+.account-row{border-bottom-color:#edf0f5}
+.admin-stat{border:1px solid #e5eaf2;border-radius:14px;background:linear-gradient(145deg,#fff,#f4f7fb);padding:17px}
+.admin-stat strong{color:#142b4c}
+.admin-panel{border:1px solid #e5eaf2;border-radius:15px;box-shadow:0 7px 22px #14213b06}
+.admin-panel h4{color:#142b4c}
+.admin-row{border-color:#edf0f5}
+.admin-tag{background:#fff5d9;border-radius:999px;padding:5px 9px;color:#8b6200;white-space:nowrap}
+.admin-event-card{border-radius:13px;border-color:#e5eaf2}
+.toast{border-radius:12px;box-shadow:0 12px 35px #06132935;background:#14233c}
+button:focus-visible,a:focus-visible{outline:3px solid #f2bd35;outline-offset:3px}
+@media(max-width:650px){
+ .site-header{height:66px;box-shadow:0 4px 18px #10213b0b}
+ .hero{background:#101a2e}
+ .hero h1{font-size:clamp(39px,11vw,48px);line-height:1.04}
+ .hero-art{height:260px}
+ .search-band{border-radius:16px;padding:18px 14px;box-shadow:0 12px 30px #14213b12}
+ .section{padding-top:58px;padding-bottom:58px}
+ .events-grid>.event-card{flex-basis:88%;min-width:88%}
+ .event-card{border-radius:16px}
+ .event-image{height:205px}
+ .organizer-stat{border-radius:15px}
+ .modal{max-width:calc(100vw - 22px)}
+ .modal-card{border-radius:18px;padding:25px 19px}
+ .admin-panel{padding:14px}
+ .admin-heading{align-items:flex-start;flex-direction:column}
+ .admin-actions{justify-content:flex-start}
+ .admin-actions .btn{font-size:10px;padding:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+</style>
   <script>
     window.openBilletProAuth = function(mode) {
       const dialog = document.getElementById('authDialog');
@@ -44,9 +164,9 @@
 document.addEventListener('DOMContentLoaded', () => {
   const API = String(window.BILLETPRO_API_URL || 'https://billetpro-backend-production.up.railway.app').replace(/\/$/, '');
   const $ = (s, root=document) => root.querySelector(s);
-  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const qsa = (s, root=document) => [...root.querySelectorAll(s)];
   const safeStoredUser = (() => { try { return JSON.parse(localStorage.getItem('bp_user') || 'null'); } catch (_) { localStorage.removeItem('bp_user'); return null; } })();
-  const state = { events: [], filtered: [], token: localStorage.getItem('bp_token') || '', user: safeStoredUser, authMode: 'login', accountTab: 'orders' };
+  const state = { events: [], filtered: [], token: localStorage.getItem('bp_token') || '', user: safeStoredUser, authMode: 'login', accountTab: 'orders', pendingCheckout: null };
   const toast = (message) => { const el=$('#toast'); el.textContent=message; el.classList.add('show'); clearTimeout(toast.timer); toast.timer=setTimeout(()=>el.classList.remove('show'),3600); };
   const esc = (v='') => String(v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const money = n => `${Number(n||0).toLocaleString('fr-FR')} GNF`;
@@ -57,11 +177,30 @@ document.addEventListener('DOMContentLoaded', () => {
     const response=await fetch(`${API}${path}`,{...options,headers}); let data={}; try{data=await response.json()}catch{}
     if(!response.ok) throw new Error(data.message || data.error || `Erreur ${response.status}`); return data;
   }
+  function renderHeroEvents(){
+    const host=$('#heroEvents'); if(!host)return;
+    const now=Date.now();
+    const upcoming=state.events.filter(e=>e && e.title && (!e.eventDate || new Date(e.eventDate).getTime()>=now))
+      .sort((a,b)=>new Date(a.eventDate||0)-new Date(b.eventDate||0)).slice(0,3);
+    if(!upcoming.length){
+      host.innerHTML='<div class="hero-events-empty"><strong>Vos prochains rendez-vous commencent ici.</strong><span>Les affiches des événements publiés apparaîtront automatiquement dans cet espace.</span></div>';
+      return;
+    }
+    host.innerHTML=upcoming.map((e,i)=>{
+      const image=String(e.imageUrl||'').trim();
+      const style=image ? `background-image:linear-gradient(180deg,#07132905 15%,#071329e8 100%),url("${esc(image)}")` : 'background-image:linear-gradient(145deg,#172b4d,#0877d8)';
+      return `<a href="#evenements" class="hero-event-card" data-hero-event="${esc(e.id)}" style='${style}' aria-label="Découvrir ${esc(e.title)}'>
+        <span class="hero-event-category">${esc(e.category||'Événement')}</span>
+        <span class="hero-event-meta"><small>${esc(date(e.eventDate))}</small><strong>${esc(e.title)}</strong><span>⌖ ${esc(e.venue||'Lieu à confirmer')}</span></span>
+      </a>`;
+    }).join('');
+    qsa('[data-hero-event]',host).forEach(card=>card.addEventListener('click',ev=>{ev.preventDefault();openEvent(card.dataset.heroEvent)}));
+  }
   function renderEvents(list=state.events){
     const grid=$('#eventsGrid'); state.filtered=list;
     if(!list.length){grid.innerHTML=`<div class="empty-card"><strong>Aucun événement publié pour le moment.</strong><p>Revenez bientôt : le catalogue affichera ici les événements disponibles.</p></div>`;return;}
     grid.innerHTML=list.map((e,i)=>{const types=e.ticketTypes||[];const min=types.length?Math.min(...types.map(t=>Number(t.priceGnf||0))):null;return `<article class="event-card"><div class="event-image" style="background-image:linear-gradient(0deg,#1118,transparent 55%),url('${esc(e.imageUrl||'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75')}')"><span class="event-category">${esc(e.category||'Événement')}</span></div><div class="event-body"><div class="event-date">${esc(date(e.eventDate))}</div><h3 class="event-title">${esc(e.title)}</h3><div class="event-place">⌖ ${esc(e.venue||'Lieu communiqué prochainement')}</div><div class="event-foot"><span class="event-price">${min===null?'Billets à venir':`Dès ${money(min)}`}</span><a href="#evenements" class="event-open" data-event="${esc(e.id)}">Découvrir →</a></div></div></article>`}).join('');
-    $$('[data-event]',grid).forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openEvent(a.dataset.event)}));
+    qsa('[data-event]',grid).forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openEvent(a.dataset.event)}));
     startEventCarousel();
   }
   async function loadEvents(){
@@ -74,6 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try { data=await request('/api/events',{signal:controller.signal,cache:'no-store'}); }
       finally { clearTimeout(timeout); }
       state.events=Array.isArray(data)?data:(Array.isArray(data.events)?data.events:[]);
+      renderHeroEvents();
       renderEvents();
       $('#catalogNote').textContent=state.events.length
         ? 'Découvrez les événements publiés par les organisateurs.'
@@ -89,35 +229,124 @@ document.addEventListener('DOMContentLoaded', () => {
   let eventCarouselTimer=null;
   function startEventCarousel(){if(eventCarouselTimer)clearInterval(eventCarouselTimer);const grid=$('#eventsGrid');if(!grid||grid.children.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;eventCarouselTimer=setInterval(()=>{if(document.hidden||grid.matches(':hover'))return;const card=grid.querySelector('.event-card');if(!card)return;const step=card.getBoundingClientRect().width+18;const atEnd=grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-8;grid.scrollTo({left:atEnd?0:grid.scrollLeft+step,behavior:'smooth'});},4500);}
     function filterEvents(){const q=$('#searchInput').value.trim().toLocaleLowerCase('fr');const c=$('#categoryFilter').value.toLocaleLowerCase('fr');const list=state.events.filter(e=>(!q||`${e.title} ${e.description||''} ${e.venue||''}`.toLocaleLowerCase('fr').includes(q))&&(!c||String(e.category||'').toLocaleLowerCase('fr').includes(c)));renderEvents(list);}
-  function setAuthMode(mode){state.authMode=mode;window.__billetProAuthMode=mode;const reg=mode==='register';$('#authTitle').textContent=reg?'Créez votre compte.':'Connectez-vous.';$('#authDescription').textContent=reg?'Inscrivez-vous pour réserver et retrouver vos billets.':'Accédez à vos réservations et à vos billets.';$('#nameField').classList.toggle('hidden',!reg);$('#authName').required=reg;$('#authPassword').autocomplete=reg?'new-password':'current-password';$('#authSubmit').innerHTML=reg?'Créer mon compte <span>→</span>':'Se connecter <span>→</span>';$('#authSwitch').textContent=reg?'Vous avez déjà un compte ? Se connecter':'Pas encore de compte ? Créer un compte';$('#authMessage').textContent='';}
+  function setAuthMode(mode){state.authMode=mode;window.__billetProAuthMode=mode;const reg=mode==='register',verify=mode==='verify';$('#authTitle').textContent=verify?'Vérifiez votre adresse e-mail.':reg?'Créez votre compte.':'Connectez-vous.';$('#authDescription').textContent=verify?'Saisissez le code à 6 chiffres envoyé à votre adresse e-mail.':reg?'Inscrivez-vous pour réserver et retrouver vos billets.':'Accédez à vos réservations et à vos billets.';$('#nameField').classList.toggle('hidden',!reg);$('#authName').required=reg;$('#authPassword').closest('.field').classList.toggle('hidden',verify);$('#authPassword').required=!verify;$('#authEmail').readOnly=verify;$('#verificationField').classList.toggle('hidden',!verify);$('#authVerificationCode').required=verify;$('#authResendCode').classList.toggle('hidden',!verify);$('#authSwitch').classList.toggle('hidden',verify);$('#authPassword').autocomplete=reg?'new-password':'current-password';$('#authSubmit').innerHTML=verify?'Valider mon adresse <span>→</span>':reg?'Créer mon compte <span>→</span>':'Se connecter <span>→</span>';$('#authSwitch').textContent=reg?'Vous avez déjà un compte ? Se connecter':'Pas encore de compte ? Créer un compte';$('#authMessage').textContent='';}
   function openAuth(mode){setAuthMode(mode);const dialog=$('#authDialog');try{if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');}catch(err){dialog.setAttribute('open','');}}
   async function authSubmit(e){
     e.preventDefault();
-    const mode=state.authMode;
-    const submit=$('#authSubmit');
-    const message=$('#authMessage');
-    const payload={email:$('#authEmail').value.trim().toLowerCase(),password:$('#authPassword').value};
-    if(mode==='register')payload.name=$('#authName').value.trim();
-    submit.disabled=true;submit.textContent=mode==='register'?'Création du compte…':'Connexion…';
+    const mode=state.authMode,submit=$('#authSubmit'),message=$('#authMessage');
+    const email=$('#authEmail').value.trim().toLowerCase();
+    submit.disabled=true;submit.textContent=mode==='register'?'Création du compte…':mode==='verify'?'Vérification…':'Connexion…';
     message.textContent='Connexion sécurisée au serveur…';
     try{
-      const data=await request(`/api/auth/${mode==='register'?'register':'login'}`,{method:'POST',body:JSON.stringify(payload)});
-      if(!data.token||!data.user)throw new Error('Le serveur a répondu sans confirmer la session. Réessayez.');
-      state.token=data.token;state.user=data.user;
+      if(mode==='register'){
+        const payload={name:$('#authName').value.trim(),email,password:$('#authPassword').value};
+        const data=await request('/api/auth/register',{method:'POST',body:JSON.stringify(payload)});
+        $('#authEmail').value=email;setAuthMode('verify');message.textContent=data.message||'Un code de validation vient de vous être envoyé par e-mail.';return;
+      }
+      if(mode==='verify'){
+        const data=await request('/api/auth/verify-email',{method:'POST',body:JSON.stringify({email,code:$('#authVerificationCode').value.trim()})});
+        if(!data.token||!data.user)throw new Error('Validation reçue sans ouverture de session. Réessayez.');
+        state.token=data.token;state.user=data.user;
+      }else{
+        const payload={email,password:$('#authPassword').value};
+        const data=await request('/api/auth/login',{method:'POST',body:JSON.stringify(payload)});
+        if(data.verificationRequired){setAuthMode('verify');message.textContent=data.message;return;}
+        if(!data.token||!data.user)throw new Error('Le serveur a répondu sans confirmer la session. Réessayez.');
+        state.token=data.token;state.user=data.user;
+      }
       localStorage.setItem('bp_token',state.token);localStorage.setItem('bp_user',JSON.stringify(state.user));
       $('#authDialog').close();$('#loginOpen').textContent='Mon espace';
-      toast(mode==='register'?'Compte créé et connecté. Aucun e-mail de confirmation n’est requis.':'Connexion réussie.');
-      await openAccount('orders');
+      toast(mode==='verify'?'Adresse e-mail validée. Votre compte est activé.':'Connexion réussie.');syncMobileUser();
+      const pending=state.pendingCheckout;if(pending){openCheckoutForm();return;}await openAccount('orders');
     }catch(err){message.textContent=err.message||'Impossible de joindre le serveur. Vérifiez votre connexion.';}
-    finally{submit.disabled=false;submit.textContent=state.authMode==='register'?'Créer mon compte →':'Se connecter →';}
+    finally{submit.disabled=false;submit.textContent=state.authMode==='verify'?'Valider mon adresse →':state.authMode==='register'?'Créer mon compte →':'Se connecter →';}
   }
+  $('#authResendCode').addEventListener('click',async()=>{const btn=$('#authResendCode'),message=$('#authMessage');btn.disabled=true;try{const data=await request('/api/auth/resend-verification',{method:'POST',body:JSON.stringify({email:$('#authEmail').value.trim().toLowerCase()})});message.textContent=data.message||'Un nouveau code a été envoyé.';}catch(err){message.textContent=err.message;}finally{btn.disabled=false;}});
+
   async function openEvent(id){const event=state.events.find(e=>e.id===id);if(!event)return;const types=event.ticketTypes||[];$('#eventDetail').innerHTML=`<div class="event-detail-image" style="background-image:url('${esc(event.imageUrl||'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1000&q=80')}')"></div><div class="event-date">${esc(date(event.eventDate))} · ${esc(event.venue||'Lieu à confirmer')}</div><h2 class="event-detail-title">${esc(event.title)}</h2><p class="event-detail-description">${esc(event.description||'Les informations détaillées de cet événement seront communiquées par l’organisateur.')}</p><h3>Choisissez votre billet</h3>${types.length?types.map(t=>`<div class="ticket-choice"><span><strong>${esc(t.name)}</strong><br>${money(t.priceGnf)} · ${Math.max(0,Number(t.quantity)-Number(t.sold||0)-Number(t.reserved||0))} disponible(s)</span><button data-buy="${esc(t.id)}" data-event-id="${esc(event.id)}">Réserver</button></div>`).join(''):'<p>Les catégories de billets ne sont pas encore disponibles.</p>'}`;
-    $$('[data-buy]',$('#eventDetail')).forEach(b=>b.addEventListener('click',()=>createOrder(b.dataset.buy,b.dataset.eventId)));$('#eventDialog').showModal();}
-  async function createOrder(ticketTypeId,eventId){if(!state.token){$('#eventDialog').close();openAuth('login');toast('Connectez-vous pour réserver votre billet.');return;}const quantity=Number(prompt('Combien de billets souhaitez-vous réserver ? (1 à 10)','1'));if(!Number.isInteger(quantity)||quantity<1||quantity>10)return;try{const result=await request('/api/orders',{method:'POST',body:JSON.stringify({eventId,ticketTypeId,quantity})});$('#eventDialog').close();toast(`Commande ${result.order?.id||''} créée. Paiement en attente : le paiement Djomy réel doit encore être activé.`);openAccount('orders');}catch(err){toast(err.message);}}
-  async function openAccount(tab='orders'){if(!state.token){openAuth('login');return;}try{const fresh=await request('/api/auth/me');if(fresh?.user){state.user=fresh.user;localStorage.setItem('bp_user',JSON.stringify(state.user));}}catch(err){toast('Impossible de vérifier les droits du compte.');}state.accountTab=tab;$('#accountName').textContent=state.user?.name||'Mon espace';const role=String(state.user?.role||'CUSTOMER').toUpperCase();$('#accountEmail').textContent=(state.user?.email||'')+' · '+(role==='ADMIN'?'ADMINISTRATEUR':role==='ORGANIZER'?'ORGANISATEUR':'CLIENT');$('#adminActivationOpen').classList.toggle('hidden',role==='ADMIN'||String(state.user?.email||'').toLowerCase()!=='kabamoussa624@gmail.com');const canManage=role==='ADMIN'||role==='ORGANIZER';$('#adminOrganizerPanel').classList.toggle('admin-hidden',role!=='ADMIN');$('#adminDashboard').classList.toggle('admin-hidden',!canManage);$('.account-tabs').classList.toggle('admin-hidden',canManage);$('#accountContent').classList.toggle('admin-hidden',canManage);$('#accountDialog').showModal();if(canManage)await loadAdminDashboard();else await loadAccountTab();}
-  async function loadAccountTab(){ $$( '.account-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.accountTab));const box=$('#accountContent');box.textContent='Chargement…';try{if(state.accountTab==='orders'){const response=await request('/api/orders/mine');const data=Array.isArray(response)?response:(response.orders||[]);box.innerHTML=data.length?data.map(o=>`<div class="account-row"><strong>${esc(o.ticketType?.event?.title||'Événement')}</strong>${esc(o.ticketType?.name||'Billet')} · ${o.quantity} place(s)<br>${money(o.totalGnf)} · ${esc(o.status)}<br><small>Référence : ${esc(o.reference)}</small></div>`).join(''):'Aucune commande pour le moment.';}else{const response=await request('/api/tickets/mine');const data=Array.isArray(response)?response:(response.tickets||[]);box.innerHTML=data.length?data.map(t=>`<div class="account-row"><strong>${esc(t.event?.title||'Événement')}</strong>${esc(t.status||'Billet')}<br><small>${esc(t.code||'')}</small></div>`).join(''):'Aucun billet confirmé pour le moment.';}}catch(err){box.textContent=err.message;}}
-  async function loadAdminDashboard(){const stats=$('#adminStats');stats.innerHTML='<div class="admin-stat">Chargement…</div>';try{const d=await request('/api/admin/overview');const s=d.stats||{};stats.innerHTML=[['Événements',s.events],['Billets vendus',s.sold],['Billets restants',s.remaining],['Réservations en attente',s.pendingReserved],['Capacité totale',s.capacity],['Recettes encaissées',money(s.paidRevenue)],['Paiements en attente',money(s.pendingAmount)]].map(([k,v])=>'<div class="admin-stat"><small>'+esc(k)+'</small><strong>'+esc(v??0)+'</strong></div>').join('');$('#adminRecentOrders').innerHTML=(d.recentOrders||[]).length?d.recentOrders.map(o=>'<div class="admin-row"><span><strong>'+esc(o.customer||'Client')+'</strong><small>'+esc(o.email||'')+' · '+esc(o.ticketType||'Billet')+' · '+esc(o.quantity)+' place(s) · '+money(o.total)+'</small></span><span class="admin-tag">'+esc(o.status)+'</span></div>').join(''):'Aucune commande enregistrée.';$('#adminLatestEvents').innerHTML=(d.events||[]).length?d.events.map(e=>'<div class="admin-event-card"><div class="admin-event-top"><span><strong>'+esc(e.title)+'</strong><small class="admin-subtitle">'+esc(date(e.eventDate))+' · '+esc(e.venue)+'</small></span><span class="admin-tag">'+esc(e.fillRate)+'% vendu</span></div><div class="admin-metrics"><div><small>Vendus</small><b>'+esc(e.sold)+'</b></div><div><small>Restants</small><b>'+esc(e.remaining)+'</b></div><div><small>Recettes encaissées</small><b>'+esc(money(e.paidRevenue))+'</b></div></div><div class="admin-progress"><span style="width:'+Math.min(100,Math.max(0,Number(e.fillRate)||0))+'%"></span></div>'+(e.ticketTypes||[]).map(t=>'<div class="admin-row"><span>'+esc(t.name)+'<small>'+esc(t.sold)+' payés · '+esc(t.pendingReserved)+' en attente · '+esc(t.remaining)+' restants</small></span><span class="admin-tag">'+esc(money(t.paidRevenue))+'</span></div>').join('')+'</div>').join(''):'Aucun événement créé.';}catch(err){stats.innerHTML='<div class="admin-stat">'+esc(err.message)+'</div>';$('#adminRecentOrders').textContent='Données indisponibles';$('#adminLatestEvents').textContent='Données indisponibles';}}
+    qsa('[data-buy]',$('#eventDetail')).forEach(b=>b.addEventListener('click',()=>createOrder(b.dataset.buy,b.dataset.eventId)));$('#eventDialog').showModal();}
+  function createOrder(ticketTypeId,eventId){
+    const event=state.events.find(item=>String(item.id)===String(eventId));
+    const ticket=(event?.ticketTypes||[]).find(item=>String(item.id)===String(ticketTypeId));
+    state.pendingCheckout={ticketTypeId,eventId,eventTitle:event?.title||'Votre événement',ticketName:ticket?.name||'Billet',priceGnf:Number(ticket?.priceGnf||0)};
+    if(!state.token){$('#eventDialog').close();openAuth('login');toast('Connectez-vous ou créez un compte pour poursuivre votre achat.');return;}
+    openCheckoutForm();
+  }
+  function openCheckoutForm(){
+    const pending=state.pendingCheckout;if(!pending)return;
+    $('#checkoutEvent').textContent=pending.eventTitle;
+    $('#checkoutTicket').textContent=pending.ticketName+' · '+money(pending.priceGnf);
+    $('#checkoutQuantity').value='1';$('#checkoutPhone').value='+224';$('#checkoutMessage').textContent='';
+    $('#checkoutDialog').showModal();
+  }
+  async function submitCheckout(e){
+    e.preventDefault();const pending=state.pendingCheckout;
+    if(!pending||!state.token){toast('Votre session a expiré. Reconnectez-vous pour continuer.');$('#checkoutDialog').close();openAuth('login');return;}
+    const quantity=Number($('#checkoutQuantity').value);
+    const method=$('#checkoutPaymentMethod').value;
+    let payerNumber=$('#checkoutPhone').value.replace(/[\\s-]/g,'');
+    const localNumber=payerNumber.replace(/^(?:00224|\\+224)/,'');
+    if(!Number.isInteger(quantity)||quantity<1||quantity>10){$('#checkoutMessage').textContent='Choisissez entre 1 et 10 billets.';return;}
+    if(method==='MOBILE'&&!/^[0-9]{9}$/.test(localNumber)){$('#checkoutMessage').textContent='Saisissez un numéro guinéen valide à 9 chiffres, avec +224.';return;}
+    if(method==='MOBILE')payerNumber='+224'+localNumber;
+    const submit=$('#checkoutSubmit');submit.disabled=true;submit.textContent='Création de la commande…';
+    $('#checkoutMessage').textContent='Enregistrement sécurisé de votre réservation…';
+    try{
+      const created=await request('/api/orders',{method:'POST',body:JSON.stringify({eventId:pending.eventId,ticketTypeId:pending.ticketTypeId,quantity})});
+      const order=created.order;if(!order?.id)throw new Error('La commande n’a pas reçu de référence. Contactez le support BilletPro.');
+      if(method==='WALLET'){
+        $('#checkoutMessage').textContent='Paiement avec votre portefeuille BilletPro…';
+        const payment=await request('/api/orders/'+encodeURIComponent(order.id)+'/pay-wallet',{method:'POST'});
+        state.pendingCheckout=null;$('#checkoutDialog').close();toast('Achat confirmé avec votre portefeuille.');await openAccount('wallet');return;
+      }
+      $('#checkoutMessage').textContent='Commande créée. Connexion à Djomy…';
+      const payment=await request('/api/orders/'+encodeURIComponent(order.id)+'/pay',{method:'POST',body:JSON.stringify({payerNumber,allowedPaymentMethods:['OM','MOMO']})});
+      if(typeof payment.paymentUrl!=='string'||!payment.paymentUrl.startsWith('https://'))throw new Error('Djomy n’a pas fourni de lien de paiement sécurisé.');
+      state.pendingCheckout=null;$('#checkoutDialog').close();toast('Redirection vers le paiement sécurisé…');window.location.assign(payment.paymentUrl);
+    }catch(err){$('#checkoutMessage').textContent='Achat non finalisé : '+err.message+'. Vos informations restent affichées ; vous pouvez réessayer.';console.error('BilletPro checkout error:',err);}
+    finally{submit.disabled=false;submit.textContent='Continuer vers le paiement';}
+  }
+  async function openAccount(tab='orders'){if(!state.token){openAuth('login');return;}try{const fresh=await request('/api/auth/me');if(fresh?.user){state.user=fresh.user;localStorage.setItem('bp_user',JSON.stringify(state.user));}}catch(err){toast('Impossible de vérifier les droits du compte.');}state.accountTab=tab;$('#accountName').textContent=state.user?.name||'Mon espace';const role=String(state.user?.role||'CUSTOMER').toUpperCase();$('#accountEmail').textContent=(state.user?.email||'')+' · '+(role==='ADMIN'?'ADMINISTRATEUR':role==='ORGANIZER'?'ORGANISATEUR':'CLIENT');$('#adminActivationOpen').classList.toggle('hidden',role==='ADMIN'||String(state.user?.email||'').toLowerCase()!=='kabamoussa624@gmail.com');const canManage=role==='ADMIN'||role==='ORGANIZER';$('#adminOrganizerPanel').classList.toggle('admin-hidden',role!=='ADMIN');$('#adminDashboard').classList.toggle('admin-hidden',!canManage);$('#adminWalletPanel').classList.toggle('admin-hidden',role!=='ADMIN');$('.account-tabs').classList.toggle('admin-hidden',canManage);$('#accountContent').classList.toggle('admin-hidden',canManage);$('.account-tab[data-tab="wallet"]').classList.toggle('admin-hidden',canManage);$('#accountDialog').showModal();if(canManage){await loadAdminDashboard();if(role==='ADMIN')await loadAdminWalletTransactions();}else await loadAccountTab();}
+  async function loadAccountTab(){ qsa('.account-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===state.accountTab));const box=$('#accountContent');box.textContent='Chargement…';try{if(state.accountTab==='orders'){const response=await request('/api/orders/mine');const data=Array.isArray(response)?response:(response.orders||[]);box.innerHTML=data.length?data.map(o=>`<div class="account-row"><strong>${esc(o.event?.title||'Événement')}</strong>${esc(o.ticketType?.name||'Billet')} · ${o.quantity} place(s)<br>${money(o.total)} · ${esc(o.status)}<br><small>Référence : ${esc(o.id)}</small></div>`).join(''):'Aucune commande pour le moment.';}else if(state.accountTab==='wallet'){await loadClientWallet();return;}else{const response=await request('/api/tickets/mine');const data=Array.isArray(response)?response:(response.tickets||[]);box.innerHTML=data.length?data.map(t=>`<div class="account-row"><strong>${esc(t.event?.title||'Événement')}</strong>${esc(t.status||'Billet')}<br><small>${esc(t.code||'')}</small></div>`).join(''):'Aucun billet confirmé pour le moment.';}}catch(err){box.textContent=err.message;}}
+  async function loadAdminDashboard(){const stats=$('#adminStats');stats.innerHTML='<div class="admin-stat">Chargement…</div>';try{const d=await request('/api/admin/overview');const s=d.stats||{};stats.innerHTML=[['Utilisateurs inscrits',s.users],['Événements',s.events],['Billets vendus',s.sold],['Billets restants',s.remaining],['Réservations en attente',s.pendingReserved],['Capacité totale',s.capacity],['Recettes encaissées',money(s.paidRevenue)],['Paiements en attente',money(s.pendingAmount)]].map(([k,v])=>'<div class="admin-stat"><small>'+esc(k)+'</small><strong>'+esc(v??0)+'</strong></div>').join('');$('#adminRecentOrders').innerHTML=(d.recentOrders||[]).length?d.recentOrders.map(o=>'<div class="admin-row"><span><strong>'+esc(o.customer||'Client')+'</strong><small>'+esc(o.email||'')+' · '+esc(o.ticketType||'Billet')+' · '+esc(o.quantity)+' place(s) · '+money(o.total)+'</small></span><span class="admin-tag">'+esc(o.status)+'</span></div>').join(''):'Aucune commande enregistrée.';$('#adminLatestEvents').innerHTML=(d.events||[]).length?d.events.map(e=>'<div class="admin-event-card"><div class="admin-event-top"><span><strong>'+esc(e.title)+'</strong><small class="admin-subtitle">'+esc(date(e.eventDate))+' · '+esc(e.venue)+'</small></span><span class="admin-tag">'+esc(e.fillRate)+'% vendu</span></div><div class="admin-metrics"><div><small>Vendus</small><b>'+esc(e.sold)+'</b></div><div><small>Restants</small><b>'+esc(e.remaining)+'</b></div><div><small>Recettes encaissées</small><b>'+esc(money(e.paidRevenue))+'</b></div></div><div class="admin-progress"><span style="width:'+Math.min(100,Math.max(0,Number(e.fillRate)||0))+'%"></span></div>'+(e.ticketTypes||[]).map(t=>'<div class="admin-row"><span>'+esc(t.name)+'<small>'+esc(t.sold)+' payés · '+esc(t.pendingReserved)+' en attente · '+esc(t.remaining)+' restants</small></span><span class="admin-tag">'+esc(money(t.paidRevenue))+'</span></div>').join('')+'</div>').join(''):'Aucun événement créé.';}catch(err){stats.innerHTML='<div class="admin-stat">'+esc(err.message)+'</div>';$('#adminRecentOrders').textContent='Données indisponibles';$('#adminLatestEvents').textContent='Données indisponibles';}}
   $('#adminOrganizerForm').addEventListener('submit',async ev=>{ev.preventDefault();const msg=$('#adminOrganizerMessage');const button=$('#adminOrganizerForm button[type="submit"]');button.disabled=true;msg.textContent='Activation en cours…';try{const result=await request('/api/admin/organizers',{method:'POST',body:JSON.stringify({email:$('#adminOrganizerEmail').value.trim()})});msg.textContent=result.message||'Compte organisateur activé.';$('#adminOrganizerForm').reset();}catch(err){msg.textContent='Échec : '+err.message;}finally{button.disabled=false;}});
+  async function loadClientWallet(){
+    const box=$('#accountContent');
+    box.innerHTML='<div class="account-row"><strong>Mon portefeuille BilletPro</strong><span>Chargement du solde…</span></div>';
+    try{
+      const data=await request('/api/wallet/me');
+      const wallet=data.wallet||data;
+      const balance=Number(wallet.balanceGnf??wallet.balance??0);
+      box.innerHTML='<div class="admin-stats"><div class="admin-stat"><small>Solde disponible</small><strong>'+money(balance)+'</strong></div></div><div class="account-row"><strong>Rechargement du portefeuille</strong><p>La recharge Orange Money et MTN Mobile Money sera proposée dès que l’intégration sécurisée Djomy sera activée. Aucun paiement ne sera demandé pour le moment.</p><button class="btn btn-outline" type="button" disabled aria-disabled="true">Recharge bientôt disponible</button></div><div class="account-row"><strong>Historique du portefeuille</strong><div id="clientWalletHistory">Chargement…</div></div><p class="admin-subtitle">Le portefeuille sert uniquement aux achats sur BilletPro. Les retraits et transferts entre clients ne sont pas autorisés.</p>';
+      try{
+        const history=await request('/api/wallet/transactions');
+        const items=history.transactions||[];
+        $('#clientWalletHistory').innerHTML=items.length?items.map(t=>'<div class="account-row"><strong>'+esc(t.label||t.type||'Opération')+'</strong>'+money(t.amountGnf||t.amount)+' · '+esc(t.status||'')+'<br><small>'+esc(t.createdAt||'')+'</small></div>').join(''):'Aucun mouvement enregistré.';
+      }catch(err){$('#clientWalletHistory').textContent=err.message;}
+    }catch(err){
+      box.innerHTML='<div class="account-row"><strong>Portefeuille en préparation</strong><p>Le solde et les opérations seront affichés lorsque le service portefeuille sera activé sur le serveur.</p><p class="form-message">'+esc(err.message)+'</p><small>Les recharges et achats ne sont pas simulés.</small></div>';
+    }
+  }
+  async function loadAdminWalletTransactions(){
+    const host=$('#adminWalletTransactions');if(!host)return;
+    host.textContent='Chargement des mouvements…';
+    try{const data=await request('/api/admin/wallet/transactions');const items=data.transactions||[];host.innerHTML=items.length?items.map(t=>'<div class="admin-row"><span><strong>'+esc(t.customerName||t.email||'Client')+'</strong><small>'+esc(t.destination||t.type||'Opération')+' · '+esc(t.reference||'')+' · '+esc(t.createdAt||'')+'</small></span><span class="admin-tag">'+money(t.amountGnf||t.amount)+' · '+esc(t.status||'')+'</span></div>').join(''):'Aucun mouvement enregistré.';}
+    catch(err){host.textContent='Historique indisponible : '+err.message;}
+  }
+  $('#adminWalletTransferForm').addEventListener('submit',async ev=>{
+    ev.preventDefault();
+    const msg=$('#adminWalletTransferMessage'),btn=$('#adminWalletTransferForm button[type="submit"]');
+    const destination=$('#walletTransferDestination').value,phone=$('#walletTransferPhone').value.trim();
+    const payload={email:$('#walletRecipient').value.trim(),amountGnf:Number($('#walletTransferAmount').value),destination,phone:phone||undefined,note:$('#walletTransferNote').value.trim()};
+    if(!Number.isSafeInteger(payload.amountGnf)||payload.amountGnf<1){msg.textContent='Montant invalide.';return;}
+    if(destination!=='WALLET'&&!/^(?:00224|\\+224)[0-9]{9}$/.test(phone)){msg.textContent='Un numéro guinéen valide est requis pour ce transfert.';return;}
+    if(destination!=='WALLET'){msg.textContent='Les décaissements Orange Money / MTN seront activés après confirmation de l’API Djomy. Aucun transfert externe n’a été lancé.';return;}
+    btn.disabled=true;msg.textContent='Vérification et enregistrement du transfert…';
+    try{const result=await request('/api/admin/wallet/transfers',{method:'POST',body:JSON.stringify(payload)});msg.textContent=result.message||'Transfert enregistré.';$('#adminWalletTransferForm').reset();await loadAdminWalletTransactions();}
+    catch(err){msg.textContent='Transfert non effectué : '+err.message;}
+    finally{btn.disabled=false;}
+  });
+  $('#adminWalletRefresh').addEventListener('click',loadAdminWalletTransactions);
   $('#adminRefresh').addEventListener('click',loadAdminDashboard);
   $('#adminDjomyTest').addEventListener('click',async()=>{const btn=$('#adminDjomyTest'),msg=$('#adminExportMessage');btn.disabled=true;msg.textContent='Vérification de la connexion Djomy Sandbox…';try{const result=await request('/api/admin/djomy/test-auth');msg.textContent=result.message||'Authentification Djomy réussie. Aucun paiement effectué.';}catch(err){msg.textContent='Test Djomy échoué : '+err.message;}finally{btn.disabled=false;}});
   $('#adminExport').addEventListener('click',async()=>{const btn=$('#adminExport'),msg=$('#adminExportMessage');btn.disabled=true;msg.textContent='Préparation du rapport comptable…';try{const result=await request('/api/admin/orders/export');const rows=Array.isArray(result.orders)?result.orders:[];const columns=[['reference','Référence'],['createdAt','Date commande'],['customer','Client'],['email','E-mail'],['event','Événement'],['eventDate','Date événement'],['ticketType','Catégorie'],['unitPrice','Prix unitaire GNF'],['quantity','Quantité'],['totalGnf','Total GNF'],['status','Statut paiement'],['paymentRef','Référence paiement']];const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';const csv='\uFEFF'+[columns.map(c=>cell(c[1])).join(';'),...rows.map(row=>columns.map(c=>cell(row[c[0]] instanceof Object?JSON.stringify(row[c[0]]):row[c[0]])).join(';'))].join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='billetpro-comptabilite-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);msg.textContent=rows.length+' commande(s) exportée(s). Les commandes sont classées par date.';}catch(err){msg.textContent='Export impossible : '+err.message;}finally{btn.disabled=false;}});
@@ -125,12 +354,310 @@ document.addEventListener('DOMContentLoaded', () => {
   $('#addTicketType').addEventListener('click',()=>{const row=document.createElement('div');row.className='ticket-type-row';row.innerHTML='<input class="adm-ticket-name" aria-label="Type de billet" placeholder="VIP" required><input class="adm-ticket-price" aria-label="Prix en GNF" type="number" min="0" placeholder="Prix GNF" required><input class="adm-ticket-qty" aria-label="Quantité" type="number" min="1" placeholder="Quantité" required><button type="button" class="btn btn-outline remove-ticket-type" aria-label="Supprimer">×</button>';row.querySelector('button').addEventListener('click',()=>row.remove());$('#adminTicketTypes').appendChild(row);});
   async function compressPoster(file){if(!file)return undefined;if(!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error('Choisissez une image JPG, PNG ou WebP.');const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const scale=Math.min(1,1400/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/jpeg',0.78);if(data.length>1050000)data=canvas.toDataURL('image/jpeg',0.58);if(data.length>1100000)throw new Error('Affiche trop volumineuse. Choisissez une image plus légère.');return data;}finally{URL.revokeObjectURL(url);}}
   $('#adminEventForm').addEventListener('submit',async ev=>{ev.preventDefault();const msg=$('#adminEventMessage');const submit=$('#adminEventForm button[type="submit"]');msg.textContent='Publication en cours…';submit.disabled=true;try{const eventDate=new Date($('#admEventDate').value);if(Number.isNaN(+eventDate))throw new Error('Date invalide');const rows=Array.from($('#adminTicketTypes').querySelectorAll('.ticket-type-row'));const ticketTypes=rows.map(row=>({name:row.querySelector('.adm-ticket-name').value.trim(),priceGnf:Number(row.querySelector('.adm-ticket-price').value),quantity:Number(row.querySelector('.adm-ticket-qty').value)}));if(!ticketTypes.length||ticketTypes.some(t=>!t.name||!Number.isInteger(t.priceGnf)||t.priceGnf<0||!Number.isInteger(t.quantity)||t.quantity<1))throw new Error('Vérifiez les tarifs et les quantités.');const file=$('#admEventPoster').files[0];let imageUrl=$('#admEventImage').value.trim()||undefined;if(imageUrl&&!/^https:\/\//i.test(imageUrl))throw new Error('Le lien de l’affiche doit commencer par https://');if(file){try{imageUrl=await compressPoster(file);}catch(imageError){if(!imageUrl)throw new Error('L’affiche sélectionnée ne peut pas être lue. Choisissez une image JPG ou PNG valide, ou utilisez un lien HTTPS.');msg.textContent='Affiche non lisible : publication sans cette image…';}}const body={title:$('#admEventTitle').value.trim(),eventDate:eventDate.toISOString(),venue:$('#admEventVenue').value.trim(),category:$('#admEventCategory').value.trim()||undefined,description:$('#admEventDescription').value.trim()||undefined,imageUrl,ticketTypes};await request('/api/events',{method:'POST',body:JSON.stringify(body)});msg.textContent='Événement publié avec succès.';$('#adminEventForm').reset();$('#adminTicketTypes').innerHTML='<div class="ticket-type-row"><input class="adm-ticket-name" aria-label="Type de billet" value="Standard" required><input class="adm-ticket-price" aria-label="Prix en GNF" type="number" min="0" placeholder="Prix GNF" required><input class="adm-ticket-qty" aria-label="Quantité" type="number" min="1" placeholder="Quantité" required></div>';await loadAdminDashboard();await loadEvents();}catch(err){msg.textContent='Échec : '+err.message;}finally{submit.disabled=false;}});
-  function logout(){state.token='';state.user=null;localStorage.removeItem('bp_token');localStorage.removeItem('bp_user');$('#accountDialog').close();toast('Vous êtes déconnecté.');}
-  $('#year').textContent=new Date().getFullYear();$('#loginOpen').addEventListener('click',()=>state.token?openAccount():openAuth('login'));$('#registerOpen').addEventListener('click',()=>openAuth('register'));$('#authClose').addEventListener('click',()=>$('#authDialog').close());$('#authSwitch').addEventListener('click',()=>setAuthMode(state.authMode==='login'?'register':'login'));$('#authForm').addEventListener('submit',authSubmit);$('#accountClose').addEventListener('click',()=>$('#accountDialog').close());$('#eventClose').addEventListener('click',()=>$('#eventDialog').close());$('#logoutButton').addEventListener('click',logout);$('#adminActivationOpen').addEventListener('click',()=>{ $('#adminActivationEmail').value=String(state.user?.email||'').toLowerCase();$('#adminActivationMessage').textContent='';$('#adminBootstrapToken').value='';$('#adminActivationDialog').showModal();});$('#adminActivationClose').addEventListener('click',()=>$('#adminActivationDialog').close());$('#adminActivationForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#adminActivationSubmit'),msg=$('#adminActivationMessage'),secret=$('#adminBootstrapToken').value;btn.disabled=true;msg.textContent='Vérification sécurisée en cours…';try{const result=await request('/api/admin/bootstrap',{method:'POST',headers:{'x-admin-bootstrap-token':secret},body:JSON.stringify({email:$('#adminActivationEmail').value})});if(!result.success)throw new Error(result.message||'Activation impossible');msg.textContent='Compte administrateur activé. Reconnexion en cours…';$('#adminActivationDialog').close();localStorage.removeItem('bp_token');localStorage.removeItem('bp_user');state.token='';state.user=null;toast('Compte administrateur activé. Connectez-vous à nouveau.');openAuth('login');}catch(err){msg.textContent=err.message||'Erreur pendant l’activation.';}finally{btn.disabled=false;}});$('#accountContent').addEventListener('click',()=>{});$$( '.account-tab').forEach(b=>b.addEventListener('click',()=>{state.accountTab=b.dataset.tab;loadAccountTab()}));$('#searchForm').addEventListener('submit',e=>{e.preventDefault();filterEvents()});$('#searchInput').addEventListener('input',filterEvents);$('#categoryFilter').addEventListener('change',filterEvents);$$( '.chip').forEach(b=>b.addEventListener('click',()=>{$$( '.chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');$('#categoryFilter').value=b.dataset.category;filterEvents()}));$('#organizerOpen').addEventListener('click',()=>{if(state.user?.role==='ORGANIZER'||state.user?.role==='ADMIN'){toast('Espace organisateur : connectez-vous pour accéder au tableau de bord.');openAccount('orders')}else{toast('La création et l’attribution des comptes organisateurs doivent être validées par BilletPro.');openAuth('login')}});
-  if(state.user)$('#loginOpen').textContent='Mon espace';loadEvents();
+  function logout(){state.token='';state.user=null;syncMobileUser();localStorage.removeItem('bp_token');localStorage.removeItem('bp_user');$('#accountDialog').close();toast('Vous êtes déconnecté.');}
+  $('#checkoutPaymentMethod').addEventListener('change',()=>{const wallet=$('#checkoutPaymentMethod').value==='WALLET';$('#checkoutPhoneField').classList.toggle('hidden',wallet);$('#checkoutPhone').required=!wallet;});$('#checkoutForm').addEventListener('submit',submitCheckout);$('#checkoutClose').addEventListener('click',()=>$('#checkoutDialog').close());
+  $('#year').textContent=new Date().getFullYear();$('#loginOpen').addEventListener('click',()=>state.token?openAccount():openAuth('login'));$('#registerOpen').addEventListener('click',()=>openAuth('register'));$('#authClose').addEventListener('click',()=>$('#authDialog').close());$('#authSwitch').addEventListener('click',()=>setAuthMode(state.authMode==='login'?'register':'login'));$('#authForm').addEventListener('submit',authSubmit);$('#accountClose').addEventListener('click',()=>$('#accountDialog').close());$('#eventClose').addEventListener('click',()=>$('#eventDialog').close());$('#logoutButton').addEventListener('click',logout);$('#adminActivationOpen').addEventListener('click',()=>{ $('#adminActivationEmail').value=String(state.user?.email||'').toLowerCase();$('#adminActivationMessage').textContent='';$('#adminBootstrapToken').value='';$('#adminActivationDialog').showModal();});$('#adminActivationClose').addEventListener('click',()=>$('#adminActivationDialog').close());$('#adminActivationForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('#adminActivationSubmit'),msg=$('#adminActivationMessage'),secret=$('#adminBootstrapToken').value;btn.disabled=true;msg.textContent='Vérification sécurisée en cours…';try{const result=await request('/api/admin/bootstrap',{method:'POST',headers:{'x-admin-bootstrap-token':secret},body:JSON.stringify({email:$('#adminActivationEmail').value})});if(!result.success)throw new Error(result.message||'Activation impossible');msg.textContent='Compte administrateur activé. Reconnexion en cours…';$('#adminActivationDialog').close();localStorage.removeItem('bp_token');localStorage.removeItem('bp_user');state.token='';state.user=null;toast('Compte administrateur activé. Connectez-vous à nouveau.');openAuth('login');}catch(err){msg.textContent=err.message||'Erreur pendant l’activation.';}finally{btn.disabled=false;}});$('#accountContent').addEventListener('click',()=>{});qsa('.account-tab').forEach(b=>b.addEventListener('click',()=>{state.accountTab=b.dataset.tab;loadAccountTab()}));$('#searchForm').addEventListener('submit',e=>{e.preventDefault();filterEvents()});$('#searchInput').addEventListener('input',filterEvents);$('#categoryFilter').addEventListener('change',filterEvents);qsa('.chip').forEach(b=>b.addEventListener('click',()=>{qsa('.chip').forEach(c=>c.classList.remove('active'));b.classList.add('active');$('#categoryFilter').value=b.dataset.category;filterEvents()}));$('#organizerOpen').addEventListener('click',()=>{if(state.user?.role==='ORGANIZER'||state.user?.role==='ADMIN'){toast('Espace organisateur : connectez-vous pour accéder au tableau de bord.');openAccount('orders')}else{toast('La création et l’attribution des comptes organisateurs doivent être validées par BilletPro.');openAuth('login')}});
+
+  // Navigation mobile type application : chaque onglet affiche son écran dédié.
+  const mobileTabs={home:'mobileAppHome',wallet:'mobileWalletScreen',tickets:'mobileTicketsScreen',account:'mobileAccountScreen'};
+  function showMobileTab(tab){
+    if(!window.matchMedia('(max-width:650px)').matches)return;
+    Object.entries(mobileTabs).forEach(([key,id])=>{const el=$('#'+id);if(el)el.style.display=key===tab?'block':'none';});
+    const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display=tab==='home'?'block':'none';
+    qsa('#mobileBottomNav [data-mobile-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.mobileTab===tab));
+    if(tab==='tickets')loadMobileTickets();
+    if(tab==='wallet')loadMobileWallet();
+    if(tab==='account')renderMobileAccount();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function renderMobileAccount(){
+    const summary=$('#mobileAccountSummary');if(!summary)return;
+    if(state.user){summary.innerHTML='<div><small>Connecté en tant que</small><strong>'+esc(state.user.name||'Client')+'</strong></div><button type="button" id="mobileAccountOpen">Mon espace</button>';}
+    else{summary.innerHTML='<div><small>Votre espace personnel</small><strong>Visiteur</strong></div><button type="button" id="mobileAccountOpen">Connexion</button>';}
+    $('#mobileAccountOpen').onclick=()=>state.token?openAccount('orders'):openAuth('login');
+    $('#mobileOrdersOpen').onclick=()=>state.token?openAccount('orders'):openAuth('login');
+    $('#mobileProfileOpen').onclick=()=>state.token?openAccount('orders'):openAuth('login');
+    $('#mobileLogout').style.display=state.token?'block':'none';
+  }
+  async function loadMobileWallet(){
+    const balanceNode=$('#mobileWalletBalance'),statusNode=$('#mobileWalletStatus'),historyNode=$('#mobileWalletHistory');
+    if(!state.token){
+      if(balanceNode)balanceNode.textContent='— GNF';
+      if(statusNode)statusNode.textContent='Connectez-vous pour consulter votre solde';
+      if(historyNode)historyNode.innerHTML='<div class="mobile-empty-state"><span class="empty-symbol">▤</span>Connectez-vous pour consulter vos transactions.<p><button class="btn btn-dark" id="mobileWalletLogin">Se connecter</button></p></div>';
+      const login=$('#mobileWalletLogin');if(login)login.onclick=()=>openAuth('login');
+      return;
+    }
+    if(balanceNode)balanceNode.textContent='Chargement…';
+    if(statusNode)statusNode.textContent='Mise à jour du portefeuille';
+    if(historyNode)historyNode.innerHTML='<div class="mobile-empty-state">Chargement des transactions…</div>';
+    try{
+      const [walletData,historyData]=await Promise.all([request('/api/wallet/me'),request('/api/wallet/transactions')]);
+      const wallet=walletData.wallet||walletData;
+      if(balanceNode)balanceNode.textContent=money(wallet.balanceGnf??wallet.balance??0);
+      if(statusNode)statusNode.textContent='Utilisable pour vos achats de billets BilletPro';
+      const items=Array.isArray(historyData.transactions)?historyData.transactions:[];
+      if(historyNode)historyNode.innerHTML=items.length?items.slice(0,8).map(t=>{
+        const amount=money(t.amountGnf||0),kind=String(t.type||'Opération').replaceAll('_',' ').toLowerCase();
+        const when=t.createdAt?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(t.createdAt)):'Date indisponible';
+        return '<article class="account-row"><strong>'+esc(kind)+'</strong><span>'+amount+'</span><small>'+esc(when)+' · '+esc(t.status||'COMPLETED')+'</small></article>';
+      }).join(''):'<div class="mobile-empty-state"><span class="empty-symbol">▤</span><strong>Aucune transaction récente</strong><p>Vos achats et crédits apparaîtront ici.</p></div>';
+    }catch(err){
+      if(balanceNode)balanceNode.textContent='Indisponible';
+      if(statusNode)statusNode.textContent='Impossible de charger le portefeuille';
+      if(historyNode)historyNode.innerHTML='<div class="mobile-empty-state">'+esc(err.message||'Erreur de chargement')+'</div>';
+    }
+  }
+  async function loadMobileTickets(){
+    const host=$('#mobileTicketsList');if(!host)return;
+    if(!state.token){host.innerHTML='<div class="mobile-empty-state"><span class="empty-symbol">▧</span>Connectez-vous pour retrouver vos billets.<p><button class="btn btn-dark" id="mobileTicketLogin">Se connecter</button></p></div>';$('#mobileTicketLogin').onclick=()=>openAuth('login');return;}
+    host.innerHTML='<div class="mobile-empty-state">Chargement de vos billets…</div>';
+    try{
+      const response=await request('/api/tickets/mine');const tickets=Array.isArray(response)?response:(response.tickets||[]);
+      if(!tickets.length){host.innerHTML='<div class="mobile-empty-state"><span class="empty-symbol">▧</span>Aucun billet confirmé pour le moment.</div>';return;}
+      host.innerHTML=tickets.map((t,i)=>'<article class="mobile-ticket"><div><strong>'+esc(t.event?.title||'Événement')+'</strong><small>'+esc(t.status||'Billet')+'<br>Code : '+esc(t.code||'')+'</small></div><div class="ticket-qr" id="mobileTicketQr'+i+'"></div></article>').join('');
+      if(!window.QRCode){const script=document.createElement('script');script.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';script.onload=()=>tickets.forEach((t,i)=>{const node=$('#mobileTicketQr'+i);if(node&&t.code)new QRCode(node,{text:String(t.code),width:96,height:96,colorDark:'#0f1b33',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});});script.onerror=()=>{$('.ticket-qr').forEach(n=>n.textContent='QR indisponible');};document.head.appendChild(script);}
+      else tickets.forEach((t,i)=>{const node=$('#mobileTicketQr'+i);if(node&&t.code)new QRCode(node,{text:String(t.code),width:96,height:96,colorDark:'#0f1b33',colorLight:'#ffffff'});});
+    }catch(err){host.innerHTML='<div class="mobile-empty-state">'+esc(err.message)+'</div>';}
+  }
+  $('#mobileBottomNav').addEventListener('click',ev=>{const btn=ev.target.closest('[data-mobile-tab]');if(btn)showMobileTab(btn.dataset.mobileTab);});
+  qsa('[data-mobile-action]').forEach(btn=>btn.addEventListener('click',()=>{
+    const action=btn.dataset.mobileAction;
+    if(action==='events'){showMobileTab('home');$('#evenements').scrollIntoView({behavior:'smooth'});}
+    else{toast(action==='votes'?'Le module E-votes sera activé après la mise en place de son service.':'Le module Collectes sera activé après la mise en place de son service.');}
+  }));
+  $('#mobileNotifications').addEventListener('click',()=>toast('Vous n’avez aucune nouvelle notification.'));
+  $('#walletRecharge').addEventListener('click',()=>toast('La recharge du portefeuille n’est pas encore activée. Aucun débit ne sera effectué.'));
+  $('#walletAllTransactions').addEventListener('click',()=>toast('Aucune transaction enregistrée.'));
+  $('#mobileLogout').addEventListener('click',logout);
+  function syncMobileUser(){const n=$('#mobileUserName');if(n)n.textContent=state.user?.name||'BilletPro';renderMobileAccount();}
+  const originalAuthSubmit=authSubmit;
+
+  if(state.user)$('#loginOpen').textContent='Mon espace';syncMobileUser();
+  function syncMobileShell(){const feature=$('#heroEvents');if(!feature)return;if(window.matchMedia('(max-width:650px)').matches){$('#mobileFeatureHost').appendChild(feature);const selected=$('#mobileBottomNav [data-mobile-tab].active')?.dataset.mobileTab||'home';showMobileTab(selected);}else{const hero=$('.hero');if(hero&&!hero.contains(feature))hero.appendChild(feature);const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display='';}}
+  syncMobileShell();window.addEventListener('resize',syncMobileShell);loadEvents();
 });
 
 </script>
+
+  <style id="billetpro-maquette-theme">
+  :root{--ink:#0f1b33;--muted:#647087;--gold:#d6b45f;--gold2:#ead9ad;--paper:#faf9f5;--line:#e4e8f0;--white:#fff;--dark:#0f1b33;--serif:Georgia,'Times New Roman',serif;--sans:'Manrope','DM Sans',Arial,sans-serif;--display:'Sora','Manrope',Arial,sans-serif}
+  body{background:#faf9f5;color:#0f1b33;font-family:var(--sans)}
+  .announcement{background:#0f1b33;color:#fff0bd}
+  .site-header{background:#fff;border-bottom:1px solid #e4e8f0;box-shadow:0 4px 20px #0f1b3308}
+  .brand{font-family:var(--display);letter-spacing:-.055em;color:#0f1b33}
+  .brand-mark{background:#0f1b33;color:#d6b45f;border-radius:12px}
+  .gold{color:#bd8900}
+  .desktop-nav{color:#4b566d;font-size:13px}
+  .btn{border-radius:999px;font-size:13px;padding:14px 22px}
+  .btn-gold{background:#d6b45f;color:#0f1b33;box-shadow:0 8px 22px #d6b45f40}
+  .btn-gold:hover{background:#ead9ad}
+  .btn-dark{background:#0f1b33;color:#fff}
+  .hero{background:#0f1b33;min-height:590px;padding:76px max(8vw,30px);grid-template-columns:1.05fr .95fr}
+  .hero:before{background:radial-gradient(ellipse at 76% 32%,#29466f99,transparent 46%),linear-gradient(115deg,#0b1529 0%,#142748 100%)}
+  .hero h1{font-family:var(--display);letter-spacing:-.06em}
+  .hero h1 em{color:#d6b45f}
+  .eyebrow{color:#d6b45f}
+  .eyebrow-line{background:#d6b45f}
+  .hero-copy{color:#d0d7e4}
+  .text-link{color:#fff}
+  .hero-art{height:395px}
+  .art-image{border-radius:30px;clip-path:none;border:1px solid #ffffff25;box-shadow:0 28px 70px #0005}
+  .floating-ticket{border-radius:18px;background:#fff;color:#0f1b33;transform:rotate(-4deg);box-shadow:0 22px 55px #0005}
+  .ticket-big{font-family:var(--display)}
+  .search-band{border:1px solid #e4e8f0;border-radius:22px;margin:24px auto 0;padding:18px 20px;box-shadow:0 16px 40px #0f1b3312}
+  .search-input{border-radius:14px;background:#f7f8fb}
+  .search-input input{font-size:13px}
+  .search-form select{border-radius:14px;background:#f3f5f9;max-width:190px}
+  .section{padding:88px max(8vw,30px)}
+  .section h2,.how-copy h2,.organizer-section h2{font-family:var(--display);letter-spacing:-.055em}
+  .section h2 em,.how-copy h2 em{color:#bd8900}
+  .category-row{gap:10px}
+  .chip{border-radius:999px;border-color:#d3d8e2;padding:11px 18px;font-weight:700}
+  .chip.active,.chip:hover{background:#0f1b33;border-color:#0f1b33}
+  .events-grid{gap:22px}
+  .event-card{border-radius:22px;border:1px solid #e4e8f0;box-shadow:0 10px 28px #0f1b330b}
+  .event-card:hover{box-shadow:0 18px 40px #0f1b3318}
+  .event-image{height:200px}
+  .event-category{border-radius:999px;background:#fff;color:#0f1b33}
+  .event-title{font-family:var(--display);color:#0f1b33}
+  .event-place{color:#647087}
+  .event-foot{border-top:2px dashed #e4e8f0}
+  .event-open{color:#8a6100}
+  .how-section{background:#f7f3e8}
+  .phone-card{border-radius:28px;background:#0f1b33;border-color:#293d60}
+  .phone-brand span{color:#d6b45f}
+  .how-orbit{border-color:#e0d4b2}
+  .how-sticker{background:#d6b45f;color:#0f1b33}
+  .steps article{border-color:#e5dcbf}
+  .step-number{color:#8a6100}
+  .organizer-section{background:#0f1b33;border-radius:0;color:#fff}
+  .organizer-section h2 em{color:#d6b45f}
+  .organizer-section p{color:#c3cbdc}
+  .organizer-stat{background:#fff;color:#0f1b33;border:0;border-radius:22px;min-width:270px}
+  .organizer-stat span:last-child{color:#647087}
+  .trust-strip{background:#f3f5f9}
+  .trust-icon{color:#bd8900}
+  .footer{background:#f3f5f9;color:#0f1b33}
+  .footer p,.footer-bottom{color:#647087}
+  .footer .brand{color:#0f1b33}
+  .support-contact{border-color:#dce2ec}
+  .support-contact strong,.support-contact a{color:#8a6100}
+  .support-contact span{color:#647087}
+  .modal-card{border-radius:22px;background:#fff;box-shadow:0 25px 80px #0f1b3326}
+  .modal-card h2{font-family:var(--display);color:#0f1b33}
+  .field input,.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{border-radius:12px}
+  .ticket-choice{border-radius:14px}
+  .ticket-choice button{border-radius:999px;background:#0f1b33}
+  .admin-stat,.admin-panel,.admin-event-card{border-radius:14px}
+  .admin-stat{background:#f3f5f9;border-color:#e4e8f0}
+  .admin-stat strong{color:#0f1b33}
+  .admin-progress span{background:#d6b45f}
+  .toast{border-radius:999px;background:#0f1b33}
+  @media(max-width:650px){
+    .site-header{padding:0 14px}
+    .hero{padding:48px 22px 54px}
+    .hero h1{font-size:42px}
+    .hero-art{height:265px}
+    .search-band{margin:14px 12px 0;border-radius:18px}
+    .section{padding:62px 20px}
+    .events-grid>.event-card{flex-basis:86%;min-width:86%}
+    .organizer-stat{border-radius:18px}
+    .modal-card{border-radius:20px}
+  }
+  #checkoutDialog{max-width:min(94vw,480px)}#checkoutDialog .modal-card{padding:32px}#checkoutPhone,#checkoutQuantity{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;padding:14px;font-size:16px;color:var(--ink)}#checkoutMessage{min-height:34px;line-height:1.5}@media(max-width:650px){#checkoutDialog .modal-card{padding:26px 20px}}
+  </style>
+
+<style id="billetpro-mobile-app-theme">
+/* BilletPro mobile app shell */
+.mobile-app-home,.mobile-app-screen,.mobile-bottom-nav{display:none}
+@media(max-width:650px){
+  .announcement,.site-header,.hero,.search-band{display:none!important}
+  .mobile-app-home{display:block;padding:22px 18px 8px;background:#fff}
+  .mobile-profile{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}
+  .mobile-profile-main{display:flex;align-items:center;gap:12px}
+  .mobile-avatar{width:54px;height:54px;border:2px solid #a77c00;border-radius:50%;display:grid;place-items:center;font-size:23px;color:#7b8795;background:#fff8f2}
+  .mobile-greeting small{display:block;color:#7c8490;font-size:13px}
+  .mobile-greeting strong{display:block;color:#101a2d;font:800 20px var(--display);margin-top:2px}
+  .mobile-notify{width:48px;height:48px;border:1px solid #edf0f4;border-radius:50%;background:#fff;color:#101a2d;font-size:21px}
+  .mobile-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px}
+  .mobile-shortcut{min-height:112px;border:1px solid #edf0f4;background:#fff;border-radius:18px;box-shadow:0 5px 16px #0f1b3308;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#111b2e;font-weight:800;font-size:13px}
+  .mobile-shortcut span{font-size:26px;color:#a77c00;font-weight:400}
+  .mobile-feature{margin:0 0 28px}
+  .mobile-feature #heroEvents{height:210px;display:grid;grid-template-columns:1fr;gap:0}
+  .mobile-feature .hero-event-card{grid-row:auto!important;border-radius:18px;min-height:210px}
+  .mobile-feature .hero-event-card:not(:first-of-type){display:none}
+  .mobile-feature .hero-event-meta strong{font-size:19px}
+  .mobile-feature .hero-events-empty{min-height:170px;border-radius:18px}
+  .mobile-feature-dots{display:flex;justify-content:center;gap:7px;margin-top:12px}
+  .mobile-feature-dots i{width:7px;height:7px;border-radius:50%;background:#d6d9df}
+  .mobile-feature-dots i:first-child{background:#a77c00}
+  .mobile-section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}
+  .mobile-section-head h2{font:800 19px var(--display);margin:0;color:#101a2d;letter-spacing:-.04em}
+  .mobile-section-head button{border:0;background:none;color:#a77c00;font-weight:800;font-size:12px}
+  .mobile-app-home .events-section{padding:0;margin:0}
+  .mobile-app-home .events-section>.section-heading{display:none}
+  .mobile-app-home .events-section .category-row{margin:0 0 12px}
+  .mobile-app-home .events-grid{gap:14px;padding:0 0 12px}
+  .mobile-app-home .events-grid>.event-card{flex-basis:82%;min-width:82%;border-radius:20px;overflow:hidden}
+  .mobile-app-home .event-image{height:185px}
+  .mobile-app-home .event-body{padding:15px}
+  .mobile-app-home .event-title{font-size:17px}
+  .mobile-app-home .event-place{font-size:11px}
+  .mobile-app-home .catalog-note{font-size:10px;line-height:1.5}
+  .mobile-mini-section{margin:28px 0 25px}
+  .mobile-mini-card{border:1px solid #edf0f4;border-radius:18px;overflow:hidden;background:#fff}
+  .mobile-mini-card img{width:100%;height:130px;object-fit:cover;display:block}
+  .mobile-mini-empty{padding:25px 15px;text-align:center;color:#7b8491;font-size:12px;line-height:1.6;background:#fafbfc}
+  .mobile-app-screen{display:none;min-height:calc(100dvh - 154px);padding:26px 18px 105px;background:#fff}
+  .mobile-app-screen.active{display:block}
+  .mobile-screen-title{font:800 26px var(--display);color:#151515;margin:0 0 22px;letter-spacing:-.04em}
+  .mobile-wallet-card{border:1px solid #edf0f4;border-radius:24px;padding:24px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 7px 20px #0f1b3308}
+  .mobile-wallet-card small{display:block;color:#7c8490;font-weight:700;font-size:12px}
+  .mobile-wallet-card strong{display:block;font:800 24px var(--display);color:#111;margin-top:5px}
+  .mobile-wallet-card button{border:0;border-radius:16px;background:#c94e0a;color:white;padding:15px 17px;font-weight:800;white-space:nowrap}
+  .mobile-wallet-card button:disabled{background:#d8dde5;color:#687386;cursor:not-allowed;box-shadow:none}
+  .wallet-status-note{display:block;color:#7c8490;font-size:10px;line-height:1.45;margin-top:7px;max-width:190px}
+  .mobile-transactions-head button:disabled{color:#aab1bc;cursor:not-allowed}
+  .mobile-transactions-head{display:flex;justify-content:space-between;align-items:center;margin:32px 0 15px}
+  .mobile-transactions-head h3{font:800 18px var(--display);margin:0}
+  .mobile-transactions-head button{border:0;background:none;color:#a77c00;font-weight:800}
+  .mobile-empty-state{text-align:center;padding:75px 12px;color:#7b8491;font-size:13px}
+  .mobile-empty-state .empty-symbol{font-size:46px;color:#c8d0da;display:block;margin-bottom:14px}
+  .mobile-bottom-nav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;z-index:30;bottom:0;left:0;right:0;padding:9px 7px max(10px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eceff3;box-shadow:0 -8px 24px #101a2d08}
+  .mobile-bottom-nav button{border:0;background:transparent;color:#777d86;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:700;padding:4px 0}
+  .mobile-bottom-nav button span{font-size:22px;line-height:1}
+  .mobile-bottom-nav button.active{color:#a77c00}
+  .mobile-bottom-nav button.active span{background:#f7f3e8;border-radius:22px;padding:7px 22px}
+  .mobile-ticket{border:1px solid #e9edf2;border-radius:18px;padding:15px;margin:12px 0;display:grid;grid-template-columns:1fr 104px;gap:12px;align-items:center}
+  .mobile-ticket strong{display:block;color:#101a2d;font-size:14px}
+  .mobile-ticket small{display:block;color:#737d8b;line-height:1.5;margin-top:5px}
+  .ticket-qr{width:100px;height:100px;display:grid;place-items:center;background:white}
+  .ticket-qr canvas,.ticket-qr img{max-width:100%;height:auto}
+  .mobile-account-action{width:100%;padding:16px;border:1px solid #e8edf2;background:#fff;border-radius:14px;text-align:left;margin:7px 0;font-weight:700;color:#17233a}
+  body{padding-bottom:76px}
+  .how-section,.organizer-section,.trust-strip{display:none}
+}
+</style>
+
+<style id="billetpro-finish-polish">
+/* Cohérence visuelle et confort d'utilisation */
+:root{
+  --bp-navy:#0f1b33;
+  --bp-blue:#24558e;
+  --bp-gold:#d6b45f;
+  --bp-gold-soft:#ead9ad;
+  --bp-gold-ink:#8b6b2d;
+  --bp-surface:#f3f6fb;
+  --bp-border:#dce4ef;
+}
+:focus-visible{
+  outline:3px solid #24558e!important;
+  outline-offset:3px!important;
+}
+button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
+.btn-gold,.how-sticker,.experience-badge{
+  background:var(--bp-gold);
+  color:var(--bp-navy);
+}
+.btn-gold:hover{background:var(--bp-gold-soft)}
+.chip:focus-visible,.btn:focus-visible,.mobile-bottom-nav button:focus-visible{
+  outline-offset:4px!important;
+}
+.event-card,.mobile-shortcut,.mobile-wallet-card,.mobile-ticket{
+  transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease;
+}
+.event-card:hover,.mobile-shortcut:hover{
+  border-color:#c7d4e5;
+}
+@media(max-width:650px){
+  .mobile-avatar{border-color:var(--bp-gold);background:#f7f3e8}
+  .mobile-shortcut span,.mobile-section-head button,
+  .mobile-transactions-head button,.mobile-bottom-nav button.active{
+    color:var(--bp-gold-ink);
+  }
+  .mobile-feature-dots i:first-child{background:var(--bp-gold-ink)}
+  .mobile-wallet-card button:not(:disabled){
+    background:var(--bp-gold);
+    color:var(--bp-navy);
+    box-shadow:0 5px 14px #0f1b3318;
+  }
+  .mobile-bottom-nav button.active span{
+    background:#f7f3e8;
+  }
+  .mobile-screen-title{color:var(--bp-navy)}
+  .mobile-wallet-card strong{color:var(--bp-navy)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+
 </head>
 <body>
   <div class="announcement"><span class="pulse"></span> La billetterie qui rapproche la Guinée de ses événements</div>
@@ -140,6 +667,44 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="header-actions"><button class="btn btn-ghost" id="loginOpen" type="button">Connexion</button><button class="btn btn-gold" id="registerOpen" type="button">Créer un compte <span>↗</span></button><button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button></div>
   </header>
   <main>
+
+<section class="mobile-app-home" id="mobileAppHome">
+  <div class="mobile-profile">
+    <div class="mobile-profile-main"><div class="mobile-avatar">♙</div><div class="mobile-greeting"><small>Bienvenue sur</small><strong id="mobileUserName">BilletPro</strong></div></div>
+    <button class="mobile-notify" id="mobileNotifications" type="button" aria-label="Notifications">♧</button>
+  </div>
+  <div class="mobile-shortcuts">
+    <button class="mobile-shortcut" type="button" data-mobile-action="events"><span>▣</span>Événements</button>
+    <button class="mobile-shortcut" type="button" data-mobile-action="votes"><span>▦</span>E-votes</button>
+    <button class="mobile-shortcut" type="button" data-mobile-action="collections"><span>▤</span>Collectes</button>
+  </div>
+  <div class="mobile-feature"><div id="mobileFeatureHost"></div><div class="mobile-feature-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="mobile-section-head"><h2>Événements à venir</h2><button type="button" data-mobile-action="events">Tout voir</button></div>
+</section>
+<section class="mobile-app-screen" id="mobileWalletScreen">
+  <h1 class="mobile-screen-title">Portefeuille</h1>
+  <div class="mobile-wallet-card"><div><small>Solde disponible</small><strong id="mobileWalletBalance" style="font-size:21px">— GNF</strong><span class="wallet-status-note" id="mobileWalletStatus">Connectez-vous pour consulter votre solde</span></div><button type="button" id="walletRecharge" disabled aria-disabled="true" title="Recharge bientôt disponible">＋ Recharger</button></div>
+  <div class="mobile-transactions-head"><h3>Transactions récentes</h3><button type="button" id="walletAllTransactions" disabled aria-disabled="true">Historique</button></div>
+  <div id="mobileWalletHistory"><div class="mobile-empty-state"><span class="empty-symbol">▤</span>Connectez-vous pour consulter vos transactions.</div></div>
+</section>
+<section class="mobile-app-screen" id="mobileTicketsScreen">
+  <h1 class="mobile-screen-title">Mes billets</h1>
+  <div id="mobileTicketsList"><div class="mobile-empty-state"><span class="empty-symbol">▧</span>Connectez-vous pour retrouver vos billets.</div></div>
+</section>
+<section class="mobile-app-screen" id="mobileAccountScreen">
+  <h1 class="mobile-screen-title">Mon compte</h1>
+  <div id="mobileAccountSummary" class="mobile-wallet-card"><div><small>Votre espace personnel</small><strong>Visiteur</strong></div><button type="button" id="mobileAccountOpen">Connexion</button></div>
+  <button class="mobile-account-action" type="button" id="mobileOrdersOpen">Mes commandes　→</button>
+  <button class="mobile-account-action" type="button" id="mobileProfileOpen">Informations du compte　→</button>
+  <button class="mobile-account-action" type="button" id="mobileLogout">Se déconnecter</button>
+</section>
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigation de l'application">
+  <button type="button" class="active" data-mobile-tab="home"><span>⌂</span>Accueil</button>
+  <button type="button" data-mobile-tab="wallet"><span>▣</span>Portefeuille</button>
+  <button type="button" data-mobile-tab="tickets"><span>♢</span>Mes billets</button>
+  <button type="button" data-mobile-tab="account"><span>♙</span>Mon compte</button>
+</nav>
+
     <section class="hero" id="accueil">
       <div class="hero-content">
         <div class="eyebrow"><span class="eyebrow-line"></span> L'expérience événementielle, autrement</div>
@@ -148,9 +713,8 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="hero-buttons"><a class="btn btn-gold btn-large" href="#evenements">Explorer les événements <span>↗</span></a><a class="text-link" href="#comment">Comment ça marche <span>→</span></a></div>
         <div class="hero-proof"><div class="proof-icon">✓</div><span>Billets numériques</span><i></i><span>QR code sécurisé</span><i></i><span>Simple et rapide</span></div>
       </div>
-      <div class="hero-art" aria-label="Ambiance de concert">
-        <div class="art-glow"></div><div class="art-image"></div><div class="floating-ticket"><div class="ticket-top"><span>BILLET<span class="gold">PRO</span></span><span class="ticket-dot">● ● ●</span></div><div class="ticket-label">VOTRE PROCHAINE SORTIE</div><div class="ticket-big">À vous<br>l'expérience.</div><div class="ticket-bottom"><span>CONAKRY · GUINÉE</span><span class="ticket-code">BP / 001</span></div></div>
-        <div class="art-caption"><span class="caption-dot"></span> Vivez l'instant. Gardez le souvenir.</div>
+      <div class="hero-art hero-events" id="heroEvents" aria-label="Événements publiés sur BilletPro">
+        <div class="art-glow"></div><div class="hero-events-loading">Chargement des événements à l'affiche…</div>
       </div>
       <div class="hero-index">01 <span>/</span> 03</div>
     </section>
@@ -164,17 +728,22 @@ document.addEventListener('DOMContentLoaded', () => {
       <p class="catalog-note" id="catalogNote">Le catalogue se met à jour avec les événements publiés par les organisateurs.</p>
     </section>
 
-    <section class="how-section" id="comment"><div class="how-visual"><div class="how-orbit orbit-one"></div><div class="how-orbit orbit-two"></div><div class="phone-card"><div class="phone-notch"></div><div class="phone-brand">Billet<span>Pro</span></div><div class="phone-kicker">VOTRE BILLET</div><div class="phone-event">Une soirée<br>inoubliable.</div><div class="qr-demo"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div class="phone-ref">BP · 2026 · 001</div></div><div class="how-sticker">100%<br><b>digital</b></div></div><div class="how-copy"><div class="eyebrow"><span class="eyebrow-line"></span> EN TROIS ÉTAPES</div><h2>Votre place est<br>à <em>portée de main.</em></h2><div class="steps"><article><span class="step-number">01</span><div><h3>Choisissez</h3><p>Parcourez les événements et sélectionnez la catégorie de billet qui vous convient.</p></div></article><article><span class="step-number">02</span><div><h3>Réservez</h3><p>Créez votre compte, indiquez le nombre de places et suivez les instructions de paiement disponibles.</p></div></article><article><span class="step-number">03</span><div><h3>Profitez</h3><p>Retrouvez vos billets dans votre espace personnel et présentez votre QR code à l'entrée.</p></div></article></div></div></section>
+    <section class="how-section" id="comment"><div class="how-visual experience-visual" aria-label="Ambiance des événements BilletPro">
+      <div class="experience-photo experience-photo-main"><span>Vivez l'événement</span></div>
+      <div class="experience-photo experience-photo-small"><span>Partagez l'instant</span></div>
+      <div class="experience-photo experience-photo-detail"><span>Votre billet, toujours avec vous</span></div>
+      <div class="experience-badge"><strong>100%</strong><span>digital</span></div>
+    </div><div class="how-copy"><div class="eyebrow"><span class="eyebrow-line"></span> EN TROIS ÉTAPES</div><h2>Votre place est<br>à <em>portée de main.</em></h2><div class="steps"><article><span class="step-number">01</span><div><h3>Choisissez</h3><p>Parcourez les événements et sélectionnez la catégorie de billet qui vous convient.</p></div></article><article><span class="step-number">02</span><div><h3>Réservez</h3><p>Créez votre compte, indiquez le nombre de places et suivez les instructions de paiement disponibles.</p></div></article><article><span class="step-number">03</span><div><h3>Profitez</h3><p>Retrouvez vos billets dans votre espace personnel et présentez votre QR code à l'entrée.</p></div></article></div></div></section>
 
     <section class="organizer-section" id="organisateurs"><div><div class="eyebrow"><span class="eyebrow-line"></span> VOUS ORGANISEZ UN ÉVÉNEMENT ?</div><h2>Faites de votre événement<br><em>un rendez-vous.</em></h2><p>Centralisez vos ventes, gérez vos catégories de billets et suivez vos réservations depuis un espace organisateur.</p><button class="btn btn-gold" id="organizerOpen">Découvrir l'espace organisateur <span>↗</span></button></div><div class="organizer-stat"><span class="stat-symbol">✳</span><strong>Votre événement.</strong><span>Votre public. Une billetterie simple.</span></div></section>
 
-    <section class="trust-strip"><div><span class="trust-icon">◇</span><strong>Réservation simplifiée</strong><small>Un parcours clair, du choix au billet</small></div><div><span class="trust-icon">▦</span><strong>Billet avec QR code</strong><small>Un contrôle à l'entrée</small></div><div><span class="trust-icon">◎</span><strong>Espace personnel</strong><small>Vos commandes au même endroit</small></div></section>
+    <section class="trust-strip"><div><span class="trust-icon">◇</span><strong>Réservation simplifiée</strong><small>Un parcours clair, du choix au billet</small></div><div><svg class="trust-qr" viewBox="0 0 33 33" role="img" aria-label="Code QR BilletPro" xmlns="http://www.w3.org/2000/svg"><rect width="33" height="33" fill="#fff"/><path d="M2 2h7v1h-7zM11 2h1v1h-1zM16 2h1v1h-1zM20 2h2v1h-2zM24 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h6v1h-6zM19 3h4v1h-4zM24 3h1v1h-1zM30 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM17 4h1v1h-1zM21 4h2v1h-2zM24 4h1v1h-1zM26 4h3v1h-3zM30 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM12 5h2v1h-2zM15 5h1v1h-1zM18 5h1v1h-1zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h3v1h-3zM30 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h2v1h-2zM13 6h1v1h-1zM15 6h1v1h-1zM18 6h4v1h-4zM24 6h1v1h-1zM26 6h3v1h-3zM30 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM16 7h6v1h-6zM24 7h1v1h-1zM30 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h7v1h-7zM11 9h2v1h-2zM17 9h1v1h-1zM19 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM11 10h2v1h-2zM18 10h3v1h-3zM26 10h1v1h-1zM29 10h1v1h-1zM3 11h1v1h-1zM5 11h2v1h-2zM9 11h1v1h-1zM13 11h3v1h-3zM17 11h2v1h-2zM22 11h3v1h-3zM27 11h1v1h-1zM30 11h1v1h-1zM2 12h1v1h-1zM5 12h2v1h-2zM8 12h4v1h-4zM13 12h2v1h-2zM16 12h4v1h-4zM23 12h2v1h-2zM26 12h1v1h-1zM28 12h3v1h-3zM4 13h2v1h-2zM7 13h1v1h-1zM9 13h2v1h-2zM12 13h1v1h-1zM15 13h2v1h-2zM18 13h2v1h-2zM21 13h2v1h-2zM26 13h1v1h-1zM29 13h1v1h-1zM3 14h1v1h-1zM5 14h7v1h-7zM16 14h2v1h-2zM19 14h1v1h-1zM22 14h3v1h-3zM27 14h1v1h-1zM29 14h2v1h-2zM2 15h4v1h-4zM12 15h1v1h-1zM16 15h2v1h-2zM19 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM30 15h1v1h-1zM3 16h1v1h-1zM8 16h3v1h-3zM12 16h4v1h-4zM20 16h1v1h-1zM22 16h3v1h-3zM26 16h2v1h-2zM29 16h2v1h-2zM2 17h1v1h-1zM4 17h1v1h-1zM10 17h2v1h-2zM13 17h2v1h-2zM17 17h1v1h-1zM19 17h2v1h-2zM22 17h2v1h-2zM26 17h2v1h-2zM29 17h1v1h-1zM3 18h1v1h-1zM5 18h4v1h-4zM10 18h1v1h-1zM13 18h2v1h-2zM18 18h2v1h-2zM23 18h2v1h-2zM27 18h1v1h-1zM29 18h2v1h-2zM5 19h2v1h-2zM10 19h4v1h-4zM15 19h1v1h-1zM17 19h4v1h-4zM22 19h1v1h-1zM24 19h1v1h-1zM27 19h2v1h-2zM30 19h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM16 20h3v1h-3zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h3v1h-3zM29 20h2v1h-2zM3 21h2v1h-2zM6 21h1v1h-1zM9 21h5v1h-5zM15 21h2v1h-2zM18 21h2v1h-2zM22 21h2v1h-2zM25 21h3v1h-3zM29 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM8 22h1v1h-1zM10 22h2v1h-2zM14 22h1v1h-1zM16 22h2v1h-2zM19 22h1v1h-1zM21 22h6v1h-6zM10 23h1v1h-1zM12 23h3v1h-3zM16 23h2v1h-2zM19 23h4v1h-4zM26 23h1v1h-1zM28 23h3v1h-3zM2 24h7v1h-7zM12 24h1v1h-1zM15 24h1v1h-1zM20 24h3v1h-3zM24 24h1v1h-1zM26 24h2v1h-2zM29 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM17 25h1v1h-1zM19 25h1v1h-1zM21 25h2v1h-2zM26 25h2v1h-2zM2 26h1v1h-1zM4 26h3v1h-3zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h3v1h-3zM18 26h3v1h-3zM22 26h5v1h-5zM29 26h1v1h-1zM2 27h1v1h-1zM4 27h3v1h-3zM8 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM17 27h2v1h-2zM22 27h1v1h-1zM25 27h2v1h-2zM28 27h1v1h-1zM2 28h1v1h-1zM4 28h3v1h-3zM8 28h1v1h-1zM10 28h4v1h-4zM15 28h1v1h-1zM17 28h3v1h-3zM21 28h1v1h-1zM23 28h1v1h-1zM25 28h3v1h-3zM30 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM14 29h2v1h-2zM18 29h6v1h-6zM25 29h2v1h-2zM29 29h1v1h-1zM2 30h7v1h-7zM10 30h1v1h-1zM12 30h2v1h-2zM16 30h3v1h-3zM20 30h3v1h-3zM26 30h1v1h-1zM29 30h2v1h-2z" fill="#0f1b33"/></svg><strong>Billet avec QR code</strong><small>Un contrôle à l'entrée</small></div><div><span class="trust-icon">◎</span><strong>Espace personnel</strong><small>Vos commandes au même endroit</small></div></section>
   </main>
-  <footer class="footer"><a class="brand" href="#accueil"><span class="brand-mark">B<span>+</span></span><span>Billet<span class="gold">Pro</span></span></a><p>Les événements méritent une belle entrée.</p><div class="support-contact"><div><strong>Besoin d’assistance ?</strong><span>Notre équipe est à votre écoute pour vous accompagner.</span></div><a href="https://wa.me/224625783333" target="_blank" rel="noopener noreferrer">WhatsApp : +224 625 78 33 33 ↗</a><a href="mailto:billetprogn@gmail.com">billetprogn@gmail.com</a></div><div class="footer-bottom"><span>© <span id="year"></span> BilletPro. Tous droits réservés.</span><span>Conçu pour les événements en Guinée et en Afrique.</span></div></footer>
+  <footer class="footer"><a class="brand" href="#accueil"><span class="brand-mark">B<span>+</span></span><span>Billet<span class="gold">Pro</span></span></a><p>Les événements méritent une belle entrée.</p><div class="support-contact"><div><strong>Besoin d’assistance ?</strong><span>Notre équipe est à votre écoute pour vous accompagner.</span></div><a href="https://wa.me/224625783333" target="_blank" rel="noopener noreferrer">WhatsApp : +224 625 78 33 33 ↗</a><a href="tel:+224625783333">Téléphone : +224 625 78 33 33</a><a href="mailto:Billetprogn@gmail.com">Billetprogn@gmail.com</a></div><div class="footer-official" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;padding:22px 0;border-bottom:1px solid #263b5c"><div><strong style="display:block;color:#ead9ad;margin-bottom:7px">À propos de BilletPro</strong><span style="font-size:11px;color:#99968b">Votre billetterie pour découvrir et réserver des événements en Guinée. Adresse : Conakry, Coronthine.</span></div><div><strong style="display:block;color:#ead9ad;margin-bottom:7px">Paiements</strong><span style="font-size:11px;color:#99968b">Orange Money, MTN Mobile Money, Visa et PayCard. La disponibilité dépend de l’activation effective de chaque moyen sur le paiement.</span></div><div><strong style="display:block;color:#ead9ad;margin-bottom:7px">Frais et remboursements</strong><span style="font-size:11px;color:#99968b">Commission BilletPro sur les billets : 5 %. En cas d’annulation d’un événement, un remboursement est prévu ; les modalités seront communiquées aux acheteurs concernés.</span></div></div><div class="footer-bottom"><span>© <span id="year"></span> BilletPro. Tous droits réservés.</span><span>Conçu pour les événements en Guinée et en Afrique.</span></div></footer>
 
-  <dialog id="authDialog" class="modal"><form id="authForm" class="modal-card"><button type="button" class="modal-close" id="authClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> BIENVENUE SUR BILLETPRO</div><h2 id="authTitle">Connectez-vous.</h2><p id="authDescription">Accédez à vos réservations et à vos billets.</p><div id="nameField" class="field hidden"><label for="authName">Nom complet</label><input id="authName" autocomplete="name" minlength="2" /></div><div class="field"><label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="email" required /></div><div class="field"><label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" minlength="10" required /></div><div id="authMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" id="authSubmit" type="submit">Se connecter <span>→</span></button><button type="button" class="switch-auth" id="authSwitch">Pas encore de compte ? Créer un compte</button></form></dialog>
-  <dialog id="accountDialog" class="modal"><div class="modal-card account-card"><button type="button" class="modal-close" id="accountClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> MON ESPACE</div><h2 id="accountName">Votre espace.</h2><p id="accountEmail"></p><div class="account-tabs"><button class="account-tab active" data-tab="orders">Mes commandes</button><button class="account-tab" data-tab="tickets">Mes billets</button></div><div id="accountContent" class="account-content">Connectez-vous pour retrouver vos informations.</div><section id="adminDashboard" class="admin-dashboard admin-hidden"><div class="admin-heading"><div><h3>Tableau de bord</h3><p class="admin-subtitle">Suivi des ventes, des stocks et de la trésorerie · actualisation automatique toutes les 15 secondes</p></div><div class="admin-actions"><button type="button" class="btn btn-outline" id="adminDjomyTest">Tester Djomy Sandbox</button><button type="button" class="btn btn-outline" id="adminExport">Exporter la comptabilité CSV</button><button type="button" class="btn btn-outline" id="adminRefresh">Actualiser</button></div></div><div id="adminExportMessage" class="form-message" role="status"></div><div id="adminStats" class="admin-stats"><div class="admin-stat">Chargement…</div></div><p class="admin-subtitle">Les recettes encaissées correspondent uniquement aux commandes marquées PAYÉ. Les montants en attente ne sont pas comptabilisés comme revenus.</p><div id="adminOrganizerPanel" class="admin-panel"><h4>Activer un compte organisateur</h4><form id="adminOrganizerForm"><div class="field"><label for="adminOrganizerEmail">Adresse e-mail du compte existant</label><input id="adminOrganizerEmail" type="email" placeholder="organisateur@email.com" required></div><div id="adminOrganizerMessage" class="form-message" role="status"></div><button class="btn btn-outline btn-full" type="submit">Activer l’organisateur</button></form></div><div class="admin-panel"><h4>Publier un événement</h4><form id="adminEventForm"><div class="admin-form-grid"><div class="field"><label for="admEventTitle">Nom de l’événement</label><input id="admEventTitle" required minlength="3" placeholder="Ex. Concert à Conakry"></div><div class="field"><label for="admEventDate">Date et heure</label><input id="admEventDate" type="datetime-local" required></div><div class="field"><label for="admEventVenue">Lieu</label><input id="admEventVenue" required placeholder="Palais du Peuple, Conakry"></div><div class="field"><label for="admEventCategory">Catégorie</label><input id="admEventCategory" placeholder="Concert, conférence…"></div><div class="field" style="grid-column:1/-1"><label>Tarifs et stocks de billets</label><div id="adminTicketTypes"><div class="ticket-type-row"><input class="adm-ticket-name" aria-label="Type de billet" value="Standard" required><input class="adm-ticket-price" aria-label="Prix en GNF" type="number" min="0" placeholder="Prix GNF" required><input class="adm-ticket-qty" aria-label="Quantité" type="number" min="1" placeholder="Quantité" required></div></div><button class="btn btn-outline" id="addTicketType" type="button">+ Ajouter un tarif</button><p class="admin-subtitle">Ex. Standard, VIP, VVIP. Renseignez chaque stock séparément.</p></div><div class="field"><label for="admEventImage">URL de l’affiche (facultatif)</label><input id="admEventImage" type="url" placeholder="https://…"></div><div class="field"><label for="admEventPoster">Importer une affiche (JPG, PNG, WebP)</label><input id="admEventPoster" type="file" accept="image/jpeg,image/png,image/webp"></div></div><div class="field"><label for="admEventDescription">Description</label><textarea id="admEventDescription" rows="3" placeholder="Informations sur l’événement"></textarea></div><div id="adminEventMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" type="submit">Publier l’événement</button></form></div><div class="admin-panel"><h4>Dernières commandes</h4><div id="adminRecentOrders" class="admin-list">Chargement…</div></div><div class="admin-panel"><h4>Événements récents</h4><div id="adminLatestEvents" class="admin-list">Chargement…</div></div></section><button class="btn btn-gold btn-full hidden" id="adminActivationOpen" type="button">Activer mon compte administrateur</button><button class="btn btn-outline btn-full" id="logoutButton">Se déconnecter</button></div></dialog>
-  <dialog id="adminActivationDialog" class="modal"><form id="adminActivationForm" class="modal-card"><button type="button" class="modal-close" id="adminActivationClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> SÉCURITÉ BILLETPRO</div><h2>Activation du compte administrateur</h2><p>Cette opération est réservée au propriétaire de BilletPro et ne peut être effectuée qu’une seule fois.</p><div class="field"><label for="adminActivationEmail">Adresse e-mail administrateur</label><input id="adminActivationEmail" type="email" value="kabamoussa624@gmail.com" readonly required /></div><div class="field"><label for="adminBootstrapToken">Code secret ADMIN_BOOTSTRAP_TOKEN</label><input id="adminBootstrapToken" type="password" autocomplete="off" required /></div><div id="adminActivationMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" id="adminActivationSubmit" type="submit">Activer mon compte administrateur</button><p class="form-hint">Le code est transmis directement au serveur sécurisé. Ne le partagez avec personne.</p></form></dialog><dialog id="eventDialog" class="modal"><div class="modal-card event-modal"><button type="button" class="modal-close" id="eventClose" aria-label="Fermer">×</button><div id="eventDetail"></div></div></dialog>
+  <dialog id="authDialog" class="modal"><form id="authForm" class="modal-card"><button type="button" class="modal-close" id="authClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> BIENVENUE SUR BILLETPRO</div><h2 id="authTitle">Connectez-vous.</h2><p id="authDescription">Accédez à vos réservations et à vos billets.</p><div id="nameField" class="field hidden"><label for="authName">Nom complet</label><input id="authName" autocomplete="name" minlength="2" /></div><div class="field"><label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="email" required /></div><div class="field"><label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" minlength="10" required /></div><div id="verificationField" class="field hidden"><label for="authVerificationCode">Code reçu par e-mail</label><input id="authVerificationCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" /></div><div id="authMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" id="authSubmit" type="submit">Se connecter <span>→</span></button><button type="button" class="switch-auth" id="authSwitch">Pas encore de compte ? Créer un compte</button><button type="button" class="switch-auth hidden" id="authResendCode">Renvoyer le code de validation</button></form></dialog>
+  <dialog id="accountDialog" class="modal"><div class="modal-card account-card"><button type="button" class="modal-close" id="accountClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> MON ESPACE</div><h2 id="accountName">Votre espace.</h2><p id="accountEmail"></p><div class="account-tabs"><button class="account-tab active" data-tab="orders">Mes commandes</button><button class="account-tab" data-tab="tickets">Mes billets</button><button class="account-tab" data-tab="wallet">Mon portefeuille</button></div><div id="accountContent" class="account-content">Connectez-vous pour retrouver vos informations.</div><section id="adminDashboard" class="admin-dashboard admin-hidden"><div class="admin-heading"><div><h3>Tableau de bord</h3><p class="admin-subtitle">Suivi des ventes, des stocks et de la trésorerie · actualisation automatique toutes les 15 secondes</p></div><div class="admin-actions"><button type="button" class="btn btn-outline" id="adminDjomyTest">Tester Djomy Sandbox</button><button type="button" class="btn btn-outline" id="adminExport">Exporter la comptabilité CSV</button><button type="button" class="btn btn-outline" id="adminRefresh">Actualiser</button></div></div><div id="adminExportMessage" class="form-message" role="status"></div><div id="adminStats" class="admin-stats"><div class="admin-stat">Chargement…</div></div><p class="admin-subtitle">Les recettes encaissées correspondent uniquement aux commandes marquées PAYÉ. Les montants en attente ne sont pas comptabilisés comme revenus.</p><div id="adminOrganizerPanel" class="admin-panel"><h4>Activer un compte organisateur</h4><form id="adminOrganizerForm"><div class="field"><label for="adminOrganizerEmail">Adresse e-mail du compte existant</label><input id="adminOrganizerEmail" type="email" placeholder="organisateur@email.com" required></div><div id="adminOrganizerMessage" class="form-message" role="status"></div><button class="btn btn-outline btn-full" type="submit">Activer l’organisateur</button></form></div><div class="admin-panel"><h4>Publier un événement</h4><form id="adminEventForm"><div class="admin-form-grid"><div class="field"><label for="admEventTitle">Nom de l’événement</label><input id="admEventTitle" required minlength="3" placeholder="Ex. Concert à Conakry"></div><div class="field"><label for="admEventDate">Date et heure</label><input id="admEventDate" type="datetime-local" required></div><div class="field"><label for="admEventVenue">Lieu</label><input id="admEventVenue" required placeholder="Palais du Peuple, Conakry"></div><div class="field"><label for="admEventCategory">Catégorie</label><input id="admEventCategory" placeholder="Concert, conférence…"></div><div class="field" style="grid-column:1/-1"><label>Tarifs et stocks de billets</label><div id="adminTicketTypes"><div class="ticket-type-row"><input class="adm-ticket-name" aria-label="Type de billet" value="Standard" required><input class="adm-ticket-price" aria-label="Prix en GNF" type="number" min="0" placeholder="Prix GNF" required><input class="adm-ticket-qty" aria-label="Quantité" type="number" min="1" placeholder="Quantité" required></div></div><button class="btn btn-outline" id="addTicketType" type="button">+ Ajouter un tarif</button><p class="admin-subtitle">Ex. Standard, VIP, VVIP. Renseignez chaque stock séparément.</p></div><div class="field"><label for="admEventImage">URL de l’affiche (facultatif)</label><input id="admEventImage" type="url" placeholder="https://…"></div><div class="field"><label for="admEventPoster">Importer une affiche (JPG, PNG, WebP)</label><input id="admEventPoster" type="file" accept="image/jpeg,image/png,image/webp"></div></div><div class="field"><label for="admEventDescription">Description</label><textarea id="admEventDescription" rows="3" placeholder="Informations sur l’événement"></textarea></div><div id="adminEventMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" type="submit">Publier l’événement</button></form></div><div class="admin-panel" id="adminWalletPanel"><h4>Portefeuilles clients & transferts</h4><p class="admin-subtitle">Réservé à l’administrateur. Les transferts externes seront activés après validation de l’API de décaissement Djomy.</p><form id="adminWalletTransferForm"><div class="admin-form-grid"><div class="field"><label for="walletRecipient">Client (adresse e-mail)</label><input id="walletRecipient" type="email" placeholder="client@email.com" required></div><div class="field"><label for="walletTransferAmount">Montant (GNF)</label><input id="walletTransferAmount" type="number" min="1" step="1" placeholder="Montant en GNF" required></div><div class="field"><label for="walletTransferDestination">Destination</label><select id="walletTransferDestination"><option value="WALLET">Portefeuille BilletPro</option><option value="ORANGE_MONEY">Orange Money</option><option value="MTN_MOMO">MTN Mobile Money</option></select></div><div class="field"><label for="walletTransferPhone">Numéro Mobile Money (si transfert externe)</label><input id="walletTransferPhone" type="tel" placeholder="+224…"></div></div><div class="field"><label for="walletTransferNote">Motif / référence interne</label><input id="walletTransferNote" maxlength="180" placeholder="Motif du transfert"></div><div id="adminWalletTransferMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" type="submit">Effectuer le transfert administrateur</button></form><div class="admin-actions"><button class="btn btn-outline" type="button" id="adminWalletRefresh">Actualiser les mouvements</button></div><div id="adminWalletTransactions" class="admin-list">Les mouvements du portefeuille apparaîtront ici.</div></div><div class="admin-panel"><h4>Dernières commandes</h4><div id="adminRecentOrders" class="admin-list">Chargement…</div></div><div class="admin-panel"><h4>Événements récents</h4><div id="adminLatestEvents" class="admin-list">Chargement…</div></div></section><button class="btn btn-gold btn-full hidden" id="adminActivationOpen" type="button">Activer mon compte administrateur</button><button class="btn btn-outline btn-full" id="logoutButton">Se déconnecter</button></div></dialog>
+  <dialog id="adminActivationDialog" class="modal"><form id="adminActivationForm" class="modal-card"><button type="button" class="modal-close" id="adminActivationClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> SÉCURITÉ BILLETPRO</div><h2>Activation du compte administrateur</h2><p>Cette opération est réservée au propriétaire de BilletPro et ne peut être effectuée qu’une seule fois.</p><div class="field"><label for="adminActivationEmail">Adresse e-mail administrateur</label><input id="adminActivationEmail" type="email" value="kabamoussa624@gmail.com" readonly required /></div><div class="field"><label for="adminBootstrapToken">Code secret ADMIN_BOOTSTRAP_TOKEN</label><input id="adminBootstrapToken" type="password" autocomplete="off" required /></div><div id="adminActivationMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" id="adminActivationSubmit" type="submit">Activer mon compte administrateur</button><p class="form-hint">Le code est transmis directement au serveur sécurisé. Ne le partagez avec personne.</p></form></dialog><dialog id="checkoutDialog" class="modal"><form id="checkoutForm" class="modal-card"><button type="button" class="modal-close" id="checkoutClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> FINALISER VOTRE ACHAT</div><h2>Votre réservation.</h2><p id="checkoutEvent"></p><div class="account-row"><strong id="checkoutTicket"></strong></div><div class="field"><label for="checkoutQuantity">Nombre de billets (1 à 10)</label><input id="checkoutQuantity" type="number" min="1" max="10" step="1" value="1" required /></div><div class="field"><label for="checkoutPaymentMethod">Moyen de paiement</label><select id="checkoutPaymentMethod"><option value="MOBILE">Orange Money / MTN Mobile Money</option><option value="WALLET">Portefeuille BilletPro</option></select></div><div class="field" id="checkoutPhoneField"><label for="checkoutPhone">Numéro Orange Money ou MTN MoMo</label><input id="checkoutPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+224622000000" required /></div><div id="checkoutMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" id="checkoutSubmit" type="submit">Continuer vers le paiement</button></form></dialog><dialog id="eventDialog" class="modal"><div class="modal-card event-modal"><button type="button" class="modal-close" id="eventClose" aria-label="Fermer">×</button><div id="eventDetail"></div></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
