@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1b33">
+  <title>État du paiement — BilletPro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#faf9f5;color:#0f1b33;font-family:Manrope,Arial,sans-serif;display:grid;place-items:center;padding:24px}
+    main{width:min(100%,560px);background:#fff;border:1px solid #e4e8f0;padding:36px;border-radius:24px;box-shadow:0 18px 55px rgba(15,27,51,.10)}
+    .brand{font-weight:800;font-size:22px;letter-spacing:-1px}.brand span{color:#bd8900}
+    .mark{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#fff4cf;color:#8a6100;font-size:25px;margin:28px 0 18px}
+    h1{font-size:26px;margin:0 0 10px;letter-spacing:-1px}p{color:#647087;line-height:1.65;font-size:14px}
+    .ref{background:#f3f5f9;padding:12px;border-radius:12px;font-size:12px;word-break:break-all}
+    .tickets{margin-top:20px}.ticket{border:1px solid #e4e8f0;padding:14px;border-radius:14px;margin:8px 0}.ticket code{display:block;margin-top:8px;font-size:14px;font-weight:700;word-break:break-all}
+    button,a{display:inline-flex;justify-content:center;align-items:center;margin-top:18px;padding:13px 18px;border:0;border-radius:999px;background:#0f1b33;color:white;text-decoration:none;font-size:13px;font-weight:700;cursor:pointer}
+    a{background:#ffc21a;color:#0f1b33;margin-left:8px}.muted{font-size:12px;color:#647087}
+    @media(max-width:520px){main{padding:26px 20px;border-radius:20px}button,a{width:100%;margin-left:0}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">Billet<span>Pro</span></div>
+  <div class="mark" id="mark">…</div>
+  <h1 id="title">Vérification de votre paiement</h1>
+  <p id="message">Nous vérifions auprès de BilletPro si Djomy a confirmé votre paiement. Ne fermez pas cette page tout de suite.</p>
+  <div class="ref" id="reference"></div>
+  <div class="tickets" id="tickets"></div>
+  <button id="refresh" type="button">Vérifier à nouveau</button>
+  <a href="https://billetpro.vercel.app/">Retour à l’accueil</a>
+  <p class="muted">Un paiement est considéré comme confirmé uniquement après validation sécurisée par Djomy.</p>
+</main>
+<script>
+const API="https://billetpro-backend-production.up.railway.app";
+const params=new URLSearchParams(location.search);
+const orderId=params.get("orderId");
+const token=localStorage.getItem("bp_token")||"";
+const $=id=>document.getElementById(id);
+let pollCount=0;
+let pollTimer=null;
+$("reference").textContent=orderId?"Référence de commande : "+orderId:"Référence de commande absente.";
+function show(status,order){
+  const titles={PAID:"Paiement confirmé",PENDING:"Paiement en attente",EXPIRED:"Réservation expirée",FAILED:"Paiement échoué",CANCELLED:"Commande annulée",REFUNDED:"Paiement remboursé"};
+  $("title").textContent=titles[status]||"État de votre commande";
+  $("mark").textContent=status==="PAID"?"✓":status==="PENDING"?"…":"!";
+  $("message").textContent=status==="PAID"?"Votre paiement a été confirmé. Vos billets sont disponibles ci-dessous.":status==="PENDING"?"Djomy n’a pas encore confirmé le paiement. Vous pouvez vérifier à nouveau dans quelques instants.":"Le statut actuel de votre commande est : "+status+". Si vous pensez qu’il s’agit d’une erreur, contactez le support BilletPro.";
+  $("tickets").innerHTML="";
+  if(order?.tickets?.length){
+    $("tickets").innerHTML="<h2>Vos billets</h2>"+order.tickets.map((t,i)=>'<div class="ticket"><strong>Billet '+(i+1)+' · '+String(t.status||"VALID")+'</strong><code>'+String(t.code||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+'</code></div>').join("");
+  }
+}
+async function refresh(){
+  if(pollTimer)clearTimeout(pollTimer);
+  $("refresh").disabled=true;
+  try{
+    if(!orderId)throw new Error("La référence de commande est absente de l’adresse.");
+    if(!token)throw new Error("Connectez-vous au compte qui a effectué la réservation pour consulter son statut.");
+    const response=await fetch(API+"/api/orders/"+encodeURIComponent(orderId)+"/status",{headers:{Authorization:"Bearer "+token}});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.message||"Impossible de vérifier la commande.");
+    show(data.order.status,data.order);
+    if(data.order.status==="PENDING" && pollCount<24){pollCount++;pollTimer=setTimeout(refresh,5000);}
+  }catch(error){$("title").textContent="Vérification indisponible";$("message").textContent=error.message;}
+  finally{$("refresh").disabled=false;}
+}
+$("refresh").addEventListener("click",refresh);
+refresh();
+</script>
+</body>
+</html>
