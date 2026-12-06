@@ -470,9 +470,80 @@ document.addEventListener('DOMContentLoaded', () => {
   qsa('[data-mobile-action]').forEach(btn=>btn.addEventListener('click',()=>{
     const action=btn.dataset.mobileAction;
     if(action==='events'){showMobileTab('home');$('#evenements').scrollIntoView({behavior:'smooth'});}
-    else{toast(action==='votes'?'Le module E-votes sera activé après la mise en place de son service.':'Le module Collectes sera activé après la mise en place de son service.');}
+    else if(action==='votes'){openVoteDialog();}
+    else{toast('Le module Collectes sera activé après la mise en place de son service.');}
   }));
-  $('#mobileNotifications').addEventListener('click',()=>toast('Vous n’avez aucune nouvelle notification.'));
+
+  // E-votes : interface reliée aux endpoints sécurisés du backend.
+  const voteDialog=$('#voteDialog');
+  const voteListView=$('#voteListView');
+  const voteDetailView=$('#voteDetailView');
+  const voteList=$('#voteList');
+  const voteListMessage=$('#voteListMessage');
+  const voteCreateArea=$('#voteCreateArea');
+  const voteStatusLabel=status=>status==='CLOSED'?'Clôturé':'Ouvert';
+  function canCreateVotes(){return ['ADMIN','ORGANIZER'].includes(state.user?.role);}
+  function renderVoteList(votes){
+    voteList.innerHTML='';
+    if(!votes.length){voteList.innerHTML='<div class="vote-empty">Aucun scrutin publié pour le moment.</div>';return;}
+    votes.forEach(v=>{
+      const card=document.createElement('article');card.className='vote-item';
+      const closed=v.status==='CLOSED';
+      card.innerHTML='<div class="vote-meta"><span class="vote-status '+(closed?'closed':'')+'">'+voteStatusLabel(v.status)+'</span><span>'+Number(v.totalVotes||0)+' participation(s)</span></div><h3>'+esc(v.title)+'</h3><p>'+esc(v.description||'Aucune description supplémentaire.')+'</p><div class="vote-meta"><span>Organisé par '+esc(v.createdBy||'BilletPro')+'</span><span>'+ (v.endsAt?'Fin : '+date(v.endsAt):'Clôture non définie')+'</span></div><div class="vote-item-actions"><button type="button" class="btn btn-dark" data-vote-open="'+esc(v.id)+'">Voir '+(closed?'les résultats':'le scrutin')+'</button></div>';
+      voteList.appendChild(card);
+    });
+    qsa('[data-vote-open]',voteList).forEach(b=>b.addEventListener('click',()=>openVoteDetail(b.dataset.voteOpen)));
+  }
+  async function openVoteDialog(){
+    voteListView.classList.remove('hidden');voteDetailView.classList.add('hidden');
+    voteCreateArea.classList.toggle('hidden',!canCreateVotes());
+    voteListMessage.textContent='Chargement des scrutins…';voteList.innerHTML='';
+    if(!voteDialog.open)voteDialog.showModal();
+    try{const data=await request('/api/votes');renderVoteList(Array.isArray(data.votes)?data.votes:[]);voteListMessage.textContent='';}
+    catch(err){voteListMessage.textContent='Impossible de charger les scrutins : '+err.message;}
+  }
+  async function openVoteDetail(id){
+    if(!state.token){toast('Connectez-vous pour consulter le scrutin et participer.');voteDialog.close();openAuth('login');return;}
+    voteListView.classList.add('hidden');voteDetailView.classList.remove('hidden');
+    const host=$('#voteDetailContent');host.innerHTML='<div class="vote-empty">Chargement du scrutin…</div>';
+    try{
+      const data=await request('/api/votes/'+encodeURIComponent(id));const v=data.vote;
+      if(!v)throw new Error('Scrutin introuvable.');
+      const closed=v.status==='CLOSED'||!v.canSeeResults&&!v.options?.length;
+      let body='';
+      if(v.canSeeResults){
+        const total=Number(v.totalVotes||0);
+        body=v.options.map(o=>{const count=Number(o.votes||0),pct=total?Math.round(count/total*100):0;return '<div class="vote-result-line"><strong>'+esc(o.label)+'</strong><span>'+count+' voix · '+pct+'%</span></div><div class="vote-result-track"><div class="vote-result-fill" style="width:'+pct+'%"></div></div>';}).join('')||'<p>Aucun choix disponible.</p>';
+      }else if(v.hasVoted){
+        body='<div class="vote-empty">Votre participation est déjà enregistrée. Les résultats seront visibles à la clôture du scrutin.</div>';
+      }else if(v.status==='ACTIVE'){
+        body='<form id="voteBallotForm">'+v.options.map(o=>'<label class="vote-choice"><input type="radio" name="voteOption" value="'+esc(o.id)+'" required><span>'+esc(o.label)+'</span></label>').join('')+'<div id="voteBallotMessage" class="form-message" role="status"></div><button type="submit" class="btn btn-gold btn-full">Confirmer mon vote</button></form>';
+      }else body='<div class="vote-empty">Ce scrutin est clôturé.</div>';
+      const manage=v.canManage&&v.status==='ACTIVE'?'<button type="button" class="btn btn-outline" id="voteClosePoll">Clôturer le scrutin</button>':'';
+      host.innerHTML='<div class="vote-detail-head"><span class="vote-status '+(v.status==='CLOSED'?'closed':'')+'">'+voteStatusLabel(v.status)+'</span><h2>'+esc(v.title)+'</h2><p>'+esc(v.description||'')+'</p><div class="vote-meta"><span>'+Number(v.totalVotes||0)+' participation(s)</span><span>'+(v.endsAt?'Clôture : '+date(v.endsAt):'Sans date de clôture')+'</span></div></div><div>'+body+'</div><div class="vote-item-actions">'+manage+'</div>';
+      const ballot=$('#voteBallotForm');
+      if(ballot)ballot.addEventListener('submit',async e=>{e.preventDefault();const chosen=ballot.querySelector('input[name="voteOption"]:checked');const msg=$('#voteBallotMessage');if(!chosen){msg.textContent='Sélectionnez une réponse.';return;}const submit=ballot.querySelector('button[type="submit"]');submit.disabled=true;submit.textContent='Enregistrement…';try{const result=await request('/api/votes/'+encodeURIComponent(id)+'/ballots',{method:'POST',body:JSON.stringify({optionId:chosen.value})});toast(result.message||'Votre vote est enregistré.');await openVoteDetail(id);}catch(err){msg.textContent=err.message;submit.disabled=false;submit.textContent='Confirmer mon vote';}});
+      const close=$('#voteClosePoll');if(close)close.addEventListener('click',async()=>{if(!confirm('Clôturer définitivement ce scrutin ?'))return;close.disabled=true;try{const result=await request('/api/votes/'+encodeURIComponent(id)+'/close',{method:'POST',body:'{}'});toast(result.message||'Scrutin clôturé.');await openVoteDetail(id);}catch(err){toast(err.message);close.disabled=false;}});
+    }catch(err){host.innerHTML='<div class="vote-empty">'+esc(err.message)+'</div>';}
+  }
+  $('#voteClose').addEventListener('click',()=>voteDialog.close());
+  $('#voteBack').addEventListener('click',()=>{voteListView.classList.remove('hidden');voteDetailView.classList.add('hidden');});
+  $('#voteAddOption').addEventListener('click',()=>{const fields=$('#voteOptionFields');if(fields.querySelectorAll('input').length>=8){toast('Un scrutin peut contenir au maximum 8 choix.');return;}const input=document.createElement('input');input.className='vote-option-input';input.maxLength=100;input.placeholder='Choix '+(fields.querySelectorAll('input').length+1);input.required=true;fields.appendChild(input);});
+  $('#voteCreateForm').addEventListener('submit',async e=>{
+    e.preventDefault();if(!canCreateVotes()){toast('La création des scrutins est réservée aux organisateurs et administrateurs.');return;}
+    const options=qsa('.vote-option-input',$('#voteOptionFields')).map(i=>i.value.trim()).filter(Boolean);
+    const msg=$('#voteCreateMessage'),submit=$('#voteCreateSubmit');msg.textContent='';
+    if(options.length<2){msg.textContent='Ajoutez au moins deux choix.';return;}
+    const localEnd=$('#voteNewEndsAt').value;
+    const payload={title:$('#voteNewTitle').value.trim(),description:$('#voteNewDescription').value.trim(),options};
+    if(localEnd)payload.endsAt=new Date(localEnd).toISOString();
+    submit.disabled=true;submit.textContent='Publication…';
+    try{const result=await request('/api/votes',{method:'POST',body:JSON.stringify(payload)});toast(result.message||'Scrutin publié.');$('#voteCreateForm').reset();$('#voteOptionFields').innerHTML='<input class="vote-option-input" maxlength="100" required placeholder="Choix 1"><input class="vote-option-input" maxlength="100" required placeholder="Choix 2">';await openVoteDialog();}
+    catch(err){msg.textContent=err.message;}
+    finally{submit.disabled=false;submit.textContent='Publier le scrutin';}
+  });
+
+    $('#mobileNotifications').addEventListener('click',()=>toast('Vous n’avez aucune nouvelle notification.'));
   $('#walletRecharge').addEventListener('click',()=>toast('La recharge du portefeuille n’est pas encore activée. Aucun débit ne sera effectué.'));
   $('#walletAllTransactions').addEventListener('click',()=>toast('Aucune transaction enregistrée.'));
   $('#mobileLogout').addEventListener('click',logout);
@@ -790,6 +861,33 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   <dialog id="authDialog" class="modal"><form id="authForm" class="modal-card"><button type="button" class="modal-close" id="authClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> BIENVENUE SUR BILLETPRO</div><h2 id="authTitle">Connectez-vous.</h2><p id="authDescription">Accédez à vos réservations et à vos billets.</p><div id="nameField" class="field hidden"><label for="authName">Nom complet</label><input id="authName" autocomplete="name" minlength="2" /></div><div class="field"><label for="authEmail">Adresse e-mail</label><input id="authEmail" type="email" autocomplete="email" required /></div><div class="field"><label for="authPassword">Mot de passe</label><input id="authPassword" type="password" autocomplete="current-password" minlength="10" required /></div><div id="verificationField" class="field hidden"><label for="authVerificationCode">Code reçu par e-mail</label><input id="authVerificationCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="000000" /></div><div id="authMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" id="authSubmit" type="submit">Se connecter <span>→</span></button><button type="button" class="switch-auth" id="authSwitch">Pas encore de compte ? Créer un compte</button><button type="button" class="switch-auth hidden" id="authResendCode">Renvoyer le code de validation</button></form></dialog>
   <dialog id="accountDialog" class="modal"><div class="modal-card account-card"><button type="button" class="modal-close" id="accountClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> MON ESPACE</div><h2 id="accountName">Votre espace.</h2><p id="accountEmail"></p><div class="account-tabs"><button class="account-tab active" data-tab="orders">Mes commandes</button><button class="account-tab" data-tab="tickets">Mes billets</button><button class="account-tab" data-tab="wallet">Mon portefeuille</button></div><div id="accountContent" class="account-content">Connectez-vous pour retrouver vos informations.</div><section id="adminDashboard" class="admin-dashboard admin-hidden"><div class="admin-heading"><div><h3>Tableau de bord</h3><p class="admin-subtitle">Suivi des ventes, des stocks et de la trésorerie · actualisation automatique toutes les 15 secondes</p></div><div class="admin-actions"><button type="button" class="btn btn-outline" id="adminDjomyTest">Tester Djomy Sandbox</button><button type="button" class="btn btn-outline" id="adminExport">Exporter la comptabilité CSV</button><button type="button" class="btn btn-outline" id="adminRefresh">Actualiser</button></div></div><div id="adminExportMessage" class="form-message" role="status"></div><div id="adminStats" class="admin-stats"><div class="admin-stat">Chargement…</div></div><p class="admin-subtitle">Les recettes encaissées correspondent uniquement aux commandes marquées PAYÉ. Les montants en attente ne sont pas comptabilisés comme revenus.</p><div id="adminOrganizerPanel" class="admin-panel"><h4>Activer un compte organisateur</h4><form id="adminOrganizerForm"><div class="field"><label for="adminOrganizerEmail">Adresse e-mail du compte existant</label><input id="adminOrganizerEmail" type="email" placeholder="organisateur@email.com" required></div><div id="adminOrganizerMessage" class="form-message" role="status"></div><button class="btn btn-outline btn-full" type="submit">Activer l’organisateur</button></form></div><div class="admin-panel"><h4>Publier un événement</h4><form id="adminEventForm"><div class="admin-form-grid"><div class="field"><label for="admEventTitle">Nom de l’événement</label><input id="admEventTitle" required minlength="3" placeholder="Ex. Concert à Conakry"></div><div class="field"><label for="admEventDate">Date et heure</label><input id="admEventDate" type="datetime-local" required></div><div class="field"><label for="admEventVenue">Lieu</label><input id="admEventVenue" required placeholder="Palais du Peuple, Conakry"></div><div class="field"><label for="admEventCategory">Catégorie</label><input id="admEventCategory" placeholder="Concert, conférence…"></div><div class="field" style="grid-column:1/-1"><label>Tarifs et stocks de billets</label><div id="adminTicketTypes"><div class="ticket-type-row"><input class="adm-ticket-name" aria-label="Type de billet" value="Standard" required><input class="adm-ticket-price" aria-label="Prix en GNF" type="number" min="0" placeholder="Prix GNF" required><input class="adm-ticket-qty" aria-label="Quantité" type="number" min="1" placeholder="Quantité" required></div></div><button class="btn btn-outline" id="addTicketType" type="button">+ Ajouter un tarif</button><p class="admin-subtitle">Ex. Standard, VIP, VVIP. Renseignez chaque stock séparément.</p></div><div class="field"><label for="admEventImage">URL de l’affiche (facultatif)</label><input id="admEventImage" type="url" placeholder="https://…"></div><div class="field"><label for="admEventPoster">Importer une affiche (JPG, PNG, WebP)</label><input id="admEventPoster" type="file" accept="image/jpeg,image/png,image/webp"></div></div><div class="field"><label for="admEventDescription">Description</label><textarea id="admEventDescription" rows="3" placeholder="Informations sur l’événement"></textarea></div><div id="adminEventMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" type="submit">Publier l’événement</button></form></div><div class="admin-panel" id="adminWalletPanel"><h4>Portefeuilles clients & transferts</h4><p class="admin-subtitle">Réservé à l’administrateur. Les transferts externes seront activés après validation de l’API de décaissement Djomy.</p><form id="adminWalletTransferForm"><div class="admin-form-grid"><div class="field"><label for="walletRecipient">Client (adresse e-mail)</label><input id="walletRecipient" type="email" placeholder="client@email.com" required></div><div class="field"><label for="walletTransferAmount">Montant (GNF)</label><input id="walletTransferAmount" type="number" min="1" step="1" placeholder="Montant en GNF" required></div><div class="field"><label for="walletTransferDestination">Destination</label><select id="walletTransferDestination"><option value="WALLET">Portefeuille BilletPro</option><option value="ORANGE_MONEY">Orange Money</option><option value="MTN_MOMO">MTN Mobile Money</option></select></div><div class="field"><label for="walletTransferPhone">Numéro Mobile Money (si transfert externe)</label><input id="walletTransferPhone" type="tel" placeholder="+224…"></div></div><div class="field"><label for="walletTransferNote">Motif / référence interne</label><input id="walletTransferNote" maxlength="180" placeholder="Motif du transfert"></div><div id="adminWalletTransferMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" type="submit">Effectuer le transfert administrateur</button></form><div class="admin-actions"><button class="btn btn-outline" type="button" id="adminWalletRefresh">Actualiser les mouvements</button></div><div id="adminWalletTransactions" class="admin-list">Les mouvements du portefeuille apparaîtront ici.</div></div><div class="admin-panel"><h4>Dernières commandes</h4><div id="adminRecentOrders" class="admin-list">Chargement…</div></div><div class="admin-panel"><h4>Événements récents</h4><div id="adminLatestEvents" class="admin-list">Chargement…</div></div></section><button class="btn btn-gold btn-full hidden" id="adminActivationOpen" type="button">Activer mon compte administrateur</button><button class="btn btn-outline btn-full" id="logoutButton">Se déconnecter</button></div></dialog>
   <dialog id="adminActivationDialog" class="modal"><form id="adminActivationForm" class="modal-card"><button type="button" class="modal-close" id="adminActivationClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> SÉCURITÉ BILLETPRO</div><h2>Activation du compte administrateur</h2><p>Cette opération est réservée au propriétaire de BilletPro et ne peut être effectuée qu’une seule fois.</p><div class="field"><label for="adminActivationEmail">Adresse e-mail administrateur</label><input id="adminActivationEmail" type="email" value="kabamoussa624@gmail.com" readonly required /></div><div class="field"><label for="adminBootstrapToken">Code secret ADMIN_BOOTSTRAP_TOKEN</label><input id="adminBootstrapToken" type="password" autocomplete="off" required /></div><div id="adminActivationMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" id="adminActivationSubmit" type="submit">Activer mon compte administrateur</button><p class="form-hint">Le code est transmis directement au serveur sécurisé. Ne le partagez avec personne.</p></form></dialog><dialog id="checkoutDialog" class="modal"><form id="checkoutForm" class="modal-card"><button type="button" class="modal-close" id="checkoutClose" aria-label="Fermer">×</button><div class="eyebrow"><span class="eyebrow-line"></span> FINALISER VOTRE ACHAT</div><h2>Votre réservation.</h2><p id="checkoutEvent"></p><div class="account-row"><strong id="checkoutTicket"></strong></div><div class="field"><label for="checkoutQuantity">Nombre de billets (1 à 10)</label><input id="checkoutQuantity" type="number" min="1" max="10" step="1" value="1" required /></div><div class="field"><label for="checkoutPaymentMethod">Moyen de paiement</label><select id="checkoutPaymentMethod"><option value="MOBILE">Orange Money / MTN Mobile Money</option><option value="WALLET">Portefeuille BilletPro</option></select></div><div class="field" id="checkoutPhoneField"><label for="checkoutPhone">Numéro Orange Money ou MTN MoMo</label><input id="checkoutPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+224622000000" required /></div><div id="checkoutMessage" class="form-message" role="status"></div><button class="btn btn-gold btn-full" id="checkoutSubmit" type="submit">Continuer vers le paiement</button></form></dialog><dialog id="eventDialog" class="modal"><div class="modal-card event-modal"><button type="button" class="modal-close" id="eventClose" aria-label="Fermer">×</button><div id="eventDetail"></div></div></dialog>
+<dialog id="voteDialog" class="modal">
+  <div class="modal-card vote-modal">
+    <button type="button" class="modal-close" id="voteClose" aria-label="Fermer">×</button>
+    <div class="eyebrow"><span class="eyebrow-line"></span> BILLETPRO · E-VOTES</div>
+    <div id="voteListView">
+      <h2>Votes et scrutins.</h2>
+      <p>Participez aux consultations ouvertes et consultez les résultats publiés.</p>
+      <div id="voteListMessage" class="form-message" role="status">Chargement des scrutins…</div>
+      <div id="voteList" class="vote-list"></div>
+      <div id="voteCreateArea" class="vote-create-area hidden">
+        <h3>Créer un scrutin</h3>
+        <form id="voteCreateForm">
+          <div class="field"><label for="voteNewTitle">Titre du scrutin</label><input id="voteNewTitle" maxlength="140" minlength="4" required placeholder="Ex. Choix du meilleur projet"></div>
+          <div class="field"><label for="voteNewDescription">Description (facultatif)</label><textarea id="voteNewDescription" rows="3" maxlength="1000" placeholder="Présentez le contexte du vote"></textarea></div>
+          <div class="field"><label>Choix proposés (au moins 2)</label><div id="voteOptionFields"><input class="vote-option-input" maxlength="100" required placeholder="Choix 1"><input class="vote-option-input" maxlength="100" required placeholder="Choix 2"></div><button type="button" class="btn btn-outline" id="voteAddOption">+ Ajouter un choix</button></div>
+          <div class="field"><label for="voteNewEndsAt">Date de clôture (facultatif)</label><input id="voteNewEndsAt" type="datetime-local"></div>
+          <div id="voteCreateMessage" class="form-message" role="status"></div>
+          <button class="btn btn-gold btn-full" type="submit" id="voteCreateSubmit">Publier le scrutin</button>
+        </form>
+      </div>
+    </div>
+    <div id="voteDetailView" class="hidden">
+      <button type="button" class="btn btn-outline" id="voteBack">← Tous les scrutins</button>
+      <div id="voteDetailContent"></div>
+    </div>
+  </div>
+</dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <style id="billetpro-mobile-reference-fix">
@@ -834,6 +932,35 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   .how-section, .organizer-section, .trust-strip, .footer { display:none !important; }
   #mobileBottomNav { display:grid !important; position:fixed !important; z-index:1000 !important; left:0 !important; right:0 !important; bottom:0 !important; width:100% !important; }
 }
+</style>
+
+
+<style id="billetpro-evotes-ui">
+.vote-modal{max-width:min(94vw,620px);max-height:88vh;overflow-y:auto}
+.vote-modal h2{margin-top:16px}
+.vote-list{display:grid;gap:12px;margin:18px 0}
+.vote-item{border:1px solid var(--line);padding:16px;border-radius:14px;background:#fff}
+.vote-item h3{font:700 16px var(--display);margin:0 0 7px;color:var(--ink)}
+.vote-item p{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 10px}
+.vote-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:10px}
+.vote-status{display:inline-block;padding:5px 9px;border-radius:30px;background:#edf3e8;color:#3d713d;font-size:9px;font-weight:800}
+.vote-status.closed{background:#f1f1f1;color:#666}
+.vote-item-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.vote-item-actions button{cursor:pointer}
+.vote-create-area{border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
+.vote-create-area h3{font:700 18px var(--display)}
+#voteOptionFields{display:grid;gap:8px;margin-bottom:10px}
+.vote-option-input{border:1px solid var(--line);padding:12px;font-size:12px;width:100%;background:#fff}
+.vote-detail-head{margin:22px 0 15px}
+.vote-detail-head h2{margin:10px 0}
+.vote-detail-head p{font-size:11px;line-height:1.7;color:var(--muted)}
+.vote-choice{display:flex;align-items:center;gap:10px;border:1px solid var(--line);padding:13px;border-radius:10px;margin:9px 0;font-size:12px;cursor:pointer}
+.vote-choice input{accent-color:#a77c00}
+.vote-result-line{display:flex;justify-content:space-between;font-size:11px;margin:12px 0 5px}
+.vote-result-track{height:8px;background:#edf0f4;border-radius:9px;overflow:hidden}
+.vote-result-fill{height:100%;background:var(--gold);border-radius:9px}
+.vote-empty{border:1px dashed var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px;border-radius:12px}
+@media(max-width:650px){.vote-modal{padding:25px 18px}.vote-item{padding:13px}.vote-meta{font-size:9px}}
 </style>
 
 </body>
