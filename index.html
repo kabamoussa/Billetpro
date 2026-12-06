@@ -361,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Navigation mobile type application : chaque onglet affiche son écran dédié.
   const mobileTabs={home:'mobileAppHome',wallet:'mobileWalletScreen',tickets:'mobileTicketsScreen',account:'mobileAccountScreen'};
   function showMobileTab(tab){
-    if(!window.matchMedia('(max-width:900px)').matches)return;
+    if(!window.matchMedia('(max-width:900px), (pointer:coarse) and (orientation:portrait)').matches)return;
     Object.entries(mobileTabs).forEach(([key,id])=>{const el=$('#'+id);if(el)el.style.display=key===tab?'block':'none';});
     const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display=tab==='home'?'block':'none';
     qsa('#mobileBottomNav [data-mobile-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.mobileTab===tab));
@@ -434,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const originalAuthSubmit=authSubmit;
 
   if(state.user)$('#loginOpen').textContent='Mon espace';syncMobileUser();
-  function syncMobileShell(){const feature=$('#heroEvents');if(!feature)return;if(window.matchMedia('(max-width:900px)').matches){$('#mobileFeatureHost').appendChild(feature);const selected=$('#mobileBottomNav [data-mobile-tab].active')?.dataset.mobileTab||'home';showMobileTab(selected);}else{const hero=$('.hero');if(hero&&!hero.contains(feature))hero.appendChild(feature);const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display='';}}
+  function syncMobileShell(){const feature=$('#heroEvents');if(!feature)return;if(window.matchMedia('(max-width:900px), (pointer:coarse) and (orientation:portrait)').matches){$('#mobileFeatureHost').appendChild(feature);const selected=$('#mobileBottomNav [data-mobile-tab].active')?.dataset.mobileTab||'home';showMobileTab(selected);}else{const hero=$('.hero');if(hero&&!hero.contains(feature))hero.appendChild(feature);const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display='';}}
   syncMobileShell();window.addEventListener('resize',syncMobileShell);loadEvents();
 });
 
@@ -531,7 +531,7 @@ document.addEventListener('DOMContentLoaded', () => {
 <style id="billetpro-mobile-app-theme">
 /* BilletPro mobile app shell */
 .mobile-app-home,.mobile-app-screen,.mobile-bottom-nav{display:none}
-@media(max-width:900px){
+@media(max-width:900px), (pointer:coarse) and (orientation:portrait){
   .announcement,.site-header,.hero,.search-band{display:none!important}
   .mobile-app-home{display:block;padding:22px 18px 8px;background:#fff}
   .mobile-profile{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}
