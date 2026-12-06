@@ -307,17 +307,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const data=await request('/api/wallet/me');
       const wallet=data.wallet||data;
       const balance=Number(wallet.balanceGnf??wallet.balance??0);
-      box.innerHTML='<div class="admin-stats"><div class="admin-stat"><small>Solde disponible</small><strong>'+money(balance)+'</strong></div></div><div class="account-row"><strong>Recharger mon portefeuille</strong><p>Rechargez avec Orange Money ou MTN Mobile Money pour acheter vos billets sur BilletPro.</p><div class="field"><label for="clientWalletAmount">Montant à recharger (GNF)</label><input id="clientWalletAmount" type="number" min="1000" step="1" placeholder="Ex. 50000"></div><div class="field"><label for="clientWalletPhone">Numéro de paiement</label><input id="clientWalletPhone" type="tel" placeholder="+224…"></div><div class="field"><label for="clientWalletMethod">Moyen de paiement</label><select id="clientWalletMethod"><option value="OM">Orange Money</option><option value="MOMO">MTN Mobile Money</option></select></div><div id="clientWalletMessage" class="form-message" role="status"></div><button class="btn btn-gold" id="clientWalletTopup" type="button">Recharger via Djomy</button></div><div class="account-row"><strong>Historique du portefeuille</strong><div id="clientWalletHistory">Chargement…</div></div><p class="admin-subtitle">Le portefeuille sert uniquement aux achats sur BilletPro. Les retraits et transferts entre clients ne sont pas autorisés.</p>';
-      $('#clientWalletTopup').addEventListener('click',async()=>{
-        const btn=$('#clientWalletTopup'),msg=$('#clientWalletMessage');
-        const amount=Number($('#clientWalletAmount').value),phone=$('#clientWalletPhone').value.trim(),method=$('#clientWalletMethod').value;
-        if(!Number.isSafeInteger(amount)||amount<1000){msg.textContent='Saisissez un montant valide (minimum 1 000 GNF).';return;}
-        if(!/^(?:00224|\\+224)[0-9]{9}$/.test(phone)){msg.textContent='Saisissez un numéro guinéen valide.';return;}
-        btn.disabled=true;msg.textContent='Préparation de la recharge sécurisée…';
-        try{const result=await request('/api/wallet/topups',{method:'POST',body:JSON.stringify({amountGnf:amount,payerNumber:phone,method})});if(typeof result.paymentUrl==='string'&&result.paymentUrl.startsWith('https://'))location.assign(result.paymentUrl);else msg.textContent='Recharge créée. En attente des instructions de paiement.';}
-        catch(err){msg.textContent='Recharge indisponible : '+err.message;}
-        finally{btn.disabled=false;}
-      });
+      box.innerHTML='<div class="admin-stats"><div class="admin-stat"><small>Solde disponible</small><strong>'+money(balance)+'</strong></div></div><div class="account-row"><strong>Rechargement du portefeuille</strong><p>La recharge Orange Money et MTN Mobile Money sera proposée dès que l’intégration sécurisée Djomy sera activée. Aucun paiement ne sera demandé pour le moment.</p><button class="btn btn-outline" type="button" disabled aria-disabled="true">Recharge bientôt disponible</button></div><div class="account-row"><strong>Historique du portefeuille</strong><div id="clientWalletHistory">Chargement…</div></div><p class="admin-subtitle">Le portefeuille sert uniquement aux achats sur BilletPro. Les retraits et transferts entre clients ne sont pas autorisés.</p>';
       try{
         const history=await request('/api/wallet/transactions');
         const items=history.transactions||[];
@@ -366,6 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display=tab==='home'?'block':'none';
     $('#mobileBottomNav [data-mobile-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.mobileTab===tab));
     if(tab==='tickets')loadMobileTickets();
+    if(tab==='wallet')loadMobileWallet();
     if(tab==='account')renderMobileAccount();
     window.scrollTo({top:0,behavior:'smooth'});
   }
@@ -377,6 +368,35 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#mobileOrdersOpen').onclick=()=>state.token?openAccount('orders'):openAuth('login');
     $('#mobileProfileOpen').onclick=()=>state.token?openAccount('orders'):openAuth('login');
     $('#mobileLogout').style.display=state.token?'block':'none';
+  }
+  async function loadMobileWallet(){
+    const balanceNode=$('#mobileWalletBalance'),statusNode=$('#mobileWalletStatus'),historyNode=$('#mobileWalletHistory');
+    if(!state.token){
+      if(balanceNode)balanceNode.textContent='— GNF';
+      if(statusNode)statusNode.textContent='Connectez-vous pour consulter votre solde';
+      if(historyNode)historyNode.innerHTML='<div class="mobile-empty-state"><span class="empty-symbol">▤</span>Connectez-vous pour consulter vos transactions.<p><button class="btn btn-dark" id="mobileWalletLogin">Se connecter</button></p></div>';
+      const login=$('#mobileWalletLogin');if(login)login.onclick=()=>openAuth('login');
+      return;
+    }
+    if(balanceNode)balanceNode.textContent='Chargement…';
+    if(statusNode)statusNode.textContent='Mise à jour du portefeuille';
+    if(historyNode)historyNode.innerHTML='<div class="mobile-empty-state">Chargement des transactions…</div>';
+    try{
+      const [walletData,historyData]=await Promise.all([request('/api/wallet/me'),request('/api/wallet/transactions')]);
+      const wallet=walletData.wallet||walletData;
+      if(balanceNode)balanceNode.textContent=money(wallet.balanceGnf??wallet.balance??0);
+      if(statusNode)statusNode.textContent='Utilisable pour vos achats de billets BilletPro';
+      const items=Array.isArray(historyData.transactions)?historyData.transactions:[];
+      if(historyNode)historyNode.innerHTML=items.length?items.slice(0,8).map(t=>{
+        const amount=money(t.amountGnf||0),kind=String(t.type||'Opération').replaceAll('_',' ').toLowerCase();
+        const when=t.createdAt?new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(t.createdAt)):'Date indisponible';
+        return '<article class="account-row"><strong>'+esc(kind)+'</strong><span>'+amount+'</span><small>'+esc(when)+' · '+esc(t.status||'COMPLETED')+'</small></article>';
+      }).join(''):'<div class="mobile-empty-state"><span class="empty-symbol">▤</span><strong>Aucune transaction récente</strong><p>Vos achats et crédits apparaîtront ici.</p></div>';
+    }catch(err){
+      if(balanceNode)balanceNode.textContent='Indisponible';
+      if(statusNode)statusNode.textContent='Impossible de charger le portefeuille';
+      if(historyNode)historyNode.innerHTML='<div class="mobile-empty-state">'+esc(err.message||'Erreur de chargement')+'</div>';
+    }
   }
   async function loadMobileTickets(){
     const host=$('#mobileTicketsList');if(!host)return;
@@ -594,9 +614,9 @@ document.addEventListener('DOMContentLoaded', () => {
 </section>
 <section class="mobile-app-screen" id="mobileWalletScreen">
   <h1 class="mobile-screen-title">Portefeuille</h1>
-  <div class="mobile-wallet-card"><div><small>Portefeuille BilletPro</small><strong style="font-size:17px">Bientôt disponible</strong><span class="wallet-status-note">Recharge et paiements en cours d’activation</span></div><button type="button" id="walletRecharge" disabled aria-disabled="true" title="Service bientôt disponible">＋ Recharger</button></div>
-  <div class="mobile-transactions-head"><h3>Transactions</h3><button type="button" id="walletAllTransactions" disabled aria-disabled="true">Tout voir</button></div>
-  <div class="mobile-empty-state"><span class="empty-symbol">▤</span><strong>Aucune transaction récente</strong><p>Le portefeuille sera activé dès que le service de paiement et de recharge sera disponible.</p></div>
+  <div class="mobile-wallet-card"><div><small>Solde disponible</small><strong id="mobileWalletBalance" style="font-size:21px">— GNF</strong><span class="wallet-status-note" id="mobileWalletStatus">Connectez-vous pour consulter votre solde</span></div><button type="button" id="walletRecharge" disabled aria-disabled="true" title="Recharge bientôt disponible">＋ Recharger</button></div>
+  <div class="mobile-transactions-head"><h3>Transactions récentes</h3><button type="button" id="walletAllTransactions" disabled aria-disabled="true">Historique</button></div>
+  <div id="mobileWalletHistory"><div class="mobile-empty-state"><span class="empty-symbol">▤</span>Connectez-vous pour consulter vos transactions.</div></div>
 </section>
 <section class="mobile-app-screen" id="mobileTicketsScreen">
   <h1 class="mobile-screen-title">Mes billets</h1>
