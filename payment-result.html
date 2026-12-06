@@ -36,7 +36,7 @@
 <script>
 const API="https://billetpro-backend-production.up.railway.app";
 const params=new URLSearchParams(location.search);
-const orderId=params.get("orderId");
+const orderId=params.get("orderId")||params.get("order_id")||params.get("reference")||localStorage.getItem("bp_last_order_id");
 const token=localStorage.getItem("bp_token")||"";
 const $=id=>document.getElementById(id);
 let pollCount=0;
@@ -56,12 +56,13 @@ async function refresh(){
   if(pollTimer)clearTimeout(pollTimer);
   $("refresh").disabled=true;
   try{
-    if(!orderId)throw new Error("La référence de commande est absente de l’adresse.");
+    if(!orderId)throw new Error("Aucune commande à vérifier. Revenez dans votre espace BilletPro et ouvrez la commande concernée.");
     if(!token)throw new Error("Connectez-vous au compte qui a effectué la réservation pour consulter son statut.");
     const response=await fetch(API+"/api/orders/"+encodeURIComponent(orderId)+"/status",{headers:{Authorization:"Bearer "+token}});
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.message||"Impossible de vérifier la commande.");
     show(data.order.status,data.order);
+    if(data.order.status==="PAID")localStorage.removeItem("bp_last_order_id");
     if(data.order.status==="PENDING" && pollCount<24){pollCount++;pollTimer=setTimeout(refresh,5000);}
   }catch(error){$("title").textContent="Vérification indisponible";$("message").textContent=error.message;}
   finally{$("refresh").disabled=false;}
