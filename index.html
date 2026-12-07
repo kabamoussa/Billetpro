@@ -1242,5 +1242,59 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   #mobileBottomNav button { font-size:12px!important; }
 }
 </style>
+
+<style id="billetpro-evotes-landscape-mobile">
+@media screen and (max-width:900px) and (orientation:landscape) {
+  #voteDialog {
+    position:fixed!important; inset:0!important; margin:0!important;
+    width:100vw!important; max-width:none!important;
+    height:100vh!important; height:100dvh!important; max-height:none!important;
+    padding:0!important; border:0!important; border-radius:0!important;
+    overflow:hidden!important; background:#fff!important;
+  }
+  #voteDialog[open] { display:flex!important; }
+  #voteDialog .vote-modal {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) minmax(280px,.9fr)!important;
+    grid-template-rows:auto 1fr!important;
+    align-content:start!important;
+    gap:12px 24px!important;
+    width:100%!important; max-width:none!important;
+    height:100%!important; max-height:100%!important;
+    margin:0!important;
+    padding:calc(12px + env(safe-area-inset-top)) 26px calc(14px + env(safe-area-inset-bottom))!important;
+    border-radius:0!important; box-shadow:none!important;
+    overflow-y:auto!important; overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  #voteDialog .modal-close {
+    position:fixed!important; top:8px!important; right:12px!important;
+    z-index:10!important; width:38px!important; height:38px!important;
+    border-radius:50%!important; background:#f3f6fb!important;
+  }
+  #voteDialog .eyebrow,
+  #voteDialog #voteListView > h2,
+  #voteDialog #voteListView > p,
+  #voteDialog #voteListMessage {
+    grid-column:1/-1!important; margin-right:42px!important;
+  }
+  #voteDialog #voteList { grid-column:1!important; min-width:0!important; }
+  #voteDialog #voteCreateArea { grid-column:2!important; grid-row:2/span 2!important; min-width:0!important; margin:0!important; padding:0 0 12px!important; border-top:0!important; }
+  #voteDialog .vote-item { padding:12px!important; margin-bottom:8px!important; }
+  #voteDialog .vote-item h3 { font-size:16px!important; }
+  #voteDialog .vote-item p,
+  #voteDialog .vote-meta { font-size:12px!important; }
+  #voteDialog .vote-item-actions button,
+  #voteDialog #voteAddOption,
+  #voteDialog #voteCreateSubmit { min-height:38px!important; font-size:12px!important; }
+  #voteDialog .field { margin:9px 0!important; }
+  #voteDialog .field label { font-size:12px!important; }
+  #voteDialog .field input,
+  #voteDialog .field textarea,
+  #voteDialog .vote-option-input { min-height:38px!important; padding:9px!important; font-size:14px!important; }
+  #voteDialog #voteDetailView { grid-column:1/-1!important; }
+}
+</style>
+
 </body>
 </html>
