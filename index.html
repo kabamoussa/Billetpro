@@ -360,18 +360,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const event=(state.adminEvents||[]).find(item=>String(item.id)===String(id));
     if(!event){toast("Événement introuvable. Actualisez le tableau de bord.");return;}
     if(edit){
-      const title=window.prompt("Nom de l'événement :",event.title||"");if(title===null)return;
-      const venue=window.prompt("Lieu :",event.venue||"");if(venue===null)return;
-      const category=window.prompt("Catégorie :",event.category||"");if(category===null)return;
-      const dateValue=window.prompt("Date et heure (format ISO, ex. 2027-04-10T20:00:00.000Z) :",event.eventDate?new Date(event.eventDate).toISOString():"");if(dateValue===null)return;
-      const description=window.prompt("Description :",event.description||"");if(description===null)return;
-      const imageUrl=window.prompt("Lien HTTPS de l'affiche (laisser vide pour retirer l'affiche) :",event.imageUrl||"");if(imageUrl===null)return;
-      const parsedDate=new Date(dateValue);if(Number.isNaN(+parsedDate)){toast("Date invalide. Utilisez le format ISO indiqué.");return;}
+      const ask=(label,value)=>window.prompt(label,value==null?"":String(value));
+      const title=ask("Nom de l'événement :",event.title);if(title===null)return;
+      const venue=ask("Lieu :",event.venue);if(venue===null)return;
+      const category=ask("Catégorie :",event.category);if(category===null)return;
+      const dateValue=ask("Date et heure (AAAA-MM-JJ HH:MM ou ISO) :",event.eventDate?new Date(event.eventDate).toISOString().slice(0,16):"");if(dateValue===null)return;
+      const description=ask("Description complète :",event.description);if(description===null)return;
+      const imageUrl=ask("URL HTTPS de l'affiche (vide pour retirer) :",event.imageUrl);if(imageUrl===null)return;
+      const parsedDate=new Date(dateValue);
+      if(Number.isNaN(+parsedDate)){toast("Date invalide.");return;}
       if(title.trim().length<3||venue.trim().length<2){toast("Le nom ou le lieu est trop court.");return;}
+      const ticketTypes=[];
+      for(const t of (event.ticketTypes||[])){
+        const name=ask("Nom du tarif (laisser vide pour supprimer si aucune commande) :",t.name);if(name===null)return;
+        if(!name.trim())continue;
+        const price=ask("Prix en GNF pour "+name+" :",t.priceGnf);if(price===null)return;
+        const quantity=ask("Quantité totale pour "+name+" (minimum "+t.sold+" déjà vendus) :",t.quantity);if(quantity===null)return;
+        if(!/^\\d+$/.test(price.trim())||!/^\\d+$/.test(quantity.trim())||Number(quantity)<1){toast("Prix ou quantité invalide pour "+name);return;}
+        ticketTypes.push({id:t.id,name:name.trim(),priceGnf:Number(price),quantity:Number(quantity)});
+      }
+      const newName=ask("Ajouter un nouveau tarif ? Saisir son nom, ou laisser vide :", "");
+      if(newName===null)return;
+      if(newName.trim()){
+        const newPrice=ask("Prix en GNF pour "+newName+":","");if(newPrice===null)return;
+        const newQuantity=ask("Quantité disponible pour "+newName+":","");if(newQuantity===null)return;
+        if(!/^\\d+$/.test(newPrice.trim())||!/^\\d+$/.test(newQuantity.trim())||Number(newQuantity)<1){toast("Prix ou quantité du nouveau tarif invalide.");return;}
+        ticketTypes.push({name:newName.trim(),priceGnf:Number(newPrice),quantity:Number(newQuantity)});
+      }
+      if(!ticketTypes.length){toast("Un événement doit conserver au moins un tarif.");return;}
+      if(imageUrl.trim()&&!/^https:\\/\\//i.test(imageUrl.trim())){toast("L'affiche doit être une adresse HTTPS.");return;}
       edit.disabled=true;
       try{
-        await request('/api/admin/events/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({title:title.trim(),venue:venue.trim(),category:category.trim()||null,eventDate:parsedDate.toISOString(),description:description.trim()||null,imageUrl:imageUrl.trim()||null})});
-        toast("Événement modifié.");
+        await request('/api/admin/events/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({title:title.trim(),venue:venue.trim(),category:category.trim()||null,eventDate:parsedDate.toISOString(),description:description.trim()||null,imageUrl:imageUrl.trim()||null,ticketTypes})});
+        toast("Événement et tarifs modifiés.");
         await loadAdminDashboard();await loadEvents();
       }catch(err){toast("Modification impossible : "+err.message);}
       finally{edit.disabled=false;}
