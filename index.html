@@ -376,7 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if(!name.trim())continue;
         const price=ask("Prix en GNF pour "+name+" :",t.priceGnf);if(price===null)return;
         const quantity=ask("Quantité totale pour "+name+" (minimum "+t.sold+" déjà vendus) :",t.quantity);if(quantity===null)return;
-        if(!/^\\d+$/.test(price.trim())||!/^\\d+$/.test(quantity.trim())||Number(quantity)<1){toast("Prix ou quantité invalide pour "+name);return;}
+        if(!/^\d+$/.test(price.trim())||!/^\d+$/.test(quantity.trim())||Number(quantity)<1){toast("Prix ou quantité invalide pour "+name);return;}
         ticketTypes.push({id:t.id,name:name.trim(),priceGnf:Number(price),quantity:Number(quantity)});
       }
       const newName=ask("Ajouter un nouveau tarif ? Saisir son nom, ou laisser vide :", "");
@@ -384,11 +384,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if(newName.trim()){
         const newPrice=ask("Prix en GNF pour "+newName+":","");if(newPrice===null)return;
         const newQuantity=ask("Quantité disponible pour "+newName+":","");if(newQuantity===null)return;
-        if(!/^\\d+$/.test(newPrice.trim())||!/^\\d+$/.test(newQuantity.trim())||Number(newQuantity)<1){toast("Prix ou quantité du nouveau tarif invalide.");return;}
+        if(!/^\d+$/.test(newPrice.trim())||!/^\d+$/.test(newQuantity.trim())||Number(newQuantity)<1){toast("Prix ou quantité du nouveau tarif invalide.");return;}
         ticketTypes.push({name:newName.trim(),priceGnf:Number(newPrice),quantity:Number(newQuantity)});
       }
       if(!ticketTypes.length){toast("Un événement doit conserver au moins un tarif.");return;}
-      if(imageUrl.trim()&&!/^https:\\/\\//i.test(imageUrl.trim())){toast("L'affiche doit être une adresse HTTPS.");return;}
+      if(imageUrl.trim()&&!/^https:\/\//i.test(imageUrl.trim())){toast("L'affiche doit être une adresse HTTPS.");return;}
       edit.disabled=true;
       try{
         await request('/api/admin/events/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({title:title.trim(),venue:venue.trim(),category:category.trim()||null,eventDate:parsedDate.toISOString(),description:description.trim()||null,imageUrl:imageUrl.trim()||null,ticketTypes})});
