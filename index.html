@@ -1086,6 +1086,89 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
 @media(max-width:650px){.vote-modal{padding:25px 18px}.vote-item{padding:13px}.vote-meta{font-size:9px}}
 </style>
 
+<style id="billetpro-evotes-fullscreen-mobile">
+@media screen and (max-width:650px) {
+  /* E-Votes : panneau plein écran, vertical et lisible sur téléphone */
+  #voteDialog {
+    position:fixed !important;
+    inset:0 !important;
+    margin:0 !important;
+    padding:0 !important;
+    width:100vw !important;
+    max-width:none !important;
+    height:100vh !important;
+    height:100dvh !important;
+    max-height:none !important;
+    border:0 !important;
+    border-radius:0 !important;
+    overflow:hidden !important;
+    background:#fff !important;
+  }
+  #voteDialog[open] {
+    display:flex !important;
+    flex-direction:column !important;
+  }
+  #voteDialog .vote-modal {
+    position:relative !important;
+    display:block !important;
+    width:100% !important;
+    max-width:none !important;
+    height:100% !important;
+    max-height:100% !important;
+    min-height:0 !important;
+    margin:0 !important;
+    padding:calc(24px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom)) !important;
+    border-radius:0 !important;
+    box-shadow:none !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    overscroll-behavior:contain !important;
+    -webkit-overflow-scrolling:touch !important;
+  }
+  #voteDialog .modal-close {
+    position:sticky !important;
+    float:right !important;
+    top:0 !important;
+    right:auto !important;
+    z-index:5 !important;
+    display:grid !important;
+    place-items:center !important;
+    width:42px !important;
+    height:42px !important;
+    margin:-6px -6px 4px auto !important;
+    border-radius:50% !important;
+    background:#f3f6fb !important;
+    color:#0f1b33 !important;
+    font-size:26px !important;
+  }
+  #voteDialog .eyebrow { clear:both !important; font-size:11px !important; }
+  #voteDialog .vote-modal h2 { font-size:28px !important; line-height:1.2 !important; }
+  #voteDialog .vote-modal > p { font-size:15px !important; line-height:1.6 !important; }
+  #voteDialog .vote-list { display:flex !important; flex-direction:column !important; width:100% !important; gap:14px !important; }
+  #voteDialog .vote-item { width:100% !important; padding:17px !important; border-radius:16px !important; }
+  #voteDialog .vote-item h3 { font-size:18px !important; line-height:1.35 !important; }
+  #voteDialog .vote-item p { font-size:14px !important; line-height:1.6 !important; }
+  #voteDialog .vote-meta { display:flex !important; flex-direction:column !important; align-items:flex-start !important; gap:7px !important; font-size:12px !important; }
+  #voteDialog .vote-status { font-size:11px !important; }
+  #voteDialog .vote-item-actions { display:flex !important; flex-direction:column !important; width:100% !important; }
+  #voteDialog .vote-item-actions button { width:100% !important; min-height:46px !important; font-size:14px !important; }
+  #voteDialog .vote-create-area { margin-top:24px !important; padding-top:22px !important; }
+  #voteDialog .vote-create-area h3 { font-size:21px !important; }
+  #voteDialog .field { gap:8px !important; margin:17px 0 !important; }
+  #voteDialog .field label { font-size:14px !important; }
+  #voteDialog .field input,
+  #voteDialog .field textarea,
+  #voteDialog .vote-option-input { width:100% !important; min-height:48px !important; padding:13px !important; font-size:16px !important; }
+  #voteDialog .vote-option-input { display:block !important; }
+  #voteDialog #voteAddOption,
+  #voteDialog #voteCreateSubmit,
+  #voteDialog #voteBack { width:100% !important; min-height:48px !important; font-size:14px !important; }
+  #voteDialog .vote-detail-head h2 { font-size:25px !important; }
+  #voteDialog .vote-detail-head p,
+  #voteDialog .vote-choice { font-size:14px !important; line-height:1.6 !important; }
+  #voteDialog .vote-choice { align-items:flex-start !important; padding:15px !important; }
+}
+</style>
 
 <style id="billetpro-mobile-complete-layout">
 @media screen and (max-width:900px) {
