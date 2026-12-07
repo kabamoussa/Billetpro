@@ -199,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderEvents(list=state.events){
     const grid=$('#eventsGrid'); state.filtered=list;
     if(!list.length){grid.innerHTML=`<div class="empty-card"><strong>Aucun événement publié pour le moment.</strong><p>Revenez bientôt : le catalogue affichera ici les événements disponibles.</p></div>`;return;}
-    grid.innerHTML=list.map((e,i)=>{const types=e.ticketTypes||[];const min=types.length?Math.min(...types.map(t=>Number(t.priceGnf||0))):null;return `<article class="event-card"><div class="event-image" style="background-image:linear-gradient(0deg,#1118,transparent 55%),url("${esc(eventImage(e.imageUrl)||'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75')}")"><span class="event-category">${esc(e.category||'Événement')}</span></div><div class="event-body"><div class="event-date">${esc(date(e.eventDate))}</div><h3 class="event-title">${esc(e.title)}</h3><div class="event-place">⌖ ${esc(e.venue||'Lieu communiqué prochainement')}</div><div class="event-foot"><span class="event-price">${min===null?'Billets à venir':`Dès ${money(min)}`}</span><a href="#evenements" class="event-open" data-event="${esc(e.id)}">Découvrir →</a></div></div></article>`}).join('');
+    grid.innerHTML=list.map((e,i)=>{const types=e.ticketTypes||[];const min=types.length?Math.min(...types.map(t=>Number(t.priceGnf||0))):null;const poster=eventImage(e.imageUrl)||'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=900&q=75';return `<article class="event-card"><div class="event-image" style="background-image:linear-gradient(0deg,#1118,transparent 55%),url(\'${esc(poster)}\')"><span class="event-category">${esc(e.category||'Événement')}</span></div><div class="event-body"><div class="event-date">${esc(date(e.eventDate))}</div><h3 class="event-title">${esc(e.title)}</h3><div class="event-place">⌖ ${esc(e.venue||'Lieu communiqué prochainement')}</div><div class="event-foot"><span class="event-price">${min===null?'Billets à venir':`Dès ${money(min)}`}</span><a href="#evenements" class="event-open" data-event="${esc(e.id)}">Découvrir →</a></div></div></article>`}).join('');
     qsa('[data-event]',grid).forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openEvent(a.dataset.event)}));
     startEventCarousel();
   }
@@ -801,12 +801,62 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
 }
 </style>
 
+<style id="billetpro-desktop-professional-refresh">
+@media (min-width:901px){
+  .site-header{min-height:92px;height:auto;padding:16px clamp(28px,5vw,84px);gap:28px}
+  .brand{font-size:25px;white-space:nowrap}
+  .brand-mark{width:42px;height:42px;font-size:17px}
+  .desktop-nav{align-items:center;justify-content:center;gap:clamp(14px,2vw,30px);font-size:14px;flex:1}
+  .desktop-nav a,.desktop-nav-action{font-size:14px;font-weight:700;color:#39445a;white-space:nowrap}
+  .desktop-nav-action{border:0;background:transparent;padding:8px 0;cursor:pointer;font-family:inherit}
+  .desktop-nav-action:hover,.desktop-nav a:hover{color:#a77c00}
+  .header-actions .btn{font-size:13px;padding:14px 20px}
+  .hero{min-height:640px;padding:90px clamp(54px,8vw,130px)}
+  .hero-copy{font-size:17px;max-width:560px}
+  .hero-proof{font-size:13px}
+  .search-band{max-width:1280px;padding:27px 34px;border-radius:0 0 18px 18px}
+  .search-intro strong{font-size:19px}
+  .search-input input,.search-form select{font-size:14px}
+  .section{padding:112px clamp(54px,8vw,130px)}
+  .events-section{max-width:1600px}
+  .section h2,.how-copy h2,.organizer-section h2{font-size:clamp(40px,3.2vw,54px)}
+  .eyebrow{font-size:11px}
+  .category-row{gap:12px;margin:36px 0 30px}
+  .chip{font-size:13px;padding:12px 20px}
+  .events-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;min-height:0;overflow:visible;padding:4px 2px 12px;scroll-snap-type:none}
+  .events-grid>.event-card{width:auto;min-width:0;min-height:100%;flex:initial}
+  .event-card{border-radius:18px}
+  .event-image{height:250px;background-position:center;background-size:cover;background-repeat:no-repeat}
+  .event-body{padding:24px}
+  .event-date{font-size:13px}
+  .event-title{font-size:23px;line-height:1.25}
+  .event-place{font-size:14px}
+  .event-price{font-size:15px}
+  .event-open{font-size:13px}
+  .event-category{font-size:11px;padding:8px 13px}
+  .catalog-note{font-size:12px}
+  .how-section,.organizer-section{padding:100px clamp(54px,9vw,140px)}
+  .steps h3{font-size:17px}.steps p,.organizer-section p{font-size:14px}
+  .trust-strip{padding:42px clamp(54px,9vw,140px)}
+  .trust-strip strong{font-size:14px}.trust-strip small{font-size:12px}
+  .footer{padding:48px clamp(54px,7vw,110px) 24px}
+}
+@media (min-width:901px) and (max-width:1180px){
+  .desktop-nav{gap:13px}.desktop-nav a,.desktop-nav-action{font-size:12px}
+  .events-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .event-image{height:220px}
+}
+@media (max-width:900px){
+  .desktop-nav-action{display:none}
+}
+</style>
+
 </head>
 <body>
   <div class="announcement"><span class="pulse"></span> La billetterie qui rapproche la Guinée de ses événements</div>
   <header class="site-header">
     <a class="brand" href="#accueil" aria-label="BilletPro accueil"><span class="brand-mark">B<span>+</span></span><span>Billet<span class="gold">Pro</span></span></a>
-    <nav class="desktop-nav" aria-label="Navigation principale"><a href="#evenements">Événements</a><a href="#comment">Comment ça marche</a><a href="#organisateurs">Organisateurs</a></nav>
+    <nav class="desktop-nav" aria-label="Navigation principale"><a href="#evenements">Événements</a><button type="button" class="desktop-nav-action" data-mobile-action="votes">E-votes</button><button type="button" class="desktop-nav-action" data-mobile-action="collections">Collectes</button><a href="#comment">Comment ça marche</a><a href="#organisateurs">Organisateurs</a></nav>
     <div class="header-actions"><button class="btn btn-ghost" id="loginOpen" type="button">Connexion</button><button class="btn btn-gold" id="registerOpen" type="button">Créer un compte <span>↗</span></button><button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button></div>
   </header>
   <main>
