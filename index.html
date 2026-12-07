@@ -434,13 +434,15 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
   const mobileTabs={home:'mobileAppHome',wallet:'mobileWalletScreen',tickets:'mobileTicketsScreen',account:'mobileAccountScreen'};
   function showMobileTab(tab){
     if(!window.matchMedia('(max-width:900px), (pointer:coarse) and (orientation:portrait)').matches)return;
-    Object.entries(mobileTabs).forEach(([key,id])=>{const el=$('#'+id);if(el)el.style.display=key===tab?'block':'none';});
-    const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display=tab==='home'?'block':'none';
+    if(!Object.prototype.hasOwnProperty.call(mobileTabs,tab))tab='home';
+    Object.entries(mobileTabs).forEach(([key,id])=>{const el=$('#'+id);if(el)el.classList.toggle('bp-mobile-hidden',key!==tab);});
+    const eventsSection=$('#evenements');if(eventsSection)eventsSection.classList.toggle('bp-mobile-hidden',tab!=='home');
+    const home=$('#mobileAppHome');if(home)home.classList.toggle('bp-mobile-hidden',tab!=='home');
     qsa('#mobileBottomNav [data-mobile-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.mobileTab===tab));
     if(tab==='tickets')loadMobileTickets();
     if(tab==='wallet')loadMobileWallet();
     if(tab==='account')renderMobileAccount();
-    window.scrollTo({top:0,behavior:'smooth'});
+    window.scrollTo({top:0,behavior:'auto'});
   }
   function renderMobileAccount(){
     const summary=$('#mobileAccountSummary');if(!summary)return;
@@ -577,7 +579,7 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
   const originalAuthSubmit=authSubmit;
 
   if(state.user)$('#loginOpen').textContent='Mon espace';syncMobileUser();
-  function syncMobileShell(){const feature=$('#heroEvents');if(!feature)return;if(window.matchMedia('(max-width:900px), (pointer:coarse) and (orientation:portrait)').matches){$('#mobileFeatureHost').appendChild(feature);const selected=$('#mobileBottomNav [data-mobile-tab].active')?.dataset.mobileTab||'home';showMobileTab(selected);}else{const hero=$('.hero');if(hero&&!hero.contains(feature))hero.appendChild(feature);const eventsSection=$('#evenements');if(eventsSection)eventsSection.style.display='';}}
+  function syncMobileShell(){const feature=$('#heroEvents');if(!feature)return;if(window.matchMedia('(max-width:900px), (pointer:coarse) and (orientation:portrait)').matches){$('#mobileFeatureHost').appendChild(feature);const selected=$('#mobileBottomNav [data-mobile-tab].active')?.dataset.mobileTab||'home';showMobileTab(selected);}else{const hero=$('.hero');if(hero&&!hero.contains(feature))hero.appendChild(feature);const eventsSection=$('#evenements');if(eventsSection){eventsSection.classList.remove('bp-mobile-hidden');eventsSection.style.display='';}const home=$('#mobileAppHome');if(home){home.classList.remove('bp-mobile-hidden');home.style.display='';}Object.values(mobileTabs).forEach(id=>{const el=$('#'+id);if(el){el.classList.remove('bp-mobile-hidden');el.style.display='';}});}}
   syncMobileShell();window.addEventListener('resize',syncMobileShell);loadEvents();
 });
 
@@ -848,6 +850,32 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
 }
 @media (max-width:900px){
   .desktop-nav-action{display:none}
+}
+</style>
+
+<style id="billetpro-mobile-layout-stability">
+@media (max-width:900px), (pointer:coarse) and (orientation:portrait){
+  .bp-mobile-hidden{display:none!important}
+  #mobileAppHome:not(.bp-mobile-hidden){display:block!important}
+  #evenements:not(.bp-mobile-hidden){display:block!important;position:relative!important;clear:both!important;margin:0!important;padding:22px 16px 36px!important;min-height:0!important}
+  #evenements .category-row{margin:0 0 14px!important;padding:0 0 5px!important}
+  #evenements .events-grid{min-height:0!important;align-items:stretch!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0 0 18px!important}
+  #evenements .events-grid>.event-card{flex:0 0 min(86%,360px)!important;min-width:min(86%,360px)!important}
+  #evenements .event-image{height:190px!important;background-position:center!important;background-size:cover!important;background-repeat:no-repeat!important}
+  #evenements .event-date{font-size:12px!important;line-height:1.5!important}
+  #evenements .event-title{font-size:18px!important;line-height:1.35!important}
+  #evenements .event-place{font-size:13px!important;line-height:1.5!important}
+  #evenements .event-price{font-size:14px!important}
+  #evenements .event-open{font-size:12px!important}
+  #evenements .catalog-note{font-size:12px!important;line-height:1.55!important}
+  #mobileAppHome .mobile-section-head h2{font-size:20px!important}
+  #mobileAppHome .mobile-section-head button{font-size:13px!important}
+  #mobileBottomNav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:2000!important;min-height:68px!important;padding:8px 6px max(12px,env(safe-area-inset-bottom))!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;background:#fff!important;border-top:1px solid #e5e9f0!important}
+  #mobileBottomNav button{min-width:0!important;min-height:48px!important;font-size:11px!important;line-height:1.3!important;white-space:normal!important;gap:4px!important}
+  #mobileBottomNav button span{font-size:21px!important;line-height:1!important}
+  body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
+  .mobile-app-screen:not(.bp-mobile-hidden){display:block!important;min-height:calc(100dvh - 150px)!important;padding:24px 16px 110px!important}
+  .mobile-app-screen.bp-mobile-hidden{display:none!important}
 }
 </style>
 
