@@ -1034,7 +1034,25 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   #evenements .events-grid { display:flex !important; width:100% !important; min-height:185px !important; gap:14px !important; }
   #evenements .events-grid > .event-card { flex:0 0 86% !important; min-width:86% !important; }
   #evenements .empty-card { width:100% !important; min-height:145px; padding:28px 16px !important; }
-  .how-section, .organizer-section, .trust-strip, .footer { display:none !important; }
+  /* Mobile: vraie mise en page verticale, sans éléments desktop */
+  .announcement, .site-header, .hero, .search-band { display:none !important; }
+  .how-section, .organizer-section, .trust-strip { display:none !important; }
+  .footer { display:block !important; width:100% !important; padding:34px 18px 100px !important; margin:0 !important; overflow:visible !important; }
+  .footer > .brand { display:inline-flex !important; font-size:23px !important; margin-bottom:12px !important; }
+  .footer > p { display:block !important; font-size:14px !important; line-height:1.6 !important; color:#d7deea !important; margin:0 0 22px !important; }
+  .footer .support-contact { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:13px !important; padding:18px 0 !important; border-top:1px solid #ffffff25 !important; border-bottom:1px solid #ffffff25 !important; }
+  .footer .support-contact > div { display:grid !important; gap:6px !important; }
+  .footer .support-contact strong { display:block !important; font-size:16px !important; color:#fff !important; }
+  .footer .support-contact span { display:block !important; font-size:13px !important; line-height:1.6 !important; color:#c4ccda !important; }
+  .footer .support-contact a { display:block !important; color:#f1d58a !important; font-size:14px !important; line-height:1.6 !important; overflow-wrap:anywhere !important; padding:3px 0 !important; }
+  .footer .footer-official { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:18px !important; padding:22px 0 !important; }
+  .footer .footer-official > div { display:block !important; min-width:0 !important; }
+  .footer .footer-official strong { display:block !important; color:#f1d58a !important; font-size:14px !important; line-height:1.5 !important; margin-bottom:6px !important; }
+  .footer .footer-official span { display:block !important; color:#c4ccda !important; font-size:13px !important; line-height:1.7 !important; overflow-wrap:anywhere !important; }
+  .footer .footer-bottom { display:grid !important; grid-template-columns:minmax(0,1fr) !important; gap:8px !important; padding-top:18px !important; font-size:12px !important; line-height:1.6 !important; color:#c4ccda !important; }
+  #mobileAppHome:not(.bp-mobile-hidden) { display:block !important; }
+  #mobileWalletScreen:not(.bp-mobile-hidden), #mobileTicketsScreen:not(.bp-mobile-hidden), #mobileAccountScreen:not(.bp-mobile-hidden) { display:block !important; }
+  #mobileBottomNav { display:grid !important; }
   #mobileBottomNav { display:grid !important; position:fixed !important; z-index:1000 !important; left:0 !important; right:0 !important; bottom:0 !important; width:100% !important; }
 }
 </style>
@@ -1066,6 +1084,30 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
 .vote-result-fill{height:100%;background:var(--gold);border-radius:9px}
 .vote-empty{border:1px dashed var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px;border-radius:12px}
 @media(max-width:650px){.vote-modal{padding:25px 18px}.vote-item{padding:13px}.vote-meta{font-size:9px}}
+</style>
+
+
+<style id="billetpro-mobile-complete-layout">
+@media screen and (max-width:900px) {
+  html,body { width:100%!important; max-width:100%!important; overflow-x:hidden!important; }
+  body { padding-bottom:calc(88px + env(safe-area-inset-bottom))!important; }
+  main { width:100%!important; max-width:100%!important; }
+  #mobileAppHome { width:100%!important; }
+  #mobileAppHome .mobile-shortcuts { grid-template-columns:repeat(3,minmax(0,1fr))!important; }
+  #mobileAppHome .mobile-shortcut { min-width:0!important; padding:12px 5px!important; }
+  #mobileAppHome .mobile-shortcut, #mobileAppHome .mobile-greeting,
+  #mobileAppHome .mobile-section-head { overflow-wrap:anywhere!important; }
+  #evenements { width:100%!important; max-width:100%!important; }
+  #evenements .events-grid { display:flex!important; flex-wrap:nowrap!important; overflow-x:auto!important; }
+  #evenements .event-card { flex:0 0 86%!important; min-width:0!important; }
+  #evenements .event-title { font-size:18px!important; line-height:1.4!important; }
+  #evenements .event-place, #evenements .event-date { font-size:13px!important; line-height:1.55!important; }
+  .footer { box-sizing:border-box!important; }
+  #mobileBottomNav { grid-template-columns:repeat(4,minmax(0,1fr))!important; }
+}
+@media screen and (min-width:901px) {
+  .footer { display:block; }
+}
 </style>
 
 </body>
