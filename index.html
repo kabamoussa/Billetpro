@@ -736,7 +736,35 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
   const originalAuthSubmit=authSubmit;
 
   syncHeaderAuth();syncMobileUser();
-  function syncMobileShell(){const feature=$('#heroEvents');if(!feature)return;if(window.matchMedia('(max-width:900px), (pointer:coarse) and (orientation:portrait)').matches){$('#mobileFeatureHost').appendChild(feature);const selected=$('#mobileBottomNav [data-mobile-tab].active')?.dataset.mobileTab||'home';showMobileTab(selected);}else{const hero=$('.hero');if(hero&&!hero.contains(feature))hero.appendChild(feature);const eventsSection=$('#evenements');if(eventsSection){eventsSection.classList.remove('bp-mobile-hidden');eventsSection.style.display='';}const home=$('#mobileAppHome');if(home){home.classList.remove('bp-mobile-hidden');home.style.display='';}Object.values(mobileTabs).forEach(id=>{const el=$('#'+id);if(el){el.classList.remove('bp-mobile-hidden');el.style.display='';}});}}
+  const eventsSectionHome=$('#evenements');
+  const eventsSectionMarker=eventsSectionHome?document.createComment('BilletPro original events section position'):null;
+  if(eventsSectionHome&&eventsSectionMarker)eventsSectionHome.parentNode.insertBefore(eventsSectionMarker,eventsSectionHome);
+  function syncMobileShell(){
+    const feature=$('#heroEvents');
+    const isMobile=window.matchMedia('(max-width:900px), (pointer:coarse) and (orientation:portrait)').matches;
+    const mobileHome=$('#mobileAppHome');
+    if(isMobile){
+      const featureHost=$('#mobileFeatureHost');
+      if(feature&&featureHost&&!featureHost.contains(feature))featureHost.appendChild(feature);
+      if(eventsSectionHome&&mobileHome&&!mobileHome.contains(eventsSectionHome)){
+        const sectionHead=mobileHome.querySelector('.mobile-section-head');
+        if(sectionHead)sectionHead.insertAdjacentElement('afterend',eventsSectionHome);
+        else mobileHome.appendChild(eventsSectionHome);
+      }
+      const selected=$('#mobileBottomNav [data-mobile-tab].active')?.dataset.mobileTab||'home';
+      showMobileTab(selected);
+    }else{
+      const hero=$('.hero');
+      if(feature&&hero&&!hero.contains(feature))hero.appendChild(feature);
+      if(eventsSectionHome&&eventsSectionMarker&&eventsSectionMarker.parentNode){
+        eventsSectionMarker.parentNode.insertBefore(eventsSectionHome,eventsSectionMarker.nextSibling);
+        eventsSectionHome.classList.remove('bp-mobile-hidden');
+        eventsSectionHome.style.display='';
+      }
+      if(mobileHome){mobileHome.classList.remove('bp-mobile-hidden');mobileHome.style.display='';}
+      Object.values(mobileTabs).forEach(id=>{const el=$('#'+id);if(el){el.classList.remove('bp-mobile-hidden');el.style.display='';}});
+    }
+  }
   syncMobileShell();window.addEventListener('resize',syncMobileShell);
 });
 
