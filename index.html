@@ -1451,7 +1451,9 @@ document.addEventListener('DOMContentLoaded',()=>{
  qsa('[data-mobile-action="collections"]').forEach(b=>b.addEventListener('click',open));
  $('#collectionClose').addEventListener('click',()=>dlg.close());
  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
- $('#collectionCreateOpen').addEventListener('click',()=>{if(!auth())return;show(createView);});
+ function canManageCollections(){try{const user=JSON.parse(localStorage.getItem('bp_user')||'{}');return ['ADMIN','ORGANIZER'].includes(String(user.role||'').toUpperCase());}catch{return false;}}
+ $('#collectionCreateOpen').classList.toggle('hidden',!canManageCollections());
+ $('#collectionCreateOpen').addEventListener('click',()=>{if(!auth())return;if(!canManageCollections()){message.textContent='La création des collectes est réservée aux administrateurs et organisateurs.';return;}show(createView);});
  $('#collectionBackList').addEventListener('click',()=>{show(listView);});
  $('#collectionBackDetail').addEventListener('click',()=>{show(listView);load();});
  $('#collectionCreateForm').addEventListener('submit',async ev=>{ev.preventDefault();if(!auth())return;const btn=$('#collectionCreateSubmit'),msg=$('#collectionCreateMessage');btn.disabled=true;msg.textContent='Préparation des photos et publication…';try{const beneficiaryImageUrl=await photoFileToDataUrl($('#collectionBeneficiaryPhoto').files[0]);await api('/api/collections',{method:'POST',body:JSON.stringify({title:$('#collectionTitle').value.trim(),description:$('#collectionDescription').value.trim(),goalGnf:Number($('#collectionGoal').value),imageUrl:$('#collectionImage').value.trim()||undefined,beneficiaryImageUrl})});ev.target.reset();show(listView);await load();}catch(e){msg.textContent=e.message;}finally{btn.disabled=false;}});
