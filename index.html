@@ -132,6 +132,13 @@ button:focus-visible,a:focus-visible{outline:3px solid #f2bd35;outline-offset:3p
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
+
+/* BilletPro : styles de certification et de téléchargement des billets */
+.event-detail-certification-label{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:4px 0 14px}
+.event-detail-certification-label p{margin:0;color:#536176;font-size:12px}
+.mobile-ticket-certified{display:inline-flex;margin-top:8px;padding:6px 9px;font-size:9px}
+.mobile-ticket-download{margin-top:12px;font-size:11px;padding:9px 12px}
+@media(max-width:650px){.mobile-ticket{grid-template-columns:minmax(0,1fr) 104px}.mobile-ticket-download{max-width:100%;white-space:normal}}
 </style>
   <script>
     window.openBilletProAuth = function(mode) {
@@ -602,13 +609,7 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
       const event=ticket.event||{},order=ticket.order||{};
       const w=window.open('','_blank');if(!w)throw new Error('Autorisez les fenêtres pop-up pour télécharger le billet.');
       const certified=event.isVerified?'<div class="cert">✓ ÉVÉNEMENT CERTIFIÉ PAR BILLETPRO</div>':'';
-      w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Billet BilletPro</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f2f5fa;color:#101a2d;padding:28px}.ticket{max-width:620px;margin:20px auto;background:#fff;border:1px solid #dce4ef;border-radius:20px;padding:30px;text-align:center}.brand{font-weight:900;letter-spacing:2px;color:#0f1b33;font-size:22px}.event{font-size:25px;font-weight:800;margin:24px 0 8px}.cert{display:inline-block;margin:12px auto;background:#0878f9;color:#fff;border:2px solid #fff;border-radius:30px;padding:10px 16px;font-weight:900;font-size:12px}.meta{color:#586579;line-height:1.8}.qr{width:210px;height:210px;object-fit:contain;margin:18px auto}.code{font-family:monospace;font-size:18px;font-weight:800;letter-spacing:1px;overflow-wrap:anywhere}.note{font-size:12px;color:#6b7280;margin-top:20px}.print{margin:16px;padding:12px 24px;background:#0f1b33;color:#fff;border:0;border-radius:8px;font-weight:700}@media print{body{background:#fff;padding:0}.ticket{border:1px solid #bbb;box-shadow:none}.print{display:none}}</style></head><body><main class="ticket"><div class="brand">BILLETPRO</div><div class="event">'+esc(event.title||'Événement')+'</div>'+certified+'<div class="meta">'+esc(date(event.eventDate))+'<br>'+esc(event.venue||'Lieu à confirmer')+'<br>Statut : '+esc(ticket.status||'Billet')+'</div><img class="qr" src="'+qr+'" alt="QR code du billet"><div class="code">'+esc(ticket.code)+'</div><div class="meta">Commande : '+esc(order.id||'—')+'</div><p class="note">Présentez ce QR code à l’entrée. Un billet ne peut être validé qu’une seule fois.</p><button class="print" onclick="window.print()">Imprimer / Enregistrer en PDF</button></main><style id="billetpro-certified-ticket-pdf">
-.event-detail-certification-label{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:4px 0 14px}
-.event-detail-certification-label p{margin:0;color:#536176;font-size:12px}
-.mobile-ticket-certified{display:inline-flex;margin-top:8px;padding:6px 9px;font-size:9px}
-.mobile-ticket-download{margin-top:12px;font-size:11px;padding:9px 12px}
-@media(max-width:650px){.mobile-ticket{grid-template-columns:minmax(0,1fr) 104px}.mobile-ticket-download{max-width:100%;white-space:normal}}
-</style></body></html>');
+      w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Billet BilletPro</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f2f5fa;color:#101a2d;padding:28px}.ticket{max-width:620px;margin:20px auto;background:#fff;border:1px solid #dce4ef;border-radius:20px;padding:30px;text-align:center}.brand{font-weight:900;letter-spacing:2px;color:#0f1b33;font-size:22px}.event{font-size:25px;font-weight:800;margin:24px 0 8px}.cert{display:inline-block;margin:12px auto;background:#0878f9;color:#fff;border:2px solid #fff;border-radius:30px;padding:10px 16px;font-weight:900;font-size:12px}.meta{color:#586579;line-height:1.8}.qr{width:210px;height:210px;object-fit:contain;margin:18px auto}.code{font-family:monospace;font-size:18px;font-weight:800;letter-spacing:1px;overflow-wrap:anywhere}.note{font-size:12px;color:#6b7280;margin-top:20px}.print{margin:16px;padding:12px 24px;background:#0f1b33;color:#fff;border:0;border-radius:8px;font-weight:700}@media print{body{background:#fff;padding:0}.ticket{border:1px solid #bbb;box-shadow:none}.print{display:none}}</style></head><body><main class="ticket"><div class="brand">BILLETPRO</div><div class="event">'+esc(event.title||'Événement')+'</div>'+certified+'<div class="meta">'+esc(date(event.eventDate))+'<br>'+esc(event.venue||'Lieu à confirmer')+'<br>Statut : '+esc(ticket.status||'Billet')+'</div><img class="qr" src="'+qr+'" alt="QR code du billet"><div class="code">'+esc(ticket.code)+'</div><div class="meta">Commande : '+esc(order.id||'—')+'</div><p class="note">Présentez ce QR code à l’entrée. Un billet ne peut être validé qu’une seule fois.</p><button class="print" onclick="window.print()">Imprimer / Enregistrer en PDF</button></main></body></html>');
       w.document.close();w.focus();
     }catch(err){toast(err.message||'Téléchargement du billet impossible.');}
   }
