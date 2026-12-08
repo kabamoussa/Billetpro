@@ -196,6 +196,42 @@ document.addEventListener('DOMContentLoaded', () => {
     }).join('');
     qsa('[data-hero-event]',host).forEach(card=>card.addEventListener('click',ev=>{ev.preventDefault();openEvent(card.dataset.heroEvent)}));
   }
+  let experiencePhotoTimer=null;
+  let experiencePhotoIndex=0;
+  function renderExperienceEventPhotos(){
+    const slots=[
+      {selector:'.experience-photo-main',label:'Vivez l’événement'},
+      {selector:'.experience-photo-small',label:'Partagez l’instant'},
+      {selector:'.experience-photo-detail',label:'Votre billet, toujours avec vous'}
+    ];
+    const available=(state.events||[]).filter(e=>e&&e.title&&eventImage(e.imageUrl));
+    const hosts=slots.map(s=>({el:document.querySelector(s.selector),label:s.label})).filter(x=>x.el);
+    if(experiencePhotoTimer){clearInterval(experiencePhotoTimer);experiencePhotoTimer=null;}
+    if(!available.length){
+      hosts.forEach(({el,label})=>{el.style.backgroundImage='';const caption=el.querySelector('span');if(caption)caption.textContent=label;});
+      return;
+    }
+    const paint=()=>{
+      hosts.forEach((slot,i)=>{
+        const event=available[(experiencePhotoIndex+i)%available.length];
+        const image=eventImage(event.imageUrl);
+        slot.el.classList.remove('experience-photo-changing');
+        void slot.el.offsetWidth;
+        slot.el.style.backgroundImage='url("'+image.replace(/["\\\\]/g,'')+'")';
+        slot.el.classList.add('experience-photo-changing');
+        const caption=slot.el.querySelector('span');
+        if(caption)caption.textContent=event.title;
+        slot.el.setAttribute('aria-label',event.title);
+        slot.el.title=event.title+(event.venue?' · '+event.venue:'');
+      });
+      experiencePhotoIndex=(experiencePhotoIndex+hosts.length)%available.length;
+    };
+    experiencePhotoIndex=0;
+    paint();
+    if(available.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      experiencePhotoTimer=setInterval(paint,4500);
+    }
+  }
   function renderEvents(list=state.events){
     const grid=$('#eventsGrid'); state.filtered=list;
     if(!list.length){grid.innerHTML=`<div class="empty-card"><strong>Aucun événement publié pour le moment.</strong><p>Revenez bientôt : le catalogue affichera ici les événements disponibles.</p></div>`;return;}
@@ -257,6 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const events=extractEventList(data).map(normalizeEvent).filter(e=>e&&e.title);
       state.events=events;
       renderHeroEvents();
+      renderExperienceEventPhotos();
       renderEvents();
       const note=$('#catalogNote');
       if(note)note.textContent=state.events.length
@@ -1607,6 +1644,15 @@ document.addEventListener('DOMContentLoaded',()=>{
 .admin-candidate-photo-wrap small{max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#596579}
 .admin-event-poster{display:block;width:100%;max-height:190px;object-fit:cover;object-position:center;border-radius:12px;margin:0 0 12px;background:#eef1f6}
 @media(max-width:650px){.admin-visual-row,.admin-vote-row{align-items:flex-start!important;flex-wrap:wrap!important}.admin-visual-row .admin-tag,.admin-vote-row .admin-tag{margin-left:auto}.admin-item-photo{width:58px;height:58px;flex-basis:58px}.admin-event-poster{max-height:150px}}
+</style>
+<style id="billetpro-live-experience-event-rotation">
+.experience-photo{transition:opacity .65s ease,filter .65s ease,transform .9s ease;background-color:#172b4d}
+.experience-photo.experience-photo-changing{animation:billetProExperienceReveal .9s ease both}
+@keyframes billetProExperienceReveal{
+ 0%{opacity:.48;filter:saturate(.55) blur(2px);background-size:108%}
+ 100%{opacity:1;filter:saturate(.9) blur(0);background-size:cover}
+}
+@media(prefers-reduced-motion:reduce){.experience-photo,.experience-photo.experience-photo-changing{animation:none!important;transition:none!important}}
 </style>
 </body>
 </html>
