@@ -1459,17 +1459,40 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('#collectionCreateForm').addEventListener('submit',async ev=>{ev.preventDefault();if(!auth())return;const btn=$('#collectionCreateSubmit'),msg=$('#collectionCreateMessage');btn.disabled=true;msg.textContent='Préparation des photos et publication…';try{const beneficiaryImageUrl=await photoFileToDataUrl($('#collectionBeneficiaryPhoto').files[0]);await api('/api/collections',{method:'POST',body:JSON.stringify({title:$('#collectionTitle').value.trim(),description:$('#collectionDescription').value.trim(),goalGnf:Number($('#collectionGoal').value),imageUrl:$('#collectionImage').value.trim()||undefined,beneficiaryImageUrl})});ev.target.reset();show(listView);await load();}catch(e){msg.textContent=e.message;}finally{btn.disabled=false;}});
 });
 </script>\n<style id="billetpro-admin-portrait-dashboard">
-#accountDialog{position:fixed!important;inset:0!important;margin:0 auto!important;width:min(96vw,1240px)!important;max-width:none!important;height:96dvh!important;max-height:96dvh!important;padding:0!important;border:0!important;background:transparent!important;overflow:visible!important}
-#accountDialog[open]{display:flex!important;align-items:stretch!important;justify-content:center!important}
-#accountDialog .account-card{width:100%!important;max-width:none!important;height:100%!important;max-height:96dvh!important;min-height:0!important;margin:0 auto!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:clamp(22px,3vw,42px)!important;border-radius:22px!important}
+/* Fenêtre Mon espace en portrait : grande hauteur, largeur maîtrisée, contenu entièrement accessible */
+#accountDialog.modal{
+ position:fixed!important;inset:2dvh auto auto 50%!important;transform:translateX(-50%)!important;
+ margin:0!important;width:min(94vw,760px)!important;max-width:none!important;
+ height:96dvh!important;max-height:96dvh!important;min-height:0!important;
+ padding:0!important;border:0!important;background:transparent!important;overflow:hidden!important;
+}
+#accountDialog.modal[open]{display:block!important}
+#accountDialog .account-card{
+ position:relative!important;display:block!important;width:100%!important;max-width:none!important;
+ height:100%!important;max-height:96dvh!important;min-height:0!important;margin:0!important;
+ overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+ -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+ padding:30px clamp(20px,3vw,38px) 42px!important;border-radius:20px!important;
+}
 #accountDialog .admin-dashboard{display:block!important;width:100%!important;min-width:0!important}
-#accountDialog .admin-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+#accountDialog .admin-stats{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
 #accountDialog .admin-stat{min-width:0!important}
 #accountDialog .admin-module-panel{margin-top:16px!important}
 #accountDialog .admin-module-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 #accountDialog .admin-module-head h4{margin-bottom:5px}
 #accountDialog .admin-module-head .btn{flex:0 0 auto}
-@media(max-width:760px){#accountDialog{inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important}#accountDialog[open]{display:block!important}#accountDialog .account-card{height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding:26px 18px 34px!important}#accountDialog .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#accountDialog .admin-heading{display:block!important}#accountDialog .admin-actions{display:grid!important;grid-template-columns:1fr!important;margin-top:14px}#accountDialog .admin-actions .btn{width:100%!important}#accountDialog .admin-module-head{align-items:flex-start!important;flex-direction:column!important}#accountDialog .admin-module-head .btn{width:100%!important}}
+#accountDialog .modal-close{position:absolute!important;float:none!important;top:12px!important;right:14px!important;margin:0!important;z-index:8!important;background:#fff!important;border-radius:50%!important;width:38px!important;height:38px!important}
+@media(max-width:760px){
+ #accountDialog.modal{inset:0!important;left:0!important;transform:none!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important}
+ #accountDialog.modal[open]{display:block!important}
+ #accountDialog .account-card{height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding:28px 18px 38px!important}
+ #accountDialog .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #accountDialog .admin-heading{display:block!important;padding-right:36px!important}
+ #accountDialog .admin-actions{display:grid!important;grid-template-columns:1fr!important;margin-top:14px}
+ #accountDialog .admin-actions .btn{width:100%!important}
+ #accountDialog .admin-module-head{align-items:flex-start!important;flex-direction:column!important}
+ #accountDialog .admin-module-head .btn{width:100%!important}
+}
 </style>
 <style id="billetpro-candidate-beneficiary-photos">
 .vote-candidate-thumbs{display:flex;gap:7px;margin:10px 0;flex-wrap:wrap}.vote-option-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.7fr);gap:9px;align-items:center;border:1px solid var(--line);padding:10px;border-radius:10px;background:#fff}
