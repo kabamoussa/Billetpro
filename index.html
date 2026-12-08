@@ -1646,14 +1646,17 @@ document.addEventListener('DOMContentLoaded',()=>{
 @media(max-width:650px){.admin-visual-row,.admin-vote-row{align-items:flex-start!important;flex-wrap:wrap!important}.admin-visual-row .admin-tag,.admin-vote-row .admin-tag{margin-left:auto}.admin-item-photo{width:58px;height:58px;flex-basis:58px}.admin-event-poster{max-height:150px}}
 </style>
 <style id="billetpro-live-experience-event-rotation">
-.experience-photo{transition:opacity .65s ease,filter .65s ease,transform .9s ease;background-color:#172b4d;transform-style:preserve-3d;backface-visibility:hidden;perspective:1000px}
-.experience-photo.experience-photo-changing{animation:billetProExperienceSpin 1.15s cubic-bezier(.2,.75,.25,1) both}
-@keyframes billetProExperienceSpin{
- 0%{opacity:.45;filter:saturate(.55) blur(2px);transform:rotateY(-90deg) scale(.94)}
- 48%{opacity:.9;filter:saturate(.8) blur(0);transform:rotateY(12deg) scale(1.02)}
- 100%{opacity:1;filter:saturate(.95) blur(0);transform:rotateY(0deg) scale(1)}
-}
-@media(prefers-reduced-motion:reduce){.experience-photo,.experience-photo.experience-photo-changing{animation:none!important;transition:none!important}}
+/* Les affiches tournent continuellement en rond, chacune autour de son centre */
+.experience-photo{background-color:#172b4d;transform-origin:center center;backface-visibility:hidden;will-change:transform}
+.experience-photo-main{animation:billetProCircularTurnMain 14s linear infinite!important}
+.experience-photo-small{animation:billetProCircularTurnSmall 12s linear infinite!important}
+.experience-photo-detail{animation:billetProCircularTurnDetail 16s linear infinite!important}
+@keyframes billetProCircularTurnMain{from{transform:rotate(-3deg)}to{transform:rotate(357deg)}}
+@keyframes billetProCircularTurnSmall{from{transform:rotate(5deg)}to{transform:rotate(365deg)}}
+@keyframes billetProCircularTurnDetail{from{transform:rotate(3deg)}to{transform:rotate(363deg)}}
+/* Le changement d'affiche reste fluide sans interrompre la rotation circulaire */
+.experience-photo.experience-photo-changing{filter:saturate(.95);transition:background-image .6s ease,filter .6s ease}
+@media(prefers-reduced-motion:reduce){.experience-photo{animation:none!important;will-change:auto!important}}
 </style>
 </body>
 </html>
