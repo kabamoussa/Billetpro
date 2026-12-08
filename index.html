@@ -577,6 +577,14 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
   const voteListMessage=$('#voteListMessage');
   const voteCreateArea=$('#voteCreateArea');
   const voteStatusLabel=status=>status==='CLOSED'?'Clôturé':'Ouvert';
+  async function photoToDataUrl(file){
+    if(!file)return undefined;
+    if(!/^image\\/(jpeg|png|webp)$/.test(file.type))throw new Error('Choisissez une image JPG, PNG ou WebP.');
+    if(file.size>12*1024*1024)throw new Error('La photo doit faire moins de 12 Mo.');
+    const url=URL.createObjectURL(file);
+    try{const img=new Image();img.src=url;await img.decode();const scale=Math.min(1,1100/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);let data=canvas.toDataURL('image/jpeg',.76);if(data.length>1050000)data=canvas.toDataURL('image/jpeg',.55);if(data.length>1100000)throw new Error('Photo trop volumineuse après compression.');return data;}finally{URL.revokeObjectURL(url);}
+  }
+
   function canCreateVotes(){return ['ADMIN','ORGANIZER'].includes(state.user?.role);}
   function renderVoteList(votes){
     voteList.innerHTML='';
@@ -608,9 +616,9 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
       let body='';
       if(v.canSeeResults){
         const total=Number(v.totalVotes||0);
-        body=v.options.map(o=>{const count=Number(o.votes||0),pct=total?Math.round(count/total*100):0;return '<div class="vote-result-line"><strong>'+esc(o.label)+'</strong><span>'+count+' voix · '+pct+'%</span></div><div class="vote-result-track"><div class="vote-result-fill" style="width:'+pct+'%"></div></div>';}).join('')||'<p>Aucun choix disponible.</p>';
+        body=v.options.map(o=>{const count=Number(o.votes||0),pct=total?Math.round(count/total*100):0;return '<div class="vote-result-line">'+(o.imageUrl?'<img class="vote-candidate-photo" src="'+esc(o.imageUrl)+'" alt="Photo de '+esc(o.label)+'">':'')+'<strong>'+esc(o.label)+'</strong><span>'+count+' voix · '+pct+'%</span></div><div class="vote-result-track"><div class="vote-result-fill" style="width:'+pct+'%"></div></div>';}).join('')||'<p>Aucun choix disponible.</p>';
       }else if(v.status==='ACTIVE'){
-        body='<div class="vote-price">Prix par vote : <strong>'+Number(v.pricePerVoteGnf||0).toLocaleString('fr-FR')+' GNF</strong></div><form id="voteBallotForm">'+v.options.map(o=>'<label class="vote-choice"><input type="radio" name="voteOption" value="'+esc(o.id)+'" required><span>'+esc(o.label)+'</span></label>').join('')+'<div class="field"><label for="voteQuantity">Nombre de votes</label><input id="voteQuantity" type="number" min="1" max="1000000" step="1" value="1" required></div><p class="form-hint">Vous choisirez votre moyen de paiement sur la page sécurisée Chap Chap Pay.</p><div id="voteTotal" class="vote-price"></div><div id="voteBallotMessage" class="form-message" role="status"></div><button type="submit" class="btn btn-gold btn-full">Payer et confirmer mes votes</button></form>';
+        body='<div class="vote-price">Prix par vote : <strong>'+Number(v.pricePerVoteGnf||0).toLocaleString('fr-FR')+' GNF</strong></div><form id="voteBallotForm">'+v.options.map(o=>'<label class="vote-choice">'+(o.imageUrl?'<img class="vote-candidate-photo" src="'+esc(o.imageUrl)+'" alt="Photo de '+esc(o.label)+'">':'')+'<input type="radio" name="voteOption" value="'+esc(o.id)+'" required><span>'+esc(o.label)+'</span></label>').join('')+'<div class="field"><label for="voteQuantity">Nombre de votes</label><input id="voteQuantity" type="number" min="1" max="1000000" step="1" value="1" required></div><p class="form-hint">Vous choisirez votre moyen de paiement sur la page sécurisée Chap Chap Pay.</p><div id="voteTotal" class="vote-price"></div><div id="voteBallotMessage" class="form-message" role="status"></div><button type="submit" class="btn btn-gold btn-full">Payer et confirmer mes votes</button></form>';
       }else body='<div class="vote-empty">Ce scrutin est clôturé.</div>';
       const manage=v.canManage&&v.status==='ACTIVE'?'<form id="votePriceForm" class="vote-price-edit"><div class="field"><label for="voteNewExistingPrice">Modifier le prix par vote (GNF)</label><input id="voteNewExistingPrice" type="number" min="1" step="1" value="'+Number(v.pricePerVoteGnf||0)+'" required></div><div id="votePriceMessage" class="form-message" role="status"></div><button type="submit" class="btn btn-outline">Enregistrer le prix</button></form><button type="button" class="btn btn-outline" id="voteClosePoll">Clôturer le scrutin</button>':'';
       host.innerHTML='<div class="vote-detail-head"><span class="vote-status '+(v.status==='CLOSED'?'closed':'')+'">'+voteStatusLabel(v.status)+'</span><h2>'+esc(v.title)+'</h2><p>'+esc(v.description||'')+'</p><div class="vote-meta"><span>'+Number(v.totalVotes||0)+' participation(s)</span><span>'+(v.endsAt?'Clôture : '+date(v.endsAt):'Sans date de clôture')+'</span></div></div><div>'+body+'</div><div class="vote-item-actions">'+manage+'</div>';
@@ -622,10 +630,12 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
   }
   $('#voteClose').addEventListener('click',()=>voteDialog.close());
   $('#voteBack').addEventListener('click',()=>{voteListView.classList.remove('hidden');voteDetailView.classList.add('hidden');});
-  $('#voteAddOption').addEventListener('click',()=>{const fields=$('#voteOptionFields');if(fields.querySelectorAll('input').length>=8){toast('Un scrutin peut contenir au maximum 8 choix.');return;}const input=document.createElement('input');input.className='vote-option-input';input.maxLength=100;input.placeholder='Choix '+(fields.querySelectorAll('input').length+1);input.required=true;fields.appendChild(input);});
+  $('#voteAddOption').addEventListener('click',()=>{const fields=$('#voteOptionFields');if(fields.querySelectorAll('.vote-option-row').length>=8){toast('Un scrutin peut contenir au maximum 8 choix.');return;}const row=document.createElement('div');row.className='vote-option-row';row.innerHTML='<input class="vote-option-input" maxlength="100" required placeholder="Nom du candidat / choix '+(fields.querySelectorAll('.vote-option-row').length+1)+'"><label class="vote-photo-label">Photo du candidat<input class="vote-option-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>';fields.appendChild(row);});
   $('#voteCreateForm').addEventListener('submit',async e=>{
     e.preventDefault();if(!canCreateVotes()){toast('La création des scrutins est réservée aux organisateurs et administrateurs.');return;}
-    const options=qsa('.vote-option-input',$('#voteOptionFields')).map(i=>i.value.trim()).filter(Boolean);
+    const optionRows=qsa('.vote-option-row',$('#voteOptionFields'));
+    const options=[];
+    try{for(const row of optionRows){const label=row.querySelector('.vote-option-input').value.trim();if(!label)continue;const imageUrl=await photoToDataUrl(row.querySelector('.vote-option-photo')?.files?.[0]);options.push({label,imageUrl});}}catch(photoError){msg.textContent=photoError.message;return;}
     const msg=$('#voteCreateMessage'),submit=$('#voteCreateSubmit');msg.textContent='';
     if(options.length<2){msg.textContent='Ajoutez au moins deux choix.';return;}
     const localEnd=$('#voteNewEndsAt').value;
@@ -633,7 +643,7 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
     const payload={title:$('#voteNewTitle').value.trim(),description:$('#voteNewDescription').value.trim(),options,pricePerVoteGnf};
     if(localEnd)payload.endsAt=new Date(localEnd).toISOString();
     submit.disabled=true;submit.textContent='Publication…';
-    try{const result=await request('/api/votes',{method:'POST',body:JSON.stringify(payload)});toast(result.message||'Scrutin publié.');$('#voteCreateForm').reset();$('#voteOptionFields').innerHTML='<input class="vote-option-input" maxlength="100" required placeholder="Choix 1"><input class="vote-option-input" maxlength="100" required placeholder="Choix 2">';await openVoteDialog();}
+    try{const result=await request('/api/votes',{method:'POST',body:JSON.stringify(payload)});toast(result.message||'Scrutin publié.');$('#voteCreateForm').reset();$('#voteOptionFields').innerHTML='<div class="vote-option-row"><input class="vote-option-input" maxlength="100" required placeholder="Nom du candidat / choix 1"><label class="vote-photo-label">Photo du candidat<input class="vote-option-photo" type="file" accept="image/jpeg,image/png,image/webp"></label></div><div class="vote-option-row"><input class="vote-option-input" maxlength="100" required placeholder="Nom du candidat / choix 2"><label class="vote-photo-label">Photo du candidat<input class="vote-option-photo" type="file" accept="image/jpeg,image/png,image/webp"></label></div>';await openVoteDialog();}
     catch(err){msg.textContent=err.message;}
     finally{submit.disabled=false;submit.textContent='Publier le scrutin';}
   });
@@ -1047,7 +1057,7 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
           <div class="field"><label for="voteNewTitle">Titre du scrutin</label><input id="voteNewTitle" maxlength="140" minlength="4" required placeholder="Ex. Choix du meilleur projet"></div>
           <div class="field"><label for="voteNewDescription">Description (facultatif)</label><textarea id="voteNewDescription" rows="3" maxlength="1000" placeholder="Présentez le contexte du vote"></textarea></div>
           <div class="field"><label for="voteNewPrice">Prix d’un vote (GNF)</label><input id="voteNewPrice" type="number" min="1" max="1000000000" step="1" required placeholder="Ex. 1000"></div>
-          <div class="field"><label>Choix proposés (au moins 2)</label><div id="voteOptionFields"><input class="vote-option-input" maxlength="100" required placeholder="Choix 1"><input class="vote-option-input" maxlength="100" required placeholder="Choix 2"></div><button type="button" class="btn btn-outline" id="voteAddOption">+ Ajouter un choix</button></div>
+          <div class="field"><label>Candidats / choix proposés (au moins 2)</label><div id="voteOptionFields"><div class="vote-option-row"><input class="vote-option-input" maxlength="100" required placeholder="Nom du candidat / choix 1"><label class="vote-photo-label">Photo du candidat<input class="vote-option-photo" type="file" accept="image/jpeg,image/png,image/webp"></label></div><div class="vote-option-row"><input class="vote-option-input" maxlength="100" required placeholder="Nom du candidat / choix 2"><label class="vote-photo-label">Photo du candidat<input class="vote-option-photo" type="file" accept="image/jpeg,image/png,image/webp"></label></div></div><button type="button" class="btn btn-outline" id="voteAddOption">+ Ajouter un candidat / choix</button><p class="form-hint">Vous pouvez joindre une photo JPG, PNG ou WebP à chaque candidat ou choix.</p></div>
           <div class="field"><label for="voteNewEndsAt">Date de clôture (facultatif)</label><input id="voteNewEndsAt" type="datetime-local"></div>
           <div id="voteCreateMessage" class="form-message" role="status"></div>
           <button class="btn btn-gold btn-full" type="submit" id="voteCreateSubmit">Publier le scrutin</button>
@@ -1079,7 +1089,7 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
     <div class="field"><label for="collectionTitle">Titre de la collecte</label><input id="collectionTitle" minlength="5" maxlength="140" required placeholder="Ex. Soutien à une école communautaire"></div>
     <div class="field"><label for="collectionDescription">Description du projet</label><textarea id="collectionDescription" rows="4" minlength="20" maxlength="3000" required placeholder="Expliquez clairement le but de la collecte…"></textarea></div>
     <div class="field"><label for="collectionGoal">Objectif à atteindre (GNF)</label><input id="collectionGoal" type="number" min="10000" step="1000" required placeholder="Ex. 50000000"></div>
-    <div class="field"><label for="collectionImage">Lien de la photo (facultatif)</label><input id="collectionImage" type="url" placeholder="https://…"></div>
+    <div class="field"><label for="collectionImage">Photo générale de la collecte (facultatif)</label><input id="collectionImage" type="url" placeholder="https://…"></div><div class="field"><label for="collectionBeneficiaryPhoto">Photo de la personne sinistrée / bénéficiaire</label><input id="collectionBeneficiaryPhoto" type="file" accept="image/jpeg,image/png,image/webp"><p class="form-hint">Ajoutez une photo de la personne ou de la famille à soutenir (JPG, PNG ou WebP).</p></div>
     <div id="collectionCreateMessage" class="form-message" role="status"></div>
     <button type="submit" class="btn btn-gold btn-full" id="collectionCreateSubmit">Publier la collecte</button>
    </form>
@@ -1457,6 +1467,15 @@ document.addEventListener('DOMContentLoaded',()=>{
 #accountDialog .admin-module-head h4{margin-bottom:5px}
 #accountDialog .admin-module-head .btn{flex:0 0 auto}
 @media(max-width:760px){#accountDialog{inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important}#accountDialog[open]{display:block!important}#accountDialog .account-card{height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding:26px 18px 34px!important}#accountDialog .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#accountDialog .admin-heading{display:block!important}#accountDialog .admin-actions{display:grid!important;grid-template-columns:1fr!important;margin-top:14px}#accountDialog .admin-actions .btn{width:100%!important}#accountDialog .admin-module-head{align-items:flex-start!important;flex-direction:column!important}#accountDialog .admin-module-head .btn{width:100%!important}}
+</style>
+<style id="billetpro-candidate-beneficiary-photos">
+.vote-option-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.7fr);gap:9px;align-items:center;border:1px solid var(--line);padding:10px;border-radius:10px;background:#fff}
+.vote-photo-label{display:grid;gap:5px;font-size:10px;color:var(--muted);font-weight:700}
+.vote-photo-label input{width:100%;font-size:10px}
+.vote-candidate-photo{width:54px;height:54px;object-fit:cover;border-radius:10px;flex:0 0 54px}
+.vote-choice{display:flex;align-items:center;gap:10px}
+.vote-result-line{align-items:center;gap:10px}
+@media(max-width:650px){.vote-option-row{grid-template-columns:1fr}.vote-photo-label input{font-size:12px}}
 </style>
 </body>
 </html>
