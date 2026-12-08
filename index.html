@@ -1459,42 +1459,22 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('#collectionCreateForm').addEventListener('submit',async ev=>{ev.preventDefault();if(!auth())return;const btn=$('#collectionCreateSubmit'),msg=$('#collectionCreateMessage');btn.disabled=true;msg.textContent='Préparation des photos et publication…';try{const beneficiaryImageUrl=await photoFileToDataUrl($('#collectionBeneficiaryPhoto').files[0]);await api('/api/collections',{method:'POST',body:JSON.stringify({title:$('#collectionTitle').value.trim(),description:$('#collectionDescription').value.trim(),goalGnf:Number($('#collectionGoal').value),imageUrl:$('#collectionImage').value.trim()||undefined,beneficiaryImageUrl})});ev.target.reset();show(listView);await load();}catch(e){msg.textContent=e.message;}finally{btn.disabled=false;}});
 });
 </script>\n<style id="billetpro-admin-portrait-dashboard">
-/* Mon espace : véritable fenêtre grand format, pleine hauteur, contenu vertical défilant */
+/* Mon espace : le dialogue entier défile, pas une carte interne à hauteur bloquée */
 #accountDialog.modal{
- position:fixed!important;
- inset:0!important;
- transform:none!important;
- margin:0!important;
- width:100vw!important;
- max-width:none!important;
- height:100dvh!important;
- max-height:100dvh!important;
- min-height:0!important;
- padding:0!important;
- border:0!important;
- border-radius:0!important;
- background:transparent!important;
- overflow:hidden!important;
+ position:fixed!important;inset:0!important;transform:none!important;margin:0!important;
+ width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;
+ min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:#fff!important;overflow-x:hidden!important;overflow-y:auto!important;
+ overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
 }
 #accountDialog.modal[open]{display:block!important}
 #accountDialog .account-card{
- position:relative!important;
- display:block!important;
- width:100%!important;
- max-width:none!important;
- height:100dvh!important;
- max-height:100dvh!important;
- min-height:0!important;
- margin:0!important;
- padding:34px clamp(22px,5vw,64px) 56px!important;
- border-radius:0!important;
- overflow-x:hidden!important;
- overflow-y:auto!important;
- overscroll-behavior:contain!important;
- -webkit-overflow-scrolling:touch!important;
- touch-action:pan-y!important;
+ position:relative!important;display:flow-root!important;width:100%!important;max-width:none!important;
+ height:auto!important;min-height:100dvh!important;max-height:none!important;margin:0!important;
+ padding:34px clamp(22px,5vw,64px) 70px!important;border-radius:0!important;
+ overflow:visible!important;overscroll-behavior:auto!important;touch-action:pan-y!important;
 }
-#accountDialog .admin-dashboard{display:block!important;width:100%!important;min-width:0!important}
+#accountDialog .admin-dashboard{display:block!important;width:100%!important;min-width:0!important;overflow:visible!important}
 #accountDialog .admin-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important}
 #accountDialog .admin-stat{min-width:0!important}
 #accountDialog .admin-module-panel{margin-top:18px!important}
@@ -1502,13 +1482,13 @@ document.addEventListener('DOMContentLoaded',()=>{
 #accountDialog .admin-module-head h4{margin-bottom:5px}
 #accountDialog .admin-module-head .btn{flex:0 0 auto}
 #accountDialog .modal-close{
- position:sticky!important;float:right!important;top:0!important;right:auto!important;
- margin:-8px -8px 8px auto!important;z-index:20!important;
- background:#f3f6fb!important;border-radius:50%!important;width:42px!important;height:42px!important;
+ position:sticky!important;float:right!important;top:8px!important;right:auto!important;
+ margin:0 -8px 8px auto!important;z-index:20!important;background:#f3f6fb!important;
+ border-radius:50%!important;width:42px!important;height:42px!important;
  display:grid!important;place-items:center!important;
 }
 @media(max-width:760px){
- #accountDialog .account-card{padding:28px 18px calc(44px + env(safe-area-inset-bottom))!important}
+ #accountDialog .account-card{padding:28px 18px calc(50px + env(safe-area-inset-bottom))!important}
  #accountDialog .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #accountDialog .admin-heading{display:block!important;padding-right:36px!important}
  #accountDialog .admin-actions{display:grid!important;grid-template-columns:1fr!important;margin-top:14px}
