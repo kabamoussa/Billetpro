@@ -474,11 +474,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const data=await request('/api/wallet/me');
       const wallet=data.wallet||data;
       const balance=Number(wallet.balanceGnf??wallet.balance??0);
-      box.innerHTML='<div class="admin-stats"><div class="admin-stat"><small>Solde disponible</small><strong>'+money(balance)+'</strong></div></div><div class="account-row"><strong>Rechargement du portefeuille</strong><p>La recharge Orange Money et MTN Mobile Money sera proposée dès que l’intégration sécurisée Djomy sera activée. Aucun paiement ne sera demandé pour le moment.</p><button class="btn btn-outline" type="button" disabled aria-disabled="true">Recharge bientôt disponible</button></div><div class="account-row"><strong>Historique du portefeuille</strong><div id="clientWalletHistory">Chargement…</div></div><p class="admin-subtitle">Le portefeuille sert uniquement aux achats sur BilletPro. Les retraits et transferts entre clients ne sont pas autorisés.</p>';
+      box.innerHTML='<div class="admin-stats"><div class="admin-stat"><small>Solde disponible</small><strong>'+money(balance)+'</strong></div></div><div class="account-row"><strong>Recharger mon portefeuille</strong><p>Payez avec Chap Chap Pay. Le solde sera crédité uniquement après confirmation sécurisée du paiement.</p><div class="field"><label for="clientWalletDepositAmount">Montant à recharger (GNF)</label><input id="clientWalletDepositAmount" type="number" min="1000" max="50000000" step="1000" value="10000"></div><button class="btn btn-gold" id="clientWalletDeposit" type="button">Recharger avec Chap Chap Pay</button><p class="form-hint">Portefeuille réservé aux achats de billets. Aucun retrait ni transfert client n’est proposé.</p></div><div class="account-row"><strong>Historique du portefeuille</strong><div id="clientWalletHistory">Chargement…</div></div>';
       try{
         const history=await request('/api/wallet/transactions');
         const items=history.transactions||[];
-        $('#clientWalletHistory').innerHTML=items.length?items.map(t=>'<div class="account-row"><strong>'+esc(t.label||t.type||'Opération')+'</strong>'+money(t.amountGnf||t.amount)+' · '+esc(t.status||'')+'<br><small>'+esc(t.createdAt||'')+'</small></div>').join(''):'Aucun mouvement enregistré.';
+        $('#clientWalletHistory').innerHTML=items.length?items.map(t=>'<div class="account-row"><strong>'+esc(t.label||t.type||'Opération')+'</strong>'+money(t.amountGnf||t.amount)+' · '+esc(t.status||'')+'<br><small>'+esc(t.createdAt||'')+'</small></div>').join(''):'Aucun mouvement enregistré.';const depositButton=$('#clientWalletDeposit');depositButton.addEventListener('click',async()=>{const amountGnf=Number($('#clientWalletDepositAmount').value);if(!Number.isSafeInteger(amountGnf)||amountGnf<1000||amountGnf>50000000){toast('Montant invalide. Saisissez entre 1 000 et 50 000 000 GNF.');return;}depositButton.disabled=true;depositButton.textContent='Préparation du paiement…';try{const result=await request('/api/wallet/deposits',{method:'POST',body:JSON.stringify({amountGnf})});if(!result.paymentUrl||!result.paymentUrl.startsWith('https://'))throw new Error('Lien Chap Chap Pay indisponible.');window.location.assign(result.paymentUrl);}catch(err){toast('Recharge impossible : '+err.message);depositButton.disabled=false;depositButton.textContent='Recharger avec Chap Chap Pay';}});
       }catch(err){$('#clientWalletHistory').textContent=err.message;}
     }catch(err){
       box.innerHTML='<div class="account-row"><strong>Portefeuille en préparation</strong><p>Le solde et les opérations seront affichés lorsque le service portefeuille sera activé sur le serveur.</p><p class="form-message">'+esc(err.message)+'</p><small>Les recharges et achats ne sont pas simulés.</small></div>';
@@ -585,7 +585,7 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
     try{
       const [walletData,historyData]=await Promise.all([request('/api/wallet/me'),request('/api/wallet/transactions')]);
       const wallet=walletData.wallet||walletData;
-      if(balanceNode)balanceNode.textContent=money(wallet.balanceGnf??wallet.balance??0);
+      if(balanceNode)balanceNode.textContent=money(wallet.balanceGnf??wallet.balance??0);const rechargeButton=$('#walletRecharge');if(rechargeButton){rechargeButton.disabled=false;rechargeButton.removeAttribute('aria-disabled');rechargeButton.title='Recharger avec Chap Chap Pay';}
       if(statusNode)statusNode.textContent='Utilisable pour vos achats de billets BilletPro';
       const items=Array.isArray(historyData.transactions)?historyData.transactions:[];
       if(historyNode)historyNode.innerHTML=items.length?items.slice(0,8).map(t=>{
@@ -717,7 +717,7 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
   });
 
     $('#mobileNotifications').addEventListener('click',()=>toast('Vous n’avez aucune nouvelle notification.'));
-  $('#walletRecharge').addEventListener('click',()=>toast('La recharge du portefeuille n’est pas encore activée. Aucun débit ne sera effectué.'));
+  $('#walletRecharge').addEventListener('click',async()=>{if(!state.token){openAuth('login');return;}const raw=window.prompt('Montant à recharger en GNF (minimum 1 000) :','10000');if(raw===null)return;const amountGnf=Number(raw.trim());if(!Number.isSafeInteger(amountGnf)||amountGnf<1000||amountGnf>50000000){toast('Montant invalide. Saisissez entre 1 000 et 50 000 000 GNF.');return;}const button=$('#walletRecharge');button.disabled=true;try{const result=await request('/api/wallet/deposits',{method:'POST',body:JSON.stringify({amountGnf})});if(!result.paymentUrl||!result.paymentUrl.startsWith('https://'))throw new Error('Lien Chap Chap Pay indisponible.');window.location.assign(result.paymentUrl);}catch(err){toast('Recharge impossible : '+err.message);button.disabled=false;}});
   $('#walletAllTransactions').addEventListener('click',()=>toast('Aucune transaction enregistrée.'));
   $('#mobileLogout').addEventListener('click',logout);
   function syncMobileUser(){const n=$('#mobileUserName');if(n)n.textContent=state.user?.name||'BilletPro';renderMobileAccount();}
