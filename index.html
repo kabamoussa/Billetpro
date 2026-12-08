@@ -633,10 +633,10 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
   $('#voteAddOption').addEventListener('click',()=>{const fields=$('#voteOptionFields');if(fields.querySelectorAll('.vote-option-row').length>=8){toast('Un scrutin peut contenir au maximum 8 choix.');return;}const row=document.createElement('div');row.className='vote-option-row';row.innerHTML='<input class="vote-option-input" maxlength="100" required placeholder="Nom du candidat / choix '+(fields.querySelectorAll('.vote-option-row').length+1)+'"><label class="vote-photo-label">Photo du candidat<input class="vote-option-photo" type="file" accept="image/jpeg,image/png,image/webp"></label>';fields.appendChild(row);});
   $('#voteCreateForm').addEventListener('submit',async e=>{
     e.preventDefault();if(!canCreateVotes()){toast('La création des scrutins est réservée aux organisateurs et administrateurs.');return;}
+    const msg=$('#voteCreateMessage'),submit=$('#voteCreateSubmit');msg.textContent='';
     const optionRows=qsa('.vote-option-row',$('#voteOptionFields'));
     const options=[];
     try{for(const row of optionRows){const label=row.querySelector('.vote-option-input').value.trim();if(!label)continue;const imageUrl=await photoToDataUrl(row.querySelector('.vote-option-photo')?.files?.[0]);options.push({label,imageUrl});}}catch(photoError){msg.textContent=photoError.message;return;}
-    const msg=$('#voteCreateMessage'),submit=$('#voteCreateSubmit');msg.textContent='';
     if(options.length<2){msg.textContent='Ajoutez au moins deux choix.';return;}
     const localEnd=$('#voteNewEndsAt').value;
     const pricePerVoteGnf=Number($('#voteNewPrice').value);if(!Number.isSafeInteger(pricePerVoteGnf)||pricePerVoteGnf<1){msg.textContent='Le prix par vote doit être supérieur à 0 GNF.';return;}
