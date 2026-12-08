@@ -1658,5 +1658,40 @@ document.addEventListener('DOMContentLoaded',()=>{
 .experience-photo.experience-photo-changing{filter:saturate(.95);transition:background-image .6s ease,filter .6s ease}
 @media(prefers-reduced-motion:reduce){.experience-photo{animation:none!important;will-change:auto!important}}
 </style>
+<style id="billetpro-mobile-experience-photos">
+/* Afficher aussi le carrousel d'affiches dans la version téléphone */
+@media(max-width:900px),(pointer:coarse) and (orientation:portrait){
+  #comment.how-section{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:26px!important;
+    padding:34px 18px 42px!important;
+    width:100%!important;
+    overflow:hidden!important;
+  }
+  #comment .experience-visual{
+    display:block!important;
+    visibility:visible!important;
+    position:relative!important;
+    width:100%!important;
+    height:330px!important;
+    min-height:330px!important;
+    margin:0 auto!important;
+    overflow:visible!important;
+  }
+  #comment .experience-photo{display:block!important;visibility:visible!important;opacity:1!important}
+  #comment .experience-photo-main{left:2%!important;top:2%!important;width:76%!important;height:82%!important}
+  #comment .experience-photo-small{right:1%!important;top:7%!important;width:42%!important;height:42%!important}
+  #comment .experience-photo-detail{right:4%!important;bottom:0!important;width:45%!important;height:38%!important}
+  #comment .experience-badge{display:flex!important;width:72px!important;height:72px!important;left:0!important;bottom:5%!important}
+  #comment .how-copy{display:block!important;width:100%!important;min-width:0!important}
+}
+@media(max-width:420px){
+  #comment.how-section{padding:28px 14px 36px!important}
+  #comment .experience-visual{height:290px!important;min-height:290px!important}
+  #comment .experience-photo{border-width:3px!important;border-radius:15px!important}
+  #comment .experience-photo span{font-size:10px!important;left:9px!important;right:9px!important;bottom:10px!important}
+}
+</style>
 </body>
 </html>
