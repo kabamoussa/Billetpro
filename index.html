@@ -1050,7 +1050,37 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
     </div>
   </div>
 </dialog>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="collectionDialog" class="modal">
+ <div class="modal-card collection-modal">
+  <button type="button" class="modal-close" id="collectionClose" aria-label="Fermer">×</button>
+  <div class="eyebrow"><span class="eyebrow-line"></span> BILLETPRO · COLLECTES</div>
+  <div id="collectionListView">
+   <h2>Ensemble, faisons avancer les projets.</h2>
+   <p>Soutenez une initiative ou lancez votre propre collecte solidaire.</p>
+   <div id="collectionMessage" class="form-message" role="status">Chargement des collectes…</div>
+   <div id="collectionList" class="collection-list"></div>
+   <button type="button" class="btn btn-gold btn-full" id="collectionCreateOpen">+ Créer une collecte</button>
+  </div>
+  <div id="collectionCreateView" class="hidden">
+   <button type="button" class="btn btn-outline" id="collectionBackList">← Toutes les collectes</button>
+   <h2>Créer une collecte.</h2>
+   <p>Présentez votre initiative et fixez un objectif financier en GNF.</p>
+   <form id="collectionCreateForm">
+    <div class="field"><label for="collectionTitle">Titre de la collecte</label><input id="collectionTitle" minlength="5" maxlength="140" required placeholder="Ex. Soutien à une école communautaire"></div>
+    <div class="field"><label for="collectionDescription">Description du projet</label><textarea id="collectionDescription" rows="4" minlength="20" maxlength="3000" required placeholder="Expliquez clairement le but de la collecte…"></textarea></div>
+    <div class="field"><label for="collectionGoal">Objectif à atteindre (GNF)</label><input id="collectionGoal" type="number" min="10000" step="1000" required placeholder="Ex. 50000000"></div>
+    <div class="field"><label for="collectionImage">Lien de la photo (facultatif)</label><input id="collectionImage" type="url" placeholder="https://…"></div>
+    <div id="collectionCreateMessage" class="form-message" role="status"></div>
+    <button type="submit" class="btn btn-gold btn-full" id="collectionCreateSubmit">Publier la collecte</button>
+   </form>
+  </div>
+  <div id="collectionDetailView" class="hidden">
+   <button type="button" class="btn btn-outline" id="collectionBackDetail">← Toutes les collectes</button>
+   <div id="collectionDetail"></div>
+  </div>
+ </div>
+</dialog>
+\n  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <style id="billetpro-mobile-reference-fix">
 @media (max-width:900px), (pointer:coarse) and (orientation:portrait) {
@@ -1362,5 +1392,48 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   }
   input::placeholder, textarea::placeholder { font-weight: 600 !important; }
 </style>
-</body>
+<style id="billetpro-collections-style">
+.collection-modal{max-width:min(94vw,680px);max-height:90vh;overflow-y:auto}
+.collection-list{display:grid;gap:13px;margin:18px 0}
+.collection-card{border:1px solid var(--line);padding:16px;border-radius:14px;background:#fff}
+.collection-card h3{font:800 17px var(--display);margin:0 0 8px;color:var(--ink)}
+.collection-card p{font-size:12px;line-height:1.65;color:var(--muted)}
+.collection-progress{height:9px;background:#edf0f4;border-radius:10px;overflow:hidden;margin:10px 0}
+.collection-progress span{display:block;height:100%;background:var(--gold);border-radius:10px}
+.collection-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:11px}
+.collection-image{width:100%;max-height:190px;object-fit:cover;border-radius:10px;margin-bottom:12px}
+.collection-detail-title{font:800 25px var(--display);margin:16px 0 8px}
+.collection-contributors{display:grid;gap:8px;margin:14px 0}
+.collection-contributor{padding:10px;border:1px solid var(--line);border-radius:9px;font-size:11px}
+.collection-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.collection-modal .form-hint{font-size:11px;color:var(--muted);line-height:1.6}
+@media(max-width:650px){.collection-modal{padding:25px 18px;max-height:94vh}.collection-card{padding:13px}.collection-detail-title{font-size:22px}.collection-form-grid{grid-template-columns:1fr}}
+</style>\n<script id="billetpro-collections-client">
+document.addEventListener('DOMContentLoaded',()=>{
+ const API=String(window.BILLETPRO_API_URL||'https://billetpro-backend-production.up.railway.app').replace(/\/$/,'');
+ const $=s=>document.querySelector(s);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=n=>Number(n||0).toLocaleString('fr-FR')+' GNF';
+ const token=()=>localStorage.getItem('bp_token')||'';
+ async function api(path,options={}){const headers={'Content-Type':'application/json',...(options.headers||{})};if(token())headers.Authorization='Bearer '+token();const r=await fetch(API+path,{...options,headers});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.message||'Erreur de communication avec le serveur');return d;}
+ const dlg=$('#collectionDialog');if(!dlg)return;
+ const listView=$('#collectionListView'),createView=$('#collectionCreateView'),detailView=$('#collectionDetailView');
+ const message=$('#collectionMessage'),list=$('#collectionList');
+ function show(view){[listView,createView,detailView].forEach(x=>x.classList.add('hidden'));view.classList.remove('hidden');}
+ function auth(){if(!token()){dlg.close();if(window.openBilletProAuth)window.openBilletProAuth('login');else alert('Connectez-vous pour continuer.');return false;}return true;}
+ function open(){show(listView);dlg.showModal();load();}
+ async function load(){message.textContent='Chargement des collectes…';list.innerHTML='';try{const d=await api('/api/collections');const items=d.collections||[];message.textContent=items.length?'':'Aucune collecte publiée pour le moment. Vous pouvez lancer la première.';list.innerHTML=items.map(c=>{const pct=Math.min(100,Math.round((c.totalCollectedGnf||0)/c.goalGnf*100));return '<article class="collection-card">'+(c.imageUrl?'<img class="collection-image" src="'+esc(c.imageUrl)+'" alt="">':'')+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.description)+'</p><div class="collection-progress"><span style="width:'+pct+'%"></span></div><div class="collection-meta"><strong>'+money(c.totalCollectedGnf)+' collectés</strong><span>Objectif : '+money(c.goalGnf)+'</span><span>'+Number(c.contributorCount||0)+' contribution(s)</span></div><button class="btn btn-dark btn-full" type="button" data-collection-view="'+esc(c.id)+'">Voir la collecte</button></article>';}).join('');list.querySelectorAll('[data-collection-view]').forEach(b=>b.addEventListener('click',()=>detail(b.dataset.collectionView)));}catch(e){message.textContent='Impossible de charger les collectes : '+e.message;}}
+ async function detail(id){show(detailView);const host=$('#collectionDetail');host.innerHTML='<div class="vote-empty">Chargement…</div>';try{const d=await api('/api/collections/'+encodeURIComponent(id));const c=d.collection;const pct=c.progressPercent||0;host.innerHTML=(c.imageUrl?'<img class="collection-image" src="'+esc(c.imageUrl)+'" alt="">':'')+'<h2 class="collection-detail-title">'+esc(c.title)+'</h2><p>'+esc(c.description)+'</p><div class="collection-progress"><span style="width:'+pct+'%"></span></div><div class="collection-meta"><strong>'+money(c.totalCollectedGnf)+' collectés</strong><span>Objectif : '+money(c.goalGnf)+'</span><span>'+pct+' %</span></div><h3>Contribuer à cette collecte</h3>'+(c.status==='ACTIVE'?'<form id="collectionDonateForm"><div class="field"><label for="collectionDonor">Votre nom</label><input id="collectionDonor" required minlength="2" maxlength="80" value="'+esc(JSON.parse(localStorage.getItem('bp_user')||'{}').name||'')+'"></div><div class="field"><label for="collectionAmount">Montant (GNF)</label><input id="collectionAmount" type="number" min="1000" max="1000000000" step="1000" required placeholder="Ex. 50000"></div><div class="field"><label for="collectionNote">Message (facultatif)</label><textarea id="collectionNote" rows="2" maxlength="500" placeholder="Un mot d’encouragement"></textarea></div><div id="collectionDonateMessage" class="form-message"></div><button class="btn btn-gold btn-full" type="submit">Contribuer et payer</button><p class="form-hint">Le paiement s’effectue sur la page sécurisée du prestataire. La contribution sera comptabilisée après confirmation.</p></form>':'<div class="vote-empty">Cette collecte est clôturée.</div>')+'<h3>Contributeurs</h3><div class="collection-contributors">'+(c.contributions||[]).map(x=>'<div class="collection-contributor"><strong>'+esc(x.donorName)+'</strong> · '+money(x.amountGnf)+(x.message?'<p>'+esc(x.message)+'</p>':'')+'</div>').join('')+'</div>';
+ const form=$('#collectionDonateForm');if(form)form.addEventListener('submit',async ev=>{ev.preventDefault();if(!auth())return;const btn=form.querySelector('button[type=submit]'),msg=$('#collectionDonateMessage');btn.disabled=true;msg.textContent='Préparation du paiement…';try{const result=await api('/api/collections/'+encodeURIComponent(id)+'/contributions',{method:'POST',body:JSON.stringify({amountGnf:Number($('#collectionAmount').value),donorName:$('#collectionDonor').value.trim(),message:$('#collectionNote').value.trim()})});if(!result.paymentUrl)throw new Error('Lien de paiement absent.');window.location.href=result.paymentUrl;}catch(e){msg.textContent=e.message;btn.disabled=false;}});
+ }catch(e){host.innerHTML='<div class="vote-empty">'+esc(e.message)+'</div>';}}
+ qsa('[data-mobile-action="collections"]').forEach(b=>b.addEventListener('click',open));
+ const qsa=s=>[...document.querySelectorAll(s)];
+ $('#collectionClose').addEventListener('click',()=>dlg.close());
+ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+ $('#collectionCreateOpen').addEventListener('click',()=>{if(!auth())return;show(createView);});
+ $('#collectionBackList').addEventListener('click',()=>{show(listView);});
+ $('#collectionBackDetail').addEventListener('click',()=>{show(listView);load();});
+ $('#collectionCreateForm').addEventListener('submit',async ev=>{ev.preventDefault();if(!auth())return;const btn=$('#collectionCreateSubmit'),msg=$('#collectionCreateMessage');btn.disabled=true;msg.textContent='Publication en cours…';try{await api('/api/collections',{method:'POST',body:JSON.stringify({title:$('#collectionTitle').value.trim(),description:$('#collectionDescription').value.trim(),goalGnf:Number($('#collectionGoal').value),imageUrl:$('#collectionImage').value.trim()||undefined})});ev.target.reset();show(listView);await load();}catch(e){msg.textContent=e.message;}finally{btn.disabled=false;}});
+});
+</script>\n</body>
 </html>
