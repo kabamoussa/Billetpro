@@ -1353,5 +1353,14 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
 }
 </style>
 
+
+<style id="billetpro-bold-typography">
+  /* Typographie plus affirmée sur l'ensemble du site */
+  body { font-weight: 700 !important; }
+  body :is(p, span, a, li, label, input, textarea, select, button, small, strong, em, h1, h2, h3, h4, h5, h6, summary, td, th, legend) {
+    font-weight: 700 !important;
+  }
+  input::placeholder, textarea::placeholder { font-weight: 600 !important; }
+</style>
 </body>
 </html>
