@@ -1646,11 +1646,12 @@ document.addEventListener('DOMContentLoaded',()=>{
 @media(max-width:650px){.admin-visual-row,.admin-vote-row{align-items:flex-start!important;flex-wrap:wrap!important}.admin-visual-row .admin-tag,.admin-vote-row .admin-tag{margin-left:auto}.admin-item-photo{width:58px;height:58px;flex-basis:58px}.admin-event-poster{max-height:150px}}
 </style>
 <style id="billetpro-live-experience-event-rotation">
-.experience-photo{transition:opacity .65s ease,filter .65s ease,transform .9s ease;background-color:#172b4d}
-.experience-photo.experience-photo-changing{animation:billetProExperienceReveal .9s ease both}
-@keyframes billetProExperienceReveal{
- 0%{opacity:.48;filter:saturate(.55) blur(2px);background-size:108%}
- 100%{opacity:1;filter:saturate(.9) blur(0);background-size:cover}
+.experience-photo{transition:opacity .65s ease,filter .65s ease,transform .9s ease;background-color:#172b4d;transform-style:preserve-3d;backface-visibility:hidden;perspective:1000px}
+.experience-photo.experience-photo-changing{animation:billetProExperienceSpin 1.15s cubic-bezier(.2,.75,.25,1) both}
+@keyframes billetProExperienceSpin{
+ 0%{opacity:.45;filter:saturate(.55) blur(2px);transform:rotateY(-90deg) scale(.94)}
+ 48%{opacity:.9;filter:saturate(.8) blur(0);transform:rotateY(12deg) scale(1.02)}
+ 100%{opacity:1;filter:saturate(.95) blur(0);transform:rotateY(0deg) scale(1)}
 }
 @media(prefers-reduced-motion:reduce){.experience-photo,.experience-photo.experience-photo-changing{animation:none!important;transition:none!important}}
 </style>
