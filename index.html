@@ -315,6 +315,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const message=err.name==='AbortError'
         ? 'Le serveur met trop de temps à répondre (20 secondes). Réessayez dans quelques instants.'
         : (err.message||'Impossible de contacter le serveur BilletPro.');
+      const hero=$('#heroEvents');
+      if(hero)hero.innerHTML='<div class="hero-events-empty"><strong>Les événements arrivent bientôt.</strong><span>Le catalogue rencontre un problème temporaire. Réessayez dans quelques instants.</span></div>';
       grid.innerHTML='<div class="empty-card"><strong>Le catalogue est momentanément indisponible.</strong><p>'+esc(message)+'</p><button class="btn btn-outline" id="retryEvents" type="button">Réessayer</button></div>';
       retry();
     }
