@@ -592,7 +592,7 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
     votes.forEach(v=>{
       const card=document.createElement('article');card.className='vote-item';
       const closed=v.status==='CLOSED';
-      card.innerHTML='<div class="vote-meta"><span class="vote-status '+(closed?'closed':'')+'">'+voteStatusLabel(v.status)+'</span><span>'+Number(v.totalVotes||0)+' participation(s)</span></div><h3>'+esc(v.title)+'</h3><p>'+esc(v.description||'Aucune description supplémentaire.')+'</p><div class="vote-meta"><span>Organisé par '+esc(v.createdBy||'BilletPro')+'</span><span>'+ (v.endsAt?'Fin : '+date(v.endsAt):'Clôture non définie')+'</span></div><div class="vote-item-actions"><button type="button" class="btn btn-dark" data-vote-open="'+esc(v.id)+'">Voir '+(closed?'les résultats':'le scrutin')+'</button></div>';
+      card.innerHTML='<div class="vote-meta"><span class="vote-status '+(closed?'closed':'')+'">'+voteStatusLabel(v.status)+'</span><span>'+Number(v.totalVotes||0)+' participation(s)</span></div><h3>'+esc(v.title)+'</h3><p>'+esc(v.description||'Aucune description supplémentaire.')+'</p><div class="vote-candidate-thumbs">'+(v.options||[]).filter(o=>o.imageUrl).slice(0,4).map(o=>'<img class="vote-candidate-photo" src="'+esc(o.imageUrl)+'" alt="Photo de '+esc(o.label)+'" title="'+esc(o.label)+'">').join('')+'</div><div class="vote-meta"><span>Organisé par '+esc(v.createdBy||'BilletPro')+'</span><span>'+ (v.endsAt?'Fin : '+date(v.endsAt):'Clôture non définie')+'</span></div><div class="vote-item-actions"><button type="button" class="btn btn-dark" data-vote-open="'+esc(v.id)+'">Voir '+(closed?'les résultats':'le scrutin')+'</button></div>';
       voteList.appendChild(card);
     });
     qsa('[data-vote-open]',voteList).forEach(b=>b.addEventListener('click',()=>openVoteDetail(b.dataset.voteOpen)));
@@ -1472,7 +1472,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 @media(max-width:760px){#accountDialog{inset:0!important;width:100vw!important;height:100dvh!important;max-height:100dvh!important}#accountDialog[open]{display:block!important}#accountDialog .account-card{height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding:26px 18px 34px!important}#accountDialog .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}#accountDialog .admin-heading{display:block!important}#accountDialog .admin-actions{display:grid!important;grid-template-columns:1fr!important;margin-top:14px}#accountDialog .admin-actions .btn{width:100%!important}#accountDialog .admin-module-head{align-items:flex-start!important;flex-direction:column!important}#accountDialog .admin-module-head .btn{width:100%!important}}
 </style>
 <style id="billetpro-candidate-beneficiary-photos">
-.vote-option-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.7fr);gap:9px;align-items:center;border:1px solid var(--line);padding:10px;border-radius:10px;background:#fff}
+.vote-candidate-thumbs{display:flex;gap:7px;margin:10px 0;flex-wrap:wrap}.vote-option-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.7fr);gap:9px;align-items:center;border:1px solid var(--line);padding:10px;border-radius:10px;background:#fff}
 .vote-photo-label{display:grid;gap:5px;font-size:10px;color:var(--muted);font-weight:700}
 .vote-photo-label input{width:100%;font-size:10px}
 .vote-candidate-photo{width:54px;height:54px;object-fit:cover;border-radius:10px;flex:0 0 54px}
