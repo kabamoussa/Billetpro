@@ -1141,6 +1141,15 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   }
   body.bp-mobile-focused-tab #mobileBottomNav { display:grid !important; }
 }
+/* Annonces discrètes E-votes et Collectes en bas des espaces mobiles. */
+@media (max-width:900px), (pointer:coarse) and (orientation:portrait) {
+ .mobile-discovery-announcements{display:grid;gap:10px;margin:30px 0 8px}
+ .mobile-discovery-card{width:100%;display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px 12px;align-items:center;text-align:left;padding:14px;border:1px solid #ece7d9;border-radius:16px;background:linear-gradient(110deg,#fbf8ef,#fff);color:#101a2d}
+ .mobile-discovery-icon{grid-row:1/3;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#f1e8cf;color:#92702b;font-size:21px}
+ .mobile-discovery-card strong{display:block;font-size:14px;font-weight:800}
+ .mobile-discovery-card small{display:block;margin-top:3px;color:#737b88;font-size:11px;line-height:1.4}
+ .mobile-discovery-card b{grid-column:2;color:#947329;font-size:12px}
+}
 </style>
 
 </head>
@@ -1171,10 +1180,18 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   <div class="mobile-wallet-card"><div><small>Solde disponible</small><strong id="mobileWalletBalance" style="font-size:21px">— GNF</strong><span class="wallet-status-note" id="mobileWalletStatus">Connectez-vous pour consulter votre solde</span></div><button type="button" id="walletRecharge" disabled aria-disabled="true" title="Recharge bientôt disponible">＋ Recharger</button></div>
   <div class="mobile-transactions-head"><h3>Transactions récentes</h3><button type="button" id="walletAllTransactions" disabled aria-disabled="true">Historique</button></div>
   <div id="mobileWalletHistory"><div class="mobile-empty-state"><span class="empty-symbol">▤</span>Connectez-vous pour consulter vos transactions.</div></div>
+  <div class="mobile-discovery-announcements" aria-label="Découvrir les services BilletPro">
+    <button type="button" class="mobile-discovery-card" data-mobile-action="votes"><span class="mobile-discovery-icon">▦</span><span><strong>E-votes</strong><small>Participez aux scrutins et découvrez les consultations.</small></span><b>Découvrir →</b></button>
+    <button type="button" class="mobile-discovery-card" data-mobile-action="collections"><span class="mobile-discovery-icon">♡</span><span><strong>Collectes solidaires</strong><small>Soutenez une initiative ou lancez une collecte.</small></span><b>Découvrir →</b></button>
+  </div>
 </section>
 <section class="mobile-app-screen" id="mobileTicketsScreen">
   <h1 class="mobile-screen-title">Mes billets</h1>
   <div id="mobileTicketsList"><div class="mobile-empty-state"><span class="empty-symbol">▧</span>Connectez-vous pour retrouver vos billets.</div></div>
+  <div class="mobile-discovery-announcements" aria-label="Découvrir les services BilletPro">
+    <button type="button" class="mobile-discovery-card" data-mobile-action="votes"><span class="mobile-discovery-icon">▦</span><span><strong>E-votes</strong><small>Participez aux scrutins et découvrez les consultations.</small></span><b>Découvrir →</b></button>
+    <button type="button" class="mobile-discovery-card" data-mobile-action="collections"><span class="mobile-discovery-icon">♡</span><span><strong>Collectes solidaires</strong><small>Soutenez une initiative ou lancez une collecte.</small></span><b>Découvrir →</b></button>
+  </div>
 </section>
 <section class="mobile-app-screen" id="mobileAccountScreen">
   <h1 class="mobile-screen-title">Mon compte</h1>
@@ -1182,6 +1199,10 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   <button class="mobile-account-action" type="button" id="mobileOrdersOpen">Mes commandes　→</button>
   <button class="mobile-account-action" type="button" id="mobileProfileOpen">Informations du compte　→</button>
   <button class="mobile-account-action" type="button" id="mobileLogout">Se déconnecter</button>
+  <div class="mobile-discovery-announcements" aria-label="Découvrir les services BilletPro">
+    <button type="button" class="mobile-discovery-card" data-mobile-action="votes"><span class="mobile-discovery-icon">▦</span><span><strong>E-votes</strong><small>Participez aux scrutins et découvrez les consultations.</small></span><b>Découvrir →</b></button>
+    <button type="button" class="mobile-discovery-card" data-mobile-action="collections"><span class="mobile-discovery-icon">♡</span><span><strong>Collectes solidaires</strong><small>Soutenez une initiative ou lancez une collecte.</small></span><b>Découvrir →</b></button>
+  </div>
 </section>
 <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigation de l'application">
   <button type="button" class="active" data-mobile-tab="home"><span>⌂</span>Accueil</button>
