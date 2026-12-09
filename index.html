@@ -742,7 +742,6 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
     catch(err){voteListMessage.textContent='Impossible de charger les scrutins : '+err.message;}
   }
   async function openVoteDetail(id){
-    if(!state.token){toast('Connectez-vous pour consulter le scrutin et participer.');voteDialog.close();openAuth('login');return;}
     voteListView.classList.add('hidden');voteDetailView.classList.remove('hidden');
     const host=$('#voteDetailContent');host.innerHTML='<div class="vote-empty">Chargement du scrutin…</div>';
     try{
