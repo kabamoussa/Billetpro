@@ -678,7 +678,80 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
       const event=ticket.event||{},order=ticket.order||{};
       const w=window.open('','_blank');if(!w)throw new Error('Autorisez les fenêtres pop-up pour télécharger le billet.');
       const certified=event.isVerified?'<div class="cert">✓ CERTIFIÉ</div>':'';
-      w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Billet BilletPro</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f2f5fa;color:#101a2d;padding:28px}.ticket{max-width:620px;margin:20px auto;background:#fff;border:1px solid #dce4ef;border-radius:20px;padding:30px;text-align:center}.brand{font-weight:900;letter-spacing:2px;color:#0f1b33;font-size:22px}.event{font-size:25px;font-weight:800;margin:24px 0 8px}.cert{display:inline-block;margin:12px auto;background:#0878f9;color:#fff;border:2px solid #fff;border-radius:30px;padding:10px 16px;font-weight:900;font-size:12px}.meta{color:#586579;line-height:1.8}.qr{width:210px;height:210px;object-fit:contain;margin:18px auto}.code{font-family:monospace;font-size:18px;font-weight:800;letter-spacing:1px;overflow-wrap:anywhere}.note{font-size:12px;color:#6b7280;margin-top:20px}.print{margin:16px;padding:12px 24px;background:#0f1b33;color:#fff;border:0;border-radius:8px;font-weight:700}@media print{body{background:#fff;padding:0}.ticket{border:1px solid #bbb;box-shadow:none}.print{display:none}}</style></head><body><main class="ticket"><div class="brand">BILLETPRO</div><div class="event">'+esc(event.title||'Événement')+'</div>'+certified+'<div class="meta">'+esc(date(event.eventDate))+'<br>'+esc(event.venue||'Lieu à confirmer')+'<br>Statut : '+esc(ticket.status||'Billet')+'</div><img class="qr" src="'+qr+'" alt="QR code du billet"><div class="code">'+esc(ticket.code)+'</div><div class="meta">Commande : '+esc(order.id||'—')+'</div><p class="note">Présentez ce QR code à l’entrée. Un billet ne peut être validé qu’une seule fois.</p><button class="print" onclick="window.print()">Imprimer / Enregistrer en PDF</button></main></body></html>');
+      w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Billet BilletPro</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f2f5fa;color:#101a2d;padding:28px}.ticket{max-width:620px;margin:20px auto;background:#fff;border:1px solid #dce4ef;border-radius:20px;padding:30px;text-align:center}.brand{font-weight:900;letter-spacing:2px;color:#0f1b33;font-size:22px}.event{font-size:25px;font-weight:800;margin:24px 0 8px}.cert{display:inline-block;margin:12px auto;background:#0878f9;color:#fff;border:2px solid #fff;border-radius:30px;padding:10px 16px;font-weight:900;font-size:12px}.meta{color:#586579;line-height:1.8}.qr{width:210px;height:210px;object-fit:contain;margin:18px auto}.code{font-family:monospace;font-size:18px;font-weight:800;letter-spacing:1px;overflow-wrap:anywhere}.note{font-size:12px;color:#6b7280;margin-top:20px}.print{margin:16px;padding:12px 24px;background:#0f1b33;color:#fff;border:0;border-radius:8px;font-weight:700}@media print{body{background:#fff;padding:0}.ticket{border:1px solid #bbb;box-shadow:none}.print{display:none}}</style></head><body><main class="ticket"><div class="brand">BILLETPRO</div><div class="event">'+esc(event.title||'Événement')+'</div>'+certified+'<div class="meta">'+esc(date(event.eventDate))+'<br>'+esc(event.venue||'Lieu à confirmer')+'<br>Statut : '+esc(ticket.status||'Billet')+'</div><img class="qr" src="'+qr+'" alt="QR code du billet"><div class="code">'+esc(ticket.code)+'</div><div class="meta">Commande : '+esc(order.id||'—')+'</div><p class="note">Présentez ce QR code à l’entrée. Un billet ne peut être validé qu’une seule fois.</p><button class="print" onclick="window.print()">Imprimer / Enregistrer en PDF</button></main><script id="billetpro-mobile-navigation-fallback">
+/* Filet de sécurité mobile : les actions essentielles restent accessibles même si
+   l'initialisation principale rencontre une erreur secondaire. */
+(function(){
+  const mobileQuery='(max-width:900px), (pointer:coarse) and (orientation:portrait)';
+  function isMobile(){return window.matchMedia(mobileQuery).matches;}
+  function setTab(tab){
+    if(!isMobile())return;
+    const valid=['home','wallet','tickets','account'];
+    if(!valid.includes(tab))tab='home';
+    const main=document.querySelector('main');
+    if(!main)return;
+    document.body.classList.add('bp-mobile-focused-tab');
+    document.body.dataset.mobileActiveTab=tab;
+    for(const el of Array.from(main.children)){
+      if(el.matches('dialog'))continue;
+      const show=el.id==='mobileBottomNav'||(tab==='home'&&el.id==='mobileAppHome')||
+        (tab==='wallet'&&el.id==='mobileWalletScreen')||
+        (tab==='tickets'&&el.id==='mobileTicketsScreen')||
+        (tab==='account'&&el.id==='mobileAccountScreen');
+      el.style.setProperty('display',show?(el.id==='mobileBottomNav'?'grid':'block'):'none','important');
+    }
+    document.querySelectorAll('#mobileBottomNav [data-mobile-tab]').forEach(btn=>{
+      const active=btn.dataset.mobileTab===tab;
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-current',active?'page':'false');
+    });
+    if(tab==='account'&&typeof window.__bpRenderMobileAccount==='function')window.__bpRenderMobileAccount();
+    if(tab==='tickets'&&typeof window.__bpLoadMobileTickets==='function')window.__bpLoadMobileTickets();
+    if(tab==='wallet'&&typeof window.__bpLoadMobileWallet==='function')window.__bpLoadMobileWallet();
+    window.scrollTo({top:0,behavior:'auto'});
+  }
+  window.__bpSetMobileTab=setTab;
+  document.addEventListener('click',function(ev){
+    const tabButton=ev.target.closest('#mobileBottomNav [data-mobile-tab]');
+    if(tabButton){ev.preventDefault();ev.stopImmediatePropagation();setTab(tabButton.dataset.mobileTab);return;}
+    const actionButton=ev.target.closest('[data-mobile-action]');
+    if(!actionButton)return;
+    const action=actionButton.dataset.mobileAction;
+    if(action==='events'){
+      ev.preventDefault();ev.stopImmediatePropagation();setTab('home');
+      requestAnimationFrame(()=>document.querySelector('#evenements')?.scrollIntoView({behavior:'smooth',block:'start'}));
+    }else if(action==='votes'){
+      ev.preventDefault();ev.stopImmediatePropagation();
+      if(typeof window.__bpOpenVotes==='function'){window.__bpOpenVotes();return;}
+      const dlg=document.querySelector('#voteDialog');
+      if(!dlg)return;
+      if(!dlg.open)dlg.showModal();
+      const host=document.querySelector('#voteList');
+      const message=document.querySelector('#voteListMessage');
+      if(host)host.textContent='Chargement des scrutins…';
+      fetch((window.BILLETPRO_API_URL||'https://billetpro-backend-production.up.railway.app')+'/api/votes')
+        .then(r=>{if(!r.ok)throw new Error('Impossible de charger les scrutins.');return r.json();})
+        .then(data=>{
+          if(!host)return;
+          host.replaceChildren();
+          const items=Array.isArray(data.votes)?data.votes:[];
+          if(!items.length){host.textContent='Aucun scrutin publié pour le moment.';return;}
+          items.forEach(item=>{
+            const card=document.createElement('article');card.className='vote-item';
+            const title=document.createElement('h3');title.textContent=item.title||'Scrutin';
+            const desc=document.createElement('p');desc.textContent=item.description||'';
+            card.append(title,desc);host.append(card);
+          });
+          if(message)message.textContent='';
+        }).catch(err=>{if(message)message.textContent=err.message;else if(host)host.textContent=err.message;});
+    }
+  },true);
+  function initialise(){if(isMobile())setTab(document.body.dataset.mobileActiveTab||'home');}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initialise,{once:true});else initialise();
+  window.addEventListener('resize',initialise);
+})();
+</script>
+</body></html>');
       w.document.close();w.focus();
     }catch(err){toast(err.message||'Téléchargement du billet impossible.');}
   }
@@ -749,6 +822,7 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
     qsa('[data-vote-open]',voteList).forEach(b=>b.addEventListener('click',()=>openVoteDetail(b.dataset.voteOpen)));
   }
   async function openVoteDialog(){
+    window.__bpOpenVotes=()=>openVoteDialog();
     voteListView.classList.remove('hidden');voteDetailView.classList.add('hidden');
     voteCreateArea.classList.toggle('hidden',!canCreateVotes());
     voteListMessage.textContent='Chargement des scrutins…';voteList.innerHTML='';
