@@ -161,8 +161,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #f2bd35;outline-offset:3p
       if (phoneField) phoneField.classList.toggle('hidden', !isRegister);
       if (confirmField) confirmField.classList.toggle('hidden', !isRegister);
       if (forgot) forgot.classList.toggle('hidden', isRegister || mode !== 'login');
-      const name = document.getElementById('authName');
-      if (name) name.required = isRegister;
+      const firstName = document.getElementById('authFirstName');
+      const lastName = document.getElementById('authLastName');
+      if (firstName) firstName.required = isRegister;
+      if (lastName) lastName.required = isRegister;
       if (title) title.textContent = isRegister ? 'Créez votre compte.' : mode === 'forgot' ? 'Mot de passe oublié ?' : mode === 'reset' ? 'Nouveau mot de passe' : 'Connectez-vous.';
       if (description) description.textContent = isRegister ? 'Inscrivez-vous pour réserver et retrouver vos billets.' : mode === 'forgot' ? 'Saisissez votre adresse e-mail pour recevoir un code sécurisé.' : mode === 'reset' ? 'Saisissez le code reçu par e-mail et choisissez un nouveau mot de passe.' : 'Accédez à vos réservations et à vos billets.';
       if (submit) submit.innerHTML = isRegister ? 'Créer mon compte <span>→</span>' : mode === 'forgot' ? 'Envoyer le code <span>→</span>' : mode === 'reset' ? 'Réinitialiser le mot de passe <span>→</span>' : 'Se connecter <span>→</span>';
