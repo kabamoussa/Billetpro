@@ -1406,7 +1406,7 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   </div>
  </div>
 </dialog>
-\n  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <style id="billetpro-mobile-reference-fix">
 @media (max-width:900px), (pointer:coarse) and (orientation:portrait) {
@@ -1734,7 +1734,8 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
 .collection-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .collection-modal .form-hint{font-size:11px;color:var(--muted);line-height:1.6}
 @media(max-width:650px){.collection-modal{padding:25px 18px;max-height:94vh}.collection-card{padding:13px}.collection-detail-title{font-size:22px}.collection-form-grid{grid-template-columns:1fr}}
-</style>\n<script id="billetpro-collections-client">
+</style>
+<script id="billetpro-collections-client">
 document.addEventListener('DOMContentLoaded',()=>{
  const API=String(window.BILLETPRO_API_URL||'https://billetpro-backend-production.up.railway.app').replace(/\/$/,'');
  const $=s=>document.querySelector(s);
@@ -1764,7 +1765,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('#collectionBackDetail').addEventListener('click',()=>{show(listView);load();});
  $('#collectionCreateForm').addEventListener('submit',async ev=>{ev.preventDefault();if(!auth())return;const btn=$('#collectionCreateSubmit'),msg=$('#collectionCreateMessage');btn.disabled=true;msg.textContent='Préparation des photos et publication…';try{const beneficiaryImageUrl=await photoFileToDataUrl($('#collectionBeneficiaryPhoto').files[0]);await api('/api/collections',{method:'POST',body:JSON.stringify({title:$('#collectionTitle').value.trim(),description:$('#collectionDescription').value.trim(),goalGnf:Number($('#collectionGoal').value),imageUrl:$('#collectionImage').value.trim()||undefined,beneficiaryImageUrl})});ev.target.reset();show(listView);await load();}catch(e){msg.textContent=e.message;}finally{btn.disabled=false;}});
 });
-</script>\n<style id="billetpro-admin-portrait-dashboard">
+</script>
+<style id="billetpro-admin-portrait-dashboard">
 /* Mon espace : le dialogue entier défile, pas une carte interne à hauteur bloquée */
 #accountDialog.modal{
  position:fixed!important;inset:0!important;transform:none!important;margin:0!important;
