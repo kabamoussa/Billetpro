@@ -702,9 +702,16 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
   qsa('[data-mobile-action]').forEach(btn=>btn.addEventListener('click',()=>{
     const action=btn.dataset.mobileAction;
     if(action==='events'){showMobileTab('home');$('#evenements').scrollIntoView({behavior:'smooth'});}
-    else if(action==='votes'){openVoteDialog();}
     else if(action==='collections'){/* ouverture gérée par le module Collectes */}
   }));
+  // E-vote : délégation au document pour que le bouton reste actif
+  // même si le bandeau mobile est reconstruit ou réaffiché.
+  document.addEventListener('click',ev=>{
+    const button=ev.target.closest('[data-mobile-action="votes"]');
+    if(!button)return;
+    ev.preventDefault();
+    openVoteDialog();
+  });
 
   // Aperçu public des E-votes et collectes sous le catalogue d'événements.
   (async function loadHomeCommunityContent(){
@@ -778,6 +785,7 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
   }
   async function openVoteDialog(){
     window.__bpOpenVotes=()=>openVoteDialog();
+    window.openBilletProVotes=()=>openVoteDialog();
     voteListView.classList.remove('hidden');voteDetailView.classList.add('hidden');
     voteCreateArea.classList.toggle('hidden',!canCreateVotes());
     voteListMessage.textContent='Chargement des scrutins…';voteList.innerHTML='';
