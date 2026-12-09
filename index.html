@@ -269,7 +269,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if(typeof value!=='string')return '';
     let image=value.trim();
     if(!image)return '';
-    if(/^https:\/\//i.test(image))return image;
+    // Railway peut transmettre une URL d'image en http derrière son proxy.
+    // Le site BilletPro est servi en HTTPS : normaliser pour éviter le blocage mixed-content.
+    if(/^https?:\/\//i.test(image))return image.replace(/^http:\/\//i,'https://');
+    if(image.startsWith('/'))return API+image;
     if(/^data:image\/(?:jpeg|jpg|png|webp|gif);base64,/i.test(image))return image;
     // Certains enregistrements stockent uniquement le Base64 sans son préfixe.
     if(/^[A-Za-z0-9+/=\r\n]+$/.test(image)&&image.length>256)return 'data:image/jpeg;base64,'+image.replace(/\s/g,'');
