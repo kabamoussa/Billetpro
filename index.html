@@ -15,8 +15,8 @@
 .hero-events-loading{grid-column:1/-1;display:grid;place-items:center;border:1px solid #ffffff30;border-radius:26px;color:#fff9;background:linear-gradient(145deg,#182b50,#0877d8);font-size:13px;text-align:center;padding:24px}
 .hero-event-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;overflow:hidden;border:1px solid #ffffff35;border-radius:24px;background:linear-gradient(145deg,#172b4d,#0877d8);text-decoration:none;color:white;box-shadow:0 18px 45px #02081755}
 .hero-event-card:first-of-type{grid-row:1/3}
-.hero-event-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07132905 15%,#071329e8 100%);z-index:1}.hero-event-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
-.hero-event-card>*{position:relative;z-index:1}.hero-event-card>.hero-event-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero-event-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07132905 15%,#071329e8 100%);z-index:2;pointer-events:none}.hero-event-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block;opacity:1;visibility:visible}
+.hero-event-card>*{position:relative;z-index:3}.hero-event-card>.hero-event-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block;opacity:1;visibility:visible}
 .hero-event-card .hero-event-category{align-self:flex-start;margin:15px 15px auto;padding:6px 10px;border-radius:99px;background:#d6b45f;color:#0f1b33;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
 .hero-event-meta{padding:0 17px 17px}
 .hero-event-meta small{display:block;color:#ffda73;font-size:9px;font-weight:700;letter-spacing:.08em;margin-bottom:7px}
@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     host.innerHTML=upcoming.map((e,i)=>{
       const image=posterSrc(e);
             return `<a href="#evenements" class="hero-event-card" data-hero-event="${esc(e.id)}" aria-label="Découvrir ${esc(e.title)}'>
-        ${image?`<img class="hero-event-image" src="${esc(image)}" alt="Affiche de ${esc(e.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';const u=this.getAttribute('src')||'';this.src=u+(u.includes('?')?'&':'?')+'retry=1';}else{this.remove();}">`:''}
+        ${image?`<img class="hero-event-image" src="${esc(image)}" alt="Affiche de ${esc(e.title)}" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';const u=this.getAttribute('src')||'';this.src=u+(u.includes('?')?'&':'?')+'retry=hero';}else{this.style.display='none';}">`:''}
         <span class="hero-event-category">${esc(e.category||'Événement')}</span>
         ${e.isVerified?'<span class="event-verified-badge hero-event-verified-badge">✓ CERTIFIÉ BILLETPRO</span>':''}
         <span class="hero-event-meta"><small>${esc(date(e.eventDate))}</small><strong>${esc(e.title)}</strong><span>⌖ ${esc(e.venue||'Lieu à confirmer')}</span></span>
