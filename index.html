@@ -1185,28 +1185,6 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   .mobile-app-screen:not(.bp-mobile-hidden){display:block!important;min-height:calc(100dvh - 150px)!important;padding:24px 16px 110px!important}
   .mobile-app-screen.bp-mobile-hidden{display:none!important}
 }
-/* Navigation mobile : un seul écran visible selon l'onglet actif. */
-@media (max-width:900px), (pointer:coarse) and (orientation:portrait) {
-  body.bp-mobile-focused-tab .announcement,
-  body.bp-mobile-focused-tab > header,
-  body.bp-mobile-focused-tab main > :not(#mobileTicketsScreen):not(#mobileWalletScreen):not(#mobileAccountScreen):not(#mobileBottomNav),
-  body.bp-mobile-focused-tab footer { display:none !important; }
-
-  body.bp-mobile-focused-tab #mobileTicketsScreen,
-  body.bp-mobile-focused-tab #mobileWalletScreen,
-  body.bp-mobile-focused-tab #mobileAccountScreen { display:none !important; }
-
-  body.bp-mobile-focused-tab[data-mobile-active-tab="tickets"] #mobileTicketsScreen,
-  body.bp-mobile-focused-tab[data-mobile-active-tab="wallet"] #mobileWalletScreen,
-  body.bp-mobile-focused-tab[data-mobile-active-tab="account"] #mobileAccountScreen {
-    display:block !important;
-    min-height:calc(100dvh - 78px) !important;
-    margin:0 !important;
-    padding:28px 16px 110px !important;
-    background:#fff !important;
-  }
-  body.bp-mobile-focused-tab #mobileBottomNav { display:grid !important; }
-}
 /* Annonces discrètes E-votes et Collectes en bas des espaces mobiles. */
 @media (max-width:900px), (pointer:coarse) and (orientation:portrait) {
  .mobile-discovery-announcements{display:grid;gap:10px;margin:30px 0 8px}
