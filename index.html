@@ -196,9 +196,9 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     host.innerHTML=upcoming.map((e,i)=>{
-      const image=eventImage(e.imageUrl);
+      const image=posterSrc(e);
             return `<a href="#evenements" class="hero-event-card" data-hero-event="${esc(e.id)}" aria-label="Découvrir ${esc(e.title)}'>
-        ${image?`<img class="hero-event-image" src="${esc(image)}" alt="Affiche de ${esc(e.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+        ${image?`<img class="hero-event-image" src="${esc(image)}" alt="Affiche de ${esc(e.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';const u=this.getAttribute('src')||'';this.src=u+(u.includes('?')?'&':'?')+'retry=1';}else{this.remove();}">`:''}
         <span class="hero-event-category">${esc(e.category||'Événement')}</span>
         ${e.isVerified?'<span class="event-verified-badge hero-event-verified-badge">✓ CERTIFIÉ BILLETPRO</span>':''}
         <span class="hero-event-meta"><small>${esc(date(e.eventDate))}</small><strong>${esc(e.title)}</strong><span>⌖ ${esc(e.venue||'Lieu à confirmer')}</span></span>
@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
       {selector:'.experience-photo-small',label:'Partagez l’instant'},
       {selector:'.experience-photo-detail',label:'Votre billet, toujours avec vous'}
     ];
-    const available=(state.events||[]).filter(e=>e&&e.title&&eventImage(e.imageUrl));
+    const available=(state.events||[]).filter(e=>e&&e.title&&posterSrc(e));
     const hosts=slots.map(s=>({el:document.querySelector(s.selector),label:s.label})).filter(x=>x.el);
     if(experiencePhotoTimer){clearInterval(experiencePhotoTimer);experiencePhotoTimer=null;}
     if(!available.length){
@@ -224,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const paint=()=>{
       hosts.forEach((slot,i)=>{
         const event=available[(experiencePhotoIndex+i)%available.length];
-        const image=eventImage(event.imageUrl);
+        const image=posterSrc(event);
         slot.el.classList.remove('experience-photo-changing');
         void slot.el.offsetWidth;
         slot.el.style.backgroundImage='url("'+image.replace(/["\\\\]/g,'')+'")';
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderEvents(list=state.events){
     const grid=$('#eventsGrid'); state.filtered=list;
     if(!list.length){grid.innerHTML=`<div class="empty-card"><strong>Aucun événement disponible pour le moment.</strong><p>Les événements à venir et les événements terminés apparaîtront ici.</p></div>`;return;}
-    grid.innerHTML=list.map((e,i)=>{const types=e.ticketTypes||[];const ended=!!e.eventDate&&!Number.isNaN(new Date(e.eventDate).getTime())&&new Date(e.eventDate)<=new Date();const min=types.length?Math.min(...types.map(t=>Number(t.priceGnf||0))):null;const poster=eventImage(e.imageUrl);return `<article class="event-card ${ended?'event-card-ended':''}"><div class="event-image">${poster?`<img src="${esc(poster)}" alt="Affiche de ${esc(e.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="event-category">${esc(e.category||'Événement')}</span>${ended?'<span class="event-verified-badge" style="background:#687386;color:#fff">Terminé</span>':''}${e.isVerified?'<span class="event-verified-badge" title="Événement vérifié par BilletPro">✓ Certifié</span>':''}</div><div class="event-body"><div class="event-date">${esc(date(e.eventDate))}</div><h3 class="event-title">${esc(e.title)}</h3><div class="event-place">⌖ ${esc(e.venue||'Lieu communiqué prochainement')}</div><div class="event-foot"><span class="event-price">${ended?'Événement terminé':min===null?'Billets à venir':`Dès ${money(min)}`}</span>${ended?'<span class="event-open">Terminé</span>':`<a href="#evenements" class="event-open" data-event="${esc(e.id)}">Découvrir →</a>`}</div></div></article>`}).join('');
+    grid.innerHTML=list.map((e,i)=>{const types=e.ticketTypes||[];const ended=!!e.eventDate&&!Number.isNaN(new Date(e.eventDate).getTime())&&new Date(e.eventDate)<=new Date();const min=types.length?Math.min(...types.map(t=>Number(t.priceGnf||0))):null;const poster=posterSrc(e);return `<article class="event-card ${ended?'event-card-ended':''}"><div class="event-image">${poster?`<img src="${esc(poster)}" alt="Affiche de ${esc(e.title)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';const u=this.getAttribute('src')||'';this.src=u+(u.includes('?')?'&':'?')+'retry=1';}else{this.remove();}">`:''}<span class="event-category">${esc(e.category||'Événement')}</span>${ended?'<span class="event-verified-badge" style="background:#687386;color:#fff">Terminé</span>':''}${e.isVerified?'<span class="event-verified-badge" title="Événement vérifié par BilletPro">✓ Certifié</span>':''}</div><div class="event-body"><div class="event-date">${esc(date(e.eventDate))}</div><h3 class="event-title">${esc(e.title)}</h3><div class="event-place">⌖ ${esc(e.venue||'Lieu communiqué prochainement')}</div><div class="event-foot"><span class="event-price">${ended?'Événement terminé':min===null?'Billets à venir':`Dès ${money(min)}`}</span>${ended?'<span class="event-open">Terminé</span>':`<a href="#evenements" class="event-open" data-event="${esc(e.id)}">Découvrir →</a>`}</div></div></article>`}).join('');
     qsa('[data-event]',grid).forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();openEvent(a.dataset.event)}));
     startEventCarousel();
   }
@@ -277,6 +277,17 @@ document.addEventListener('DOMContentLoaded', () => {
     // Certains enregistrements stockent uniquement le Base64 sans son préfixe.
     if(/^[A-Za-z0-9+/=\r\n]+$/.test(image)&&image.length>256)return 'data:image/jpeg;base64,'+image.replace(/\s/g,'');
     return '';
+  }
+  function posterSrc(event){
+    const raw=eventImage(event?.imageUrl);
+    if(!raw)return '';
+    // Force a fresh request for Railway-hosted legacy posters. Some mobile browsers
+    // kept a cached failed response after the image endpoint was repaired.
+    if(/^https?:\/\/[^/]+\/api\/events\/[^/]+\/image(?:\?.*)?$/i.test(raw)){
+      const id=encodeURIComponent(String(event.id||''));
+      if(id)return API+'/api/events/'+id+'/image?bpv=20261209';
+    }
+    return raw;
   }
   function normalizeEvent(event){
     if(!event||typeof event!=='object')return null;
