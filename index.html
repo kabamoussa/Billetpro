@@ -1215,8 +1215,28 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   body.bp-mobile-focused-tab > footer { display:none !important; }
 }
 </style>
+
+<style id="billetpro-mobile-home-screen-guard">
+/* État initial explicite et isolation stricte des écrans mobiles. */
+@media (max-width:900px), (pointer:coarse) and (orientation:portrait) {
+  body[data-mobile-active-tab="home"] #mobileWalletScreen,
+  body[data-mobile-active-tab="home"] #mobileTicketsScreen,
+  body[data-mobile-active-tab="home"] #mobileAccountScreen { display:none !important; }
+  body[data-mobile-active-tab="home"] #mobileAppHome:not(.bp-mobile-hidden),
+  body[data-mobile-active-tab="home"] #evenements:not(.bp-mobile-hidden) { display:block !important; }
+  body[data-mobile-active-tab="wallet"] #mobileWalletScreen,
+  body[data-mobile-active-tab="tickets"] #mobileTicketsScreen,
+  body[data-mobile-active-tab="account"] #mobileAccountScreen { display:block !important; }
+  body[data-mobile-active-tab="wallet"] #mobileAppHome,
+  body[data-mobile-active-tab="wallet"] #evenements,
+  body[data-mobile-active-tab="tickets"] #mobileAppHome,
+  body[data-mobile-active-tab="tickets"] #evenements,
+  body[data-mobile-active-tab="account"] #mobileAppHome,
+  body[data-mobile-active-tab="account"] #evenements { display:none !important; }
+}
+</style>
 </head>
-<body>
+<body data-mobile-active-tab="home">
   <div class="announcement"><span class="pulse"></span> La billetterie qui rapproche la Guinée de ses événements</div>
   <header class="site-header">
     <a class="brand" href="#accueil" aria-label="BilletPro accueil"><span class="brand-mark">B<span>+</span></span><span>Billet<span class="gold">Pro</span></span></a>
