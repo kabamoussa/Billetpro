@@ -2060,6 +2060,20 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!mobile())return;
   if(!['home','wallet','tickets','account'].includes(tab))tab='home';
   const main=document.querySelector('main');if(!main)return;
+  /* Garantit que le catalogue reste dans l'écran Accueil mobile, même si
+     le déplacement initial de la maquette n'a pas été exécuté. */
+  if(tab==='home'){
+   const home=document.querySelector('#mobileAppHome');
+   const events=document.querySelector('#evenements');
+   const head=home?.querySelector('.mobile-section-head');
+   if(home&&events&&!home.contains(events)){
+    if(head)head.insertAdjacentElement('afterend',events);
+    else home.appendChild(events);
+   }
+   const hero=document.querySelector('#heroEvents');
+   const featureHost=document.querySelector('#mobileFeatureHost');
+   if(hero&&featureHost&&!featureHost.contains(hero))featureHost.appendChild(hero);
+  }
   document.body.classList.add('bp-mobile-focused-tab');document.body.dataset.mobileActiveTab=tab;
   for(const el of main.children){
    if(el.matches('dialog'))continue;
