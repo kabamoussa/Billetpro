@@ -189,7 +189,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const money = n => `${Number(n||0).toLocaleString('fr-FR')} GNF`;
   const date = v => { if(!v)return 'Date à confirmer'; const d=new Date(v); return Number.isNaN(+d)?'Date à confirmer':new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'long',year:'numeric'}).format(d); };
   async function request(path, options={}) {
-    if(!API) throw new Error('Le serveur BilletPro n’est pas encore connecté. Le site sera relié à l’API après son déploiement.');
+    // API vide en aperçu = appels relatifs vers le relais Vercel /api.
     const headers={'Content-Type':'application/json',...(options.headers||{})}; if(state.token) headers.Authorization=`Bearer ${state.token}`;
     const response=await fetch(`${API}${path}`,{...options,headers}); let data={}; try{data=await response.json()}catch{}
     if(!response.ok){const error=new Error(data.message||data.error||`Erreur ${response.status}`);error.status=response.status;error.payload=data;throw error;} return data;
