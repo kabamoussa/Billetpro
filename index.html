@@ -197,8 +197,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     host.innerHTML=upcoming.map((e,i)=>{
       const image=posterSrc(e);
-            return `<a href="#evenements" class="hero-event-card" data-hero-event="${esc(e.id)}" aria-label="Découvrir ${esc(e.title)}'>
-        ${image?`<img class="hero-event-image" src="${esc(image)}" alt="Affiche de ${esc(e.title)}" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="if(!this.dataset.retry){this.dataset.retry='1';const u=this.getAttribute('src')||'';this.src=u+(u.includes('?')?'&':'?')+'retry=hero';}else{this.style.display='none';}">`:''}
+            return `<a href="#evenements" class="hero-event-card" data-hero-event="${esc(e.id)}" aria-label="Découvrir ${esc(e.title)}" ${image?`style="background-image:linear-gradient(180deg,#07132905 15%,#071329e8 100%),url(&quot;${esc(image)}&quot;);background-size:cover;background-position:center"`:''}>
+        ${image?`<img class="hero-event-image" src="${esc(image)}" alt="Affiche de ${esc(e.title)}" loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:''}
         <span class="hero-event-category">${esc(e.category||'Événement')}</span>
         ${e.isVerified?'<span class="event-verified-badge hero-event-verified-badge">✓ CERTIFIÉ BILLETPRO</span>':''}
         <span class="hero-event-meta"><small>${esc(date(e.eventDate))}</small><strong>${esc(e.title)}</strong><span>⌖ ${esc(e.venue||'Lieu à confirmer')}</span></span>
