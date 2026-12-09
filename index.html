@@ -680,6 +680,23 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
     else if(action==='collections'){/* ouverture gérée par le module Collectes */}
   }));
 
+  // Aperçu public des E-votes et collectes sous le catalogue d'événements.
+  (async function loadHomeCommunityContent(){
+    const votesHost=$('#homeVotesContent'),collectionsHost=$('#homeCollectionsContent');
+    if(!votesHost||!collectionsHost)return;
+    const safeText=v=>esc(v);
+    try{
+      const d=await request('/api/votes');const items=Array.isArray(d.votes)?d.votes:[];
+      votesHost.innerHTML=items.length?items.slice(0,4).map(v=>'<article class="home-community-card" data-home-vote="'+esc(v.id)+'">'+((v.options||[]).find(o=>o.imageUrl)?.imageUrl?'<img src="'+esc((v.options||[]).find(o=>o.imageUrl).imageUrl)+'" alt="" loading="lazy">':'')+'<div class="home-community-card-body"><h4>'+safeText(v.title)+'</h4><p>'+safeText(v.description||'Découvrez ce scrutin et participez.')+'</p><strong>'+Number(v.totalVotes||0)+' participation(s) · '+(v.status==='CLOSED'?'Clôturé':'Ouvert')+'</strong></div></article>').join(''):'<div class="home-community-empty">Aucun E-vote publié pour le moment.</div>';
+      votesHost.querySelectorAll('[data-home-vote]').forEach(card=>card.addEventListener('click',()=>openVoteDialog()));
+    }catch(e){votesHost.innerHTML='<div class="home-community-empty">Les E-votes seront affichés ici dès que disponibles.</div>';}
+    try{
+      const d=await request('/api/collections');const items=Array.isArray(d.collections)?d.collections:[];
+      collectionsHost.innerHTML=items.length?items.slice(0,4).map(c=>'<article class="home-community-card" data-home-collection="'+esc(c.id)+'">'+(c.imageUrl||c.beneficiaryImageUrl?'<img src="'+esc(c.imageUrl||c.beneficiaryImageUrl)+'" alt="" loading="lazy">':'')+'<div class="home-community-card-body"><h4>'+safeText(c.title)+'</h4><p>'+safeText(c.description||'Découvrez cette initiative solidaire.')+'</p><strong>'+Number(c.totalCollectedGnf||0).toLocaleString('fr-FR')+' GNF collectés</strong></div></article>').join(''):'<div class="home-community-empty">Aucune collecte publiée pour le moment.</div>';
+      collectionsHost.querySelectorAll('[data-home-collection]').forEach(card=>card.addEventListener('click',()=>window.openBilletProCollections&&window.openBilletProCollections()));
+    }catch(e){collectionsHost.innerHTML='<div class="home-community-empty">Les collectes seront affichées ici dès que disponibles.</div>';}
+  })();
+
   // E-votes : interface reliée aux endpoints sécurisés du backend.
   const voteDialog=$('#voteDialog');
   const voteListView=$('#voteListView');
@@ -1150,6 +1167,24 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
  .mobile-discovery-card small{display:block;margin-top:3px;color:#737b88;font-size:11px;line-height:1.4}
  .mobile-discovery-card b{grid-column:2;color:#947329;font-size:12px}
 }
+/* E-votes et collectes : vraies annonces affichées sous le catalogue d'événements. */
+.home-community-section{margin:34px 0 20px;padding:22px 0;border-top:1px solid #edf0f4}
+.home-community-heading{margin-bottom:22px}
+.home-community-heading h2{margin:9px 0 6px;color:#101a2d;font:800 clamp(22px,4vw,30px) var(--display);letter-spacing:-.04em}
+.home-community-heading p,.home-community-loading{color:#7b8491;font-size:13px;line-height:1.5}
+.home-community-group{margin:20px 0 26px}
+.home-community-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.home-community-title h3{margin:0;color:#101a2d;font:800 19px var(--display)}
+.home-community-title button{border:0;background:none;color:#98752e;font-weight:800}
+.home-community-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-community-card{min-width:0;overflow:hidden;border:1px solid #edf0f4;border-radius:16px;background:#fff;box-shadow:0 5px 16px #0f1b3308;cursor:pointer}
+.home-community-card img{display:block;width:100%;height:120px;object-fit:cover;background:#f5f6f8}
+.home-community-card-body{padding:12px}
+.home-community-card h4{margin:0 0 6px;color:#111b2e;font-size:14px;line-height:1.35}
+.home-community-card p{margin:0 0 9px;color:#78818e;font-size:11px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-community-card strong{color:#98752e;font-size:11px}
+.home-community-empty{grid-column:1/-1;padding:16px;border:1px dashed #e5e8ed;border-radius:14px;color:#7b8491;font-size:12px}
+@media(max-width:650px){.home-community-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-community-card img{height:100px}.home-community-section{margin-top:26px}}
 </style>
 
 </head>
@@ -1180,18 +1215,10 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   <div class="mobile-wallet-card"><div><small>Solde disponible</small><strong id="mobileWalletBalance" style="font-size:21px">— GNF</strong><span class="wallet-status-note" id="mobileWalletStatus">Connectez-vous pour consulter votre solde</span></div><button type="button" id="walletRecharge" disabled aria-disabled="true" title="Recharge bientôt disponible">＋ Recharger</button></div>
   <div class="mobile-transactions-head"><h3>Transactions récentes</h3><button type="button" id="walletAllTransactions" disabled aria-disabled="true">Historique</button></div>
   <div id="mobileWalletHistory"><div class="mobile-empty-state"><span class="empty-symbol">▤</span>Connectez-vous pour consulter vos transactions.</div></div>
-  <div class="mobile-discovery-announcements" aria-label="Découvrir les services BilletPro">
-    <button type="button" class="mobile-discovery-card" data-mobile-action="votes"><span class="mobile-discovery-icon">▦</span><span><strong>E-votes</strong><small>Participez aux scrutins et découvrez les consultations.</small></span><b>Découvrir →</b></button>
-    <button type="button" class="mobile-discovery-card" data-mobile-action="collections"><span class="mobile-discovery-icon">♡</span><span><strong>Collectes solidaires</strong><small>Soutenez une initiative ou lancez une collecte.</small></span><b>Découvrir →</b></button>
-  </div>
 </section>
 <section class="mobile-app-screen" id="mobileTicketsScreen">
   <h1 class="mobile-screen-title">Mes billets</h1>
   <div id="mobileTicketsList"><div class="mobile-empty-state"><span class="empty-symbol">▧</span>Connectez-vous pour retrouver vos billets.</div></div>
-  <div class="mobile-discovery-announcements" aria-label="Découvrir les services BilletPro">
-    <button type="button" class="mobile-discovery-card" data-mobile-action="votes"><span class="mobile-discovery-icon">▦</span><span><strong>E-votes</strong><small>Participez aux scrutins et découvrez les consultations.</small></span><b>Découvrir →</b></button>
-    <button type="button" class="mobile-discovery-card" data-mobile-action="collections"><span class="mobile-discovery-icon">♡</span><span><strong>Collectes solidaires</strong><small>Soutenez une initiative ou lancez une collecte.</small></span><b>Découvrir →</b></button>
-  </div>
 </section>
 <section class="mobile-app-screen" id="mobileAccountScreen">
   <h1 class="mobile-screen-title">Mon compte</h1>
@@ -1199,10 +1226,6 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   <button class="mobile-account-action" type="button" id="mobileOrdersOpen">Mes commandes　→</button>
   <button class="mobile-account-action" type="button" id="mobileProfileOpen">Informations du compte　→</button>
   <button class="mobile-account-action" type="button" id="mobileLogout">Se déconnecter</button>
-  <div class="mobile-discovery-announcements" aria-label="Découvrir les services BilletPro">
-    <button type="button" class="mobile-discovery-card" data-mobile-action="votes"><span class="mobile-discovery-icon">▦</span><span><strong>E-votes</strong><small>Participez aux scrutins et découvrez les consultations.</small></span><b>Découvrir →</b></button>
-    <button type="button" class="mobile-discovery-card" data-mobile-action="collections"><span class="mobile-discovery-icon">♡</span><span><strong>Collectes solidaires</strong><small>Soutenez une initiative ou lancez une collecte.</small></span><b>Découvrir →</b></button>
-  </div>
 </section>
 <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Navigation de l'application">
   <button type="button" class="active" data-mobile-tab="home"><span>⌂</span>Accueil</button>
@@ -1232,6 +1255,11 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
       <div class="category-row"><button class="chip active" data-category="">Tout voir</button><button class="chip" data-category="Concert">Concerts</button><button class="chip" data-category="Festival">Festivals</button><button class="chip" data-category="Conférence">Conférences</button><button class="chip" data-category="Sport">Sport</button><button class="chip" data-category="Spectacle">Spectacles</button></div>
       <div id="eventsGrid" class="events-grid"><div class="loading-card"><span class="spinner"></span><p>Chargement des événements…</p></div></div>
       <p class="catalog-note" id="catalogNote">Le catalogue se met à jour avec les événements publiés par les organisateurs.</p>
+      <section class="home-community-section" id="homeCommunitySection" aria-label="E-votes et collectes">
+        <div class="home-community-heading"><span class="eyebrow"><span class="eyebrow-line"></span> PARTICIPEZ & SOUTENEZ</span><h2>Plus que des événements</h2><p>Découvrez les scrutins et les initiatives solidaires publiés sur BilletPro.</p></div>
+        <div class="home-community-group"><div class="home-community-title"><h3>E-votes</h3><button type="button" data-mobile-action="votes">Tout voir →</button></div><div class="home-community-grid" id="homeVotesContent"><div class="home-community-loading">Chargement des scrutins…</div></div></div>
+        <div class="home-community-group"><div class="home-community-title"><h3>Collectes solidaires</h3><button type="button" data-mobile-action="collections">Tout voir →</button></div><div class="home-community-grid" id="homeCollectionsContent"><div class="home-community-loading">Chargement des collectes…</div></div></div>
+      </section>
     </section>
 
     <section class="how-section" id="comment"><div class="how-visual experience-visual" aria-label="Ambiance des événements BilletPro">
