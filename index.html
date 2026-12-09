@@ -593,6 +593,7 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
   function showMobileTab(tab){
     if(!window.matchMedia('(max-width:900px), (pointer:coarse) and (orientation:portrait)').matches)return;
     if(!Object.prototype.hasOwnProperty.call(mobileTabs,tab))tab='home';
+    document.body.classList.toggle('bp-mobile-tickets-mode',tab==='tickets');
     Object.entries(mobileTabs).forEach(([key,id])=>{const el=$('#'+id);if(el)el.classList.toggle('bp-mobile-hidden',key!==tab);});
     const eventsSection=$('#evenements');if(eventsSection)eventsSection.classList.toggle('bp-mobile-hidden',tab!=='home');
     const home=$('#mobileAppHome');if(home)home.classList.toggle('bp-mobile-hidden',tab!=='home');
@@ -1116,6 +1117,22 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important}
   .mobile-app-screen:not(.bp-mobile-hidden){display:block!important;min-height:calc(100dvh - 150px)!important;padding:24px 16px 110px!important}
   .mobile-app-screen.bp-mobile-hidden{display:none!important}
+}
+/* Onglet Mes billets : écran épuré, uniquement les billets et la navigation mobile. */
+@media (max-width:900px), (pointer:coarse) and (orientation:portrait) {
+  body.bp-mobile-tickets-mode .announcement,
+  body.bp-mobile-tickets-mode > header,
+  body.bp-mobile-tickets-mode main > :not(#mobileTicketsScreen):not(#mobileBottomNav),
+  body.bp-mobile-tickets-mode footer { display:none !important; }
+  body.bp-mobile-tickets-mode #mobileTicketsScreen {
+    display:block !important;
+    min-height:calc(100dvh - 78px) !important;
+    margin:0 !important;
+    padding:28px 16px 110px !important;
+    background:#fff !important;
+  }
+  body.bp-mobile-tickets-mode #mobileTicketsScreen .mobile-screen-title { margin:0 0 22px !important; }
+  body.bp-mobile-tickets-mode #mobileBottomNav { display:grid !important; }
 }
 </style>
 
