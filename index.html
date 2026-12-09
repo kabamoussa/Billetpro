@@ -389,7 +389,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   $('#authResendCode').addEventListener('click',async()=>{const btn=$('#authResendCode'),message=$('#authMessage');btn.disabled=true;try{const data=await request('/api/auth/resend-verification',{method:'POST',body:JSON.stringify({email:$('#authEmail').value.trim().toLowerCase()})});message.textContent=data.message||'Un nouveau code a été envoyé.';}catch(err){message.textContent=err.message;}finally{btn.disabled=false;}});
 
-  async   // Liens publics et partage des fiches BilletPro.
+  // Liens publics et partage des fiches BilletPro.
   window.billetProShare = async function(type,id,title){
     const url=new URL(window.location.href);url.search='';url.hash='';url.searchParams.set(type,id);
     const payload={title:title||'BilletPro',text:'Découvrez sur BilletPro : '+(title||'cette publication'),url:url.toString()};
