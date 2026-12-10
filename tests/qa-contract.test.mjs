@@ -49,3 +49,16 @@ test("offline scanner asset is present and referenced", () => {
 test("no obvious private key or provider secret is hard-coded in the public page", () => {
   assert.doesNotMatch(html, /sk_live_[A-Za-z0-9]{12,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN (?:RSA |EC )?PRIVATE KEY-----/);
 });
+
+test("authentication API errors are normalized into readable messages", () => {
+  assert.ok(html.includes("function humanMessage(value,fallback)"));
+  assert.ok(html.includes("humanMessage(data.message,'')"));
+  assert.ok(html.includes("humanMessage(data.error,'')"));
+  assert.doesNotMatch(html, /say\(err\s*\)/);
+});
+
+test("mobile fallback event catalog formats ISO dates for readers", () => {
+  assert.ok(html.includes("friendlyDate(e.eventDate||e.event_date||e.date)"));
+  assert.ok(html.includes("new Intl.DateTimeFormat('fr-FR'"));
+  assert.doesNotMatch(html, /esc\(e\.eventDate\|\|e\.date\|\|'Date à confirmer'\)/);
+});
