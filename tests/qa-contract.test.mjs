@@ -7,7 +7,7 @@ const proxy = readFileSync(new URL("../api/[...path].js", import.meta.url), "utf
 
 test("mobile viewport permits user zoom", () => {
   assert.match(html, /name="viewport"[^>]*initial-scale=1/);
-  assert.doesNotMatch(html, /user-scalable\\s*=\\s*no|maximum-scale\\s*=\\s*1/i);
+  assert.doesNotMatch(html, /user-scalable\s*=\s*no|maximum-scale\s*=\s*1/i);
 });
 
 test("keyboard focus indicators are present", () => {
@@ -15,7 +15,7 @@ test("keyboard focus indicators are present", () => {
 });
 
 test("reduced-motion preference is respected", () => {
-  assert.match(html, /prefers-reduced-motion\\s*:\\s*reduce/);
+  assert.match(html, /prefers-reduced-motion\s*:\s*reduce/);
 });
 
 test("authentication controls and recovery actions exist", () => {
@@ -28,8 +28,8 @@ test("authentication controls and recovery actions exist", () => {
 });
 
 test("login accepts existing passwords while registration enforces backend minimum", () => {
-  assert.match(html, /authPassword'\\)\\.minLength=reg\\?8:0/);
-  assert.match(html, /visibleField\\('authPassword',reg\\|\\|mode==='login'\\)/);
+  assert.match(html, /authPassword'\)\.minLength=reg\?8:0/);
+  assert.match(html, /visibleField\('authPassword',reg\|\|mode==='login'\)/);
 });
 
 test("same-origin proxy forwards the admin bootstrap header", () => {
@@ -42,7 +42,7 @@ test("candidate photos expose useful alternative text", () => {
 });
 
 test("offline scanner asset is present and referenced", () => {
-  assert.match(html, /offline-scanner\\.js/);
+  assert.match(html, /offline-scanner\.js/);
   readFileSync(new URL("../offline-scanner.js", import.meta.url), "utf8");
 });
 
