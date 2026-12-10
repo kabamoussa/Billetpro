@@ -2470,6 +2470,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  const $=id=>document.getElementById(id);
  let mode='login';
  const visible=(id,on)=>{const n=$(id);if(!n)return;n.classList.toggle('hidden',!on);n.hidden=!on;};
+ const visibleField=(id,on)=>{const n=$(id);if(!n)return;const field=n.closest('.field')||n;field.classList.toggle('hidden',!on);field.hidden=!on;n.hidden=false;};
  const say=t=>{const n=$('authMessage');if(n)n.textContent=t||'';};
  function setMode(next){
   mode=next;
@@ -2477,7 +2478,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   if($('authTitle'))$('authTitle').textContent=verify?'Vérifiez votre adresse e-mail.':reg?'Créez votre compte.':forgot?'Mot de passe oublié ?':reset?'Réinitialisez votre mot de passe.':'Connectez-vous.';
   if($('authDescription'))$('authDescription').textContent=verify?'Saisissez le code à 6 chiffres envoyé par e-mail.':reg?'Inscrivez-vous pour réserver et retrouver vos billets.':forgot?'Saisissez votre adresse e-mail pour recevoir un code de réinitialisation.':reset?'Saisissez le code reçu et choisissez un nouveau mot de passe.':'Accédez à vos réservations et à vos billets.';
   visible('nameField',reg);visible('verificationField',verify);visible('authResetCodeField',reset);visible('authNewPasswordField',reset);
-  visible('authPassword' ,reg||mode==='login');
+  visibleField('authPassword',reg||mode==='login');
+  if($('authPassword'))$('authPassword').minLength=reg?8:0;
   visible('authForgotPassword',mode==='login');visible('authSwitch',mode==='login'||reg);
   visible('authBack',forgot||reset);visible('authResendCode',verify);
   if($('authName'))$('authName').required=reg;
