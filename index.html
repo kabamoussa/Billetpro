@@ -2161,7 +2161,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  },true);
  function init(){if(mobile())setTab(document.body.dataset.mobileActiveTab||'home');}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
- addEventListener('resize',init);
+ const mobileQuery=matchMedia(query);if(mobileQuery.addEventListener)mobileQuery.addEventListener('change',()=>{if(mobileQuery.matches)init();});else if(mobileQuery.addListener)mobileQuery.addListener(()=>{if(mobileQuery.matches)init();});
 })();
 </script>
 
