@@ -1393,6 +1393,42 @@ pre,code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
 }
 </style>
 
+
+<style id="billetpro-mobile-category-wrap-fix">
+@media(max-width:760px){
+  #evenements .category-row{
+    display:flex!important;
+    flex-wrap:wrap!important;
+    overflow:visible!important;
+    width:100%!important;
+    max-width:100%!important;
+    gap:8px!important;
+    padding:0!important;
+    margin:0 0 16px!important;
+    scrollbar-width:none!important;
+  }
+  #evenements .category-row::-webkit-scrollbar{display:none!important}
+  #evenements .chip{
+    flex:0 1 auto!important;
+    min-width:0!important;
+    max-width:100%!important;
+    white-space:normal!important;
+    min-height:44px!important;
+    padding:10px 14px!important;
+    font-size:12px!important;
+    line-height:1.25!important;
+  }
+  .mobile-feature{margin-bottom:20px!important}
+  .mobile-feature #heroEvents{height:185px!important;min-height:185px!important}
+  .mobile-feature .hero-events-loading,
+  .mobile-feature .hero-events-empty{min-height:185px!important;border-radius:18px!important}
+}
+@media(max-width:380px){
+  #evenements .chip{font-size:11px!important;padding:9px 11px!important}
+  .mobile-feature #heroEvents{height:170px!important;min-height:170px!important}
+}
+</style>
+
 </head>
 <body data-mobile-active-tab="home">
   <a class="bp-skip-link" href="#mainContent">Aller au contenu principal</a>
