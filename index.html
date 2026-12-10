@@ -854,6 +854,10 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
     try{const data=await request('/api/votes');renderVoteList(Array.isArray(data.votes)?data.votes:[]);voteListMessage.textContent='';}
     catch(err){voteListMessage.textContent='Impossible de charger les scrutins : '+err.message;}
   }
+  // Exposer le gestionnaire AVANT le premier clic : le routeur mobile capture le clic en phase capture.
+  window.__bpOpenVotes=()=>openVoteDialog();
+  window.openBilletProVotes=()=>openVoteDialog();
+
   async function openVoteDetail(id){
     voteListView.classList.add('hidden');voteDetailView.classList.remove('hidden');
     const host=$('#voteDetailContent');host.innerHTML='<div class="vote-empty">Chargement du scrutin…</div>';
