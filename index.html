@@ -2426,7 +2426,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     try{
       const r=await fetch('/api/votes',{headers:{accept:'application/json'},cache:'no-store'});
       const data=await r.json().catch(()=>({}));
-      if(!r.ok)throw Error(data.message||'Erreur serveur '+r.status);
+      if(!r.ok)throw Error((typeof data.message==='string'&&data.message.trim())?data.message:'Erreur serveur '+r.status);
       const items=Array.isArray(data.votes)?data.votes:[];
       list.innerHTML=items.length?items.map(v=>'<article class="vote-card"><h3>'+esc(v.title||v.name||'Scrutin')+'</h3><p>'+esc(v.description||'')+'</p><span>'+esc(v.status==='CLOSED'?'Clôturé':'Ouvert')+'</span></article>').join(''):'<div class="vote-empty">Aucun scrutin publié pour le moment.</div>';
       if(msg)msg.textContent='';
@@ -2446,7 +2446,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       if(!r.ok)throw Error(data.message||'Erreur serveur '+r.status);
       const events=extract(data).filter(e=>e&&(e.title||e.name));
       if(!events.length){grid.innerHTML='<div class="empty-card"><strong>Aucun événement publié pour le moment.</strong></div>';return;}
-      grid.innerHTML=events.map(e=>'<article class="event-card"><div class="event-body"><h3 class="event-title">'+esc(e.title||e.name)+'</h3><p class="event-date">'+esc(e.eventDate||e.date||'Date à confirmer')+'</p><p class="event-place">'+esc(e.venue||e.location||'Lieu à confirmer')+'</p></div></article>').join('');
+      const friendlyDate=value=>{if(!value)return 'Date à confirmer';const parsed=new Date(value);return Number.isNaN(parsed.getTime())?'Date à confirmer':new Intl.DateTimeFormat('fr-FR',{day:'2-digit',month:'long',year:'numeric'}).format(parsed);};
+      grid.innerHTML=events.map(e=>'<article class="event-card"><div class="event-body"><h3 class="event-title">'+esc(e.title||e.name)+'</h3><p class="event-date">'+esc(friendlyDate(e.eventDate||e.event_date||e.date))+'</p><p class="event-place">'+esc(e.venue||e.location||'Lieu à confirmer')+'</p></div></article>').join('');
       const hero=$('heroEvents');if(hero)hero.innerHTML='<div class="hero-events-empty"><strong>'+events.length+' événement(s) disponible(s)</strong><span>Le catalogue est chargé.</span></div>';
     }catch(e){
       grid.innerHTML='<div class="empty-card"><strong>Le catalogue ne répond pas.</strong><p>'+esc(e.message)+'</p><button type="button" class="btn btn-outline" id="bpRetryCatalog">Réessayer</button></div>';
@@ -2497,10 +2498,21 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   const d=$('authDialog');if(!d)return;
   if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
  }
+ function humanMessage(value,fallback){
+  if(typeof value==='string'&&value.trim())return value.trim();
+  if(typeof value==='number')return String(value);
+  if(Array.isArray(value)){const parts=value.map(item=>humanMessage(item,'')).filter(Boolean);return parts.join(' · ')||fallback;}
+  if(value&&typeof value==='object'){
+   for(const key of ['message','error','detail','details','description','title']){
+    const result=humanMessage(value[key],'');if(result)return result;
+   }
+  }
+  return fallback;
+ }
  async function post(path,payload){
   const r=await fetch('/api'+path,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),cache:'no-store'});
   const data=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(data.message||data.error||'Erreur serveur ('+r.status+').');
+  if(!r.ok)throw new Error(humanMessage(data.message,'')||humanMessage(data.error,'')||'Erreur serveur ('+r.status+').');
   return data;
  }
  async function submit(e){
