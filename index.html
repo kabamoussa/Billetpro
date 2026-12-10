@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#080d18" />
   <meta name="description" content="BilletPro — découvrez les événements, réservez vos places et retrouvez vos billets au même endroit." />
   <title>BilletPro — Vos événements, vos billets</title>
@@ -1318,15 +1318,91 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
   body[data-mobile-active-tab="account"] #evenements { display:none !important; }
 }
 </style>
+
+<style id="billetpro-responsive-accessibility-audit">
+/* Responsive + accessibilité : couche de finition, sans modifier l'identité visuelle */
+html{max-width:100%;overflow-x:clip;scroll-padding-top:1rem}
+body{max-width:100%;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+main,header,footer,section,article,aside,nav,dialog,form{min-width:0}
+img,svg,video,canvas,iframe{max-width:100%}
+img{height:auto}
+button,input,select,textarea{max-width:100%;min-width:0}
+input,select,textarea{font-size:16px}
+button,a,[role="button"],input[type="checkbox"],input[type="radio"]{touch-action:manipulation}
+:where(button,a,[role="button"],input,select,textarea,summary,[tabindex]):focus-visible{
+ outline:3px solid #b78316!important;outline-offset:3px!important;box-shadow:0 0 0 4px #d6b45f35!important
+}
+.bp-skip-link{position:fixed;z-index:10000;top:10px;left:10px;transform:translateY(-160%);padding:12px 16px;border-radius:10px;background:#0f1b33;color:#fff;font-weight:800;box-shadow:0 8px 24px #0003}
+.bp-skip-link:focus{transform:translateY(0);outline:3px solid #d6b45f;outline-offset:3px}
+#mainContent:focus{outline:none}
+button,.btn,.chip,.mobile-bottom-nav button,.mobile-shortcut,.modal-close,.desktop-nav a,.desktop-nav-action{min-height:44px}
+.desktop-nav a,.desktop-nav-action{display:inline-flex;align-items:center;justify-content:center;padding:8px 4px}
+.mobile-bottom-nav button{min-height:48px;padding:7px 4px}
+.field input,.field select,.field textarea,.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea,
+.search-input input,.search-form select{width:100%;max-width:100%;min-width:0;font-size:16px;min-height:48px}
+textarea{resize:vertical}
+.search-form,.field,.admin-form-grid,.collection-form-grid,.vote-option-row,.ticket-choice,.ticket-choice-actions{min-width:0;max-width:100%}
+.search-form>*{min-width:0}
+.events-grid,.home-community-grid,.admin-form-grid,.collection-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.event-card,.home-community-card,.admin-panel,.modal-card,.account-content{min-width:0;max-width:100%}
+.event-image,.home-community-card img,.collection-image,.collection-beneficiary-photo,.vote-candidate-photo{max-width:100%;object-fit:cover}
+.modal,.modal[open]{box-sizing:border-box;max-width:min(94vw,900px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.modal-card{width:100%;max-width:100%;max-height:none;overflow:visible}
+#accountDialog.modal,#collectionDialog.modal,#voteDialog.modal{max-width:min(94vw,900px)}
+table{max-width:100%;border-collapse:collapse}
+pre,code{max-width:100%;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:760px){
+ .site-header{min-width:0;flex-wrap:wrap;gap:10px}
+ .desktop-nav{min-width:0;max-width:100%;flex-wrap:wrap;gap:6px 12px}
+ .header-actions{min-width:0;max-width:100%;flex-wrap:wrap}
+ .search-band{min-width:0;max-width:100%}
+ .search-form{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+ .search-form select{max-width:100%;width:100%}
+ .events-grid,.home-community-grid,.admin-form-grid,.collection-form-grid{grid-template-columns:minmax(0,1fr)}
+ .section-heading,.admin-heading,.mobile-section-head,.home-community-title{align-items:flex-start;flex-wrap:wrap;gap:10px}
+ .event-card{width:100%;min-width:0}
+ .mobile-app-screen{min-width:0;width:100%;max-width:100%;overflow-wrap:anywhere}
+ .mobile-ticket{grid-template-columns:minmax(0,1fr) minmax(88px,104px)}
+ .mobile-ticket-info,.ticket-qr-wrap{min-width:0}
+ .mobile-bottom-nav{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .footer,.footer-bottom,.support-contact{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:420px){
+ .mobile-ticket{grid-template-columns:minmax(0,1fr) 88px;gap:8px;padding:11px}
+ .ticket-qr{width:84px;height:84px}
+ .ticket-qr canvas,.ticket-qr img{max-width:76px!important}
+ .mobile-bottom-nav button{font-size:10px;overflow-wrap:anywhere}
+ .section,.organizer-section,.how-section{padding-left:16px;padding-right:16px}
+ .modal-card{padding-left:16px!important;padding-right:16px!important}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .site-header{height:auto;min-height:76px;flex-wrap:wrap;row-gap:10px}
+ .desktop-nav{flex:1 1 100%;order:3;justify-content:center;flex-wrap:wrap}
+ .header-actions{flex-wrap:wrap}
+ .hero,.how-section{min-width:0}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+ .hero-art,.hero-events{min-width:0;max-width:100%}
+ .search-band{grid-template-columns:minmax(0,1fr);gap:14px}
+ .search-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.55fr) auto}
+ .events-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+
 </head>
 <body data-mobile-active-tab="home">
+  <a class="bp-skip-link" href="#mainContent">Aller au contenu principal</a>
   <div class="announcement"><span class="pulse"></span> La billetterie qui rapproche la Guinée de ses événements</div>
   <header class="site-header">
     <a class="brand" href="#accueil" aria-label="BilletPro accueil"><span class="brand-mark">B<span>+</span></span><span>Billet<span class="gold">Pro</span></span></a>
     <nav class="desktop-nav" aria-label="Navigation principale"><a href="#evenements">Événements</a><button type="button" class="desktop-nav-action" data-mobile-action="votes">E-votes</button><button type="button" class="desktop-nav-action" data-mobile-action="collections">Collectes</button><a href="#comment">Comment ça marche</a><a href="#organisateurs">Organisateurs</a></nav>
     <div class="header-actions"><button class="btn btn-ghost" id="loginOpen" type="button">Connexion</button><button class="btn btn-gold hidden" id="headerScannerOpen" type="button" hidden>Scanner QR</button><button class="btn btn-gold" id="registerOpen" type="button">Créer un compte <span>↗</span></button><button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button></div>
   </header>
-  <main>
+  <main id="mainContent" tabindex="-1">
 
 <section class="mobile-app-home" id="mobileAppHome">
   <div class="mobile-profile">
