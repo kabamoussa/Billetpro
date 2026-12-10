@@ -14,11 +14,10 @@ export default async function handler(req, res) {
 
     // Server-to-server fetches do not inherit the visitor's Origin automatically.
     // Forward the exact Vercel preview/production origin for Railway's CORS allow-list.
-    const forwardedHost = req.headers["x-forwarded-host"] || req.headers.host;
-    const forwardedProto = req.headers["x-forwarded-proto"] || "https";
-    const requestOrigin = req.headers.origin ||
-      (forwardedHost ? `${forwardedProto}://${String(forwardedHost).split(",")[0].trim()}` : "");
-    if (requestOrigin) headers.origin = requestOrigin;
+    // Railway validates the configured public frontend origin. This proxy is a
+    // same-project server-side bridge, so use the canonical production origin;
+    // browser preview hosts never need to be added to Railway CORS one by one.
+    headers.origin = "https://billetpro.vercel.app";
 
     const chunks = [];
     for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
