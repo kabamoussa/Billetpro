@@ -28,8 +28,8 @@ test("authentication controls and recovery actions exist", () => {
 });
 
 test("login accepts existing passwords while registration enforces backend minimum", () => {
-  assert.match(html, /authPassword'\)\.minLength=reg\?8:0/);
-  assert.match(html, /visibleField\('authPassword',reg\|\|mode==='login'\)/);
+  assert.ok(html.includes("$('authPassword').minLength=reg?8:0"));
+  assert.ok(html.includes("visibleField('authPassword',reg||mode==='login')"));
 });
 
 test("same-origin proxy forwards the admin bootstrap header", () => {
