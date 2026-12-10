@@ -2400,5 +2400,65 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 }
 </style>
 <script src="/offline-scanner.js" defer></script>
+
+<script id="billetpro-interaction-and-catalog-safety-net">
+(function(){
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const openLogin=()=>{
+    if(typeof window.openBilletProAuth==='function'){window.openBilletProAuth('login');return;}
+    const d=$('authDialog');if(!d)return;
+    if(typeof d.showModal==='function'&&!d.open)d.showModal();else d.setAttribute('open','');
+  };
+  async function openVotesFallback(){
+    if(typeof window.__bpOpenVotes==='function'){window.__bpOpenVotes();return;}
+    if(typeof window.openBilletProVotes==='function'){window.openBilletProVotes();return;}
+    const d=$('voteDialog'),list=$('voteList'),msg=$('voteListMessage');
+    if(!d||!list){alert('Le module E-votes est momentanément indisponible.');return;}
+    $('voteListView')?.classList.remove('hidden');$('voteDetailView')?.classList.add('hidden');
+    if(!d.open&&typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');
+    if(msg)msg.textContent='Chargement des scrutins…';
+    list.innerHTML='<div class="vote-empty">Chargement des scrutins…</div>';
+    try{
+      const r=await fetch('/api/votes',{headers:{accept:'application/json'},cache:'no-store'});
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok)throw Error(data.message||'Erreur serveur '+r.status);
+      const items=Array.isArray(data.votes)?data.votes:[];
+      list.innerHTML=items.length?items.map(v=>'<article class="vote-card"><h3>'+esc(v.title||v.name||'Scrutin')+'</h3><p>'+esc(v.description||'')+'</p><span>'+esc(v.status==='CLOSED'?'Clôturé':'Ouvert')+'</span></article>').join(''):'<div class="vote-empty">Aucun scrutin publié pour le moment.</div>';
+      if(msg)msg.textContent='';
+    }catch(e){list.innerHTML='<div class="vote-empty">Impossible de charger les E-votes : '+esc(e.message)+'</div>';if(msg)msg.textContent='Vérifiez votre connexion puis réessayez.';}
+  }
+  function extract(data){
+    if(Array.isArray(data))return data;
+    for(const v of [data?.events,data?.data?.events,data?.items,data?.results,data?.data])if(Array.isArray(v))return v;
+    return [];
+  }
+  async function retryCatalog(){
+    const grid=$('eventsGrid');if(!grid)return;
+    if(!grid.textContent.includes('Chargement des événements'))return;
+    try{
+      const r=await fetch('/api/events',{headers:{accept:'application/json'},cache:'no-store'});
+      const data=await r.json().catch(()=>({}));
+      if(!r.ok)throw Error(data.message||'Erreur serveur '+r.status);
+      const events=extract(data).filter(e=>e&&(e.title||e.name));
+      if(!events.length){grid.innerHTML='<div class="empty-card"><strong>Aucun événement publié pour le moment.</strong></div>';return;}
+      grid.innerHTML=events.map(e=>'<article class="event-card"><div class="event-body"><h3 class="event-title">'+esc(e.title||e.name)+'</h3><p class="event-date">'+esc(e.eventDate||e.date||'Date à confirmer')+'</p><p class="event-place">'+esc(e.venue||e.location||'Lieu à confirmer')+'</p></div></article>').join('');
+      const hero=$('heroEvents');if(hero)hero.innerHTML='<div class="hero-events-empty"><strong>'+events.length+' événement(s) disponible(s)</strong><span>Le catalogue est chargé.</span></div>';
+    }catch(e){
+      grid.innerHTML='<div class="empty-card"><strong>Le catalogue ne répond pas.</strong><p>'+esc(e.message)+'</p><button type="button" class="btn btn-outline" id="bpRetryCatalog">Réessayer</button></div>';
+      $('bpRetryCatalog')?.addEventListener('click',retryCatalog);
+    }
+  }
+  document.addEventListener('click',function(ev){
+    const target=ev.target.closest('#mobileHomeAuth,#loginOpen,#registerOpen,[data-mobile-action="votes"]');
+    if(!target)return;
+    if(target.matches('[data-mobile-action="votes"]')){ev.preventDefault();ev.stopImmediatePropagation();openVotesFallback();}
+    else{ev.preventDefault();ev.stopImmediatePropagation();if(target.id==='registerOpen'&&typeof window.openBilletProAuth==='function')window.openBilletProAuth('register');else openLogin();}
+  },true);
+  document.addEventListener('DOMContentLoaded',()=>setTimeout(retryCatalog,5000));
+})();
+</script>
+
 </body>
 </html>
