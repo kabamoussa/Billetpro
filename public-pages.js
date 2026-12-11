@@ -133,6 +133,20 @@
     const target=new URL(link.href,location.origin);if(target.origin!==location.origin)return;
     event.preventDefault();navigate(target.href);
   });
+  document.addEventListener('click',event=>{
+    if(document.body.classList.contains('bp-page-route')){
+      const tab=event.target.closest('#mobileBottomNav [data-mobile-tab]');
+      if(tab){navigate('/');return;}
+      const hashLink=event.target.closest('a[href^="#"]');
+      if(hashLink){
+        const id=decodeURIComponent(hashLink.getAttribute('href').slice(1));
+        if(id&&document.getElementById(id)){
+          event.preventDefault();navigate('/#'+encodeURIComponent(id));
+          setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'auto',block:'start'}),0);
+        }
+      }
+    }
+  });
   document.addEventListener('submit',event=>{
     if(event.target&&event.target.id==='searchForm'){
       const query=$('#searchInput')?.value.trim()||'',category=$('#categoryFilter')?.value||'';
