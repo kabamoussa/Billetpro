@@ -38,6 +38,20 @@ test("same-origin proxy forwards the admin bootstrap header", () => {
   assert.match(proxy, /authorization/);
 });
 
+test("frontend API calls use the same-origin Vercel proxy on previews and production", () => {
+  assert.match(html, /window\.BILLETPRO_API_URL\s*=\s*""/);
+  assert.match(html, /window\.BILLETPRO_API_URL\s*\?\?/);
+  assert.match(proxy, /fetch\(BACKEND\s*\+\s*path/);
+  assert.match(proxy, /headers\.origin\s*=\s*"https:\/\/billetpro\.vercel\.app"/);
+});
+
+test("authentication has one submit controller and opens the account after server confirmation", () => {
+  assert.equal((html.match(/id="billetpro-independent-auth-controller"/g) || []).length, 0);
+  assert.match(html, /function authSubmit\(e\)/);
+  assert.match(html, /await openAccount\('orders'\)/);
+  assert.match(html, /localStorage\.setItem\('bp_token',state\.token\)/);
+});
+
 test("candidate photos expose useful alternative text", () => {
   assert.match(html, /Photo du candidat/);
 });
