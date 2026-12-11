@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#080d18" />
   <meta name="description" content="BilletPro — découvrez les événements, réservez vos places et retrouvez vos billets au même endroit." />
   <title>BilletPro — Vos événements, vos billets</title>
@@ -958,6 +958,7 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
 
 </head>
 <body>
+<a class="skip-to-content" href="#evenements">Passer au contenu principal</a>
   <div class="announcement"><span class="pulse"></span> La billetterie qui rapproche la Guinée de ses événements</div>
   <header class="site-header">
     <a class="brand" href="#accueil" aria-label="BilletPro accueil"><span class="brand-mark">B<span>+</span></span><span>Billet<span class="gold">Pro</span></span></a>
@@ -1592,5 +1593,113 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
 }
 </style>
+
+<style id="billetpro-ux-accessibility-refresh">
+/* Responsive UX and accessibility layer — preserves BilletPro navy/gold visual identity */
+html{max-width:100%;overflow-x:clip;scroll-padding-top:1rem}
+body{width:100%;max-width:100%;overflow-x:clip}
+*,*::before,*::after{min-width:0}
+img,video,canvas,svg{max-width:100%;height:auto}
+button,a,input,select,textarea{touch-action:manipulation}
+button:not(.chip),.btn,.modal-close,.account-tab,.mobile-bottom-nav button{min-height:44px}
+input,select,textarea{max-width:100%;font-size:16px}
+textarea{width:100%;resize:vertical}
+button:disabled,[aria-disabled="true"]{cursor:not-allowed;opacity:.58}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{
+ outline:3px solid #bd8900!important;outline-offset:3px!important;
+ box-shadow:0 0 0 4px #d6b45f35!important
+}
+:where(a,button,input,select,textarea,[tabindex]):focus:not(:focus-visible){outline:none}
+a,button{ -webkit-tap-highlight-color:#d6b45f35 }
+p,li,label,.event-place,.event-date,.form-message,.account-content,.collection-meta,
+.vote-meta,.footer-bottom,.organizer-section p,.steps p{
+ overflow-wrap:anywhere;word-break:normal
+}
+.event-card,.collection-card,.vote-item,.admin-stat,.admin-module-panel,
+.search-band,.organizer-stat,.trust-strip>div{min-width:0}
+.event-image,.event-detail-image,.collection-image,.collection-beneficiary-photo,
+.vote-candidate-photo{max-width:100%;object-fit:cover;object-position:center}
+.search-form>*{min-width:0}
+.search-input input{min-width:0;font-size:16px}
+.field input,.field textarea,.field select,
+.collection-form-grid input,.vote-option-input{width:100%;min-width:0;font-size:16px}
+.modal,.modal-card,.account-card,.collection-modal,.vote-modal{min-width:0;max-width:100%}
+.modal-card{max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+.ticket-choice{gap:12px;flex-wrap:wrap}
+.ticket-choice button{min-height:44px;flex:0 0 auto}
+.collection-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.collection-form-grid>*{min-width:0}
+#collectionDialog .collection-modal,#voteDialog .vote-modal,
+#accountDialog .account-card{overscroll-behavior:contain;scrollbar-gutter:stable}
+#mobileBottomNav{padding-bottom:env(safe-area-inset-bottom)}
+#mobileBottomNav button{min-width:44px;min-height:48px;white-space:normal}
+.events-grid{max-width:100%;overscroll-behavior-x:contain}
+.skip-to-content{
+ position:fixed;top:8px;left:8px;z-index:1000;transform:translateY(-160%);
+ padding:12px 16px;background:#080d18;color:#fff;border:2px solid #d6b45f;
+ border-radius:8px;font-weight:700
+}
+.skip-to-content:focus{transform:translateY(0)}
+@media(max-width:900px){
+ .site-header{padding-inline:clamp(14px,3vw,28px)}
+ .desktop-nav{gap:clamp(10px,2vw,18px);flex-wrap:wrap}
+ .header-actions{flex-wrap:wrap}
+ .hero,.how-section{grid-template-columns:minmax(0,1fr);gap:32px}
+ .hero-art{justify-self:center;max-width:min(100%,520px)}
+ .how-visual{width:100%;max-width:520px;margin-inline:auto}
+ .organizer-section{flex-wrap:wrap}
+ .organizer-stat{min-width:min(100%,250px)}
+ .trust-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .section{padding-inline:clamp(18px,5vw,28px)}
+ .section-heading{align-items:flex-start;gap:16px;flex-wrap:wrap}
+ .search-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .search-form select,.search-form button{width:100%;max-width:none;min-height:46px}
+ .search-input{min-height:46px}
+ .hero-buttons{flex-wrap:wrap;gap:14px}
+ .hero-proof{font-size:12px;line-height:1.5}
+ .category-row{gap:8px}
+ .chip{min-height:40px;padding:10px 14px;font-size:12px}
+ .events-grid>.event-card{flex-basis:min(88%,360px);min-width:min(88%,360px)}
+ .event-date,.event-place,.event-open,.catalog-note{font-size:12px;line-height:1.5}
+ .event-body{padding:16px}
+ .how-section{padding:56px clamp(18px,5vw,28px)}
+ .organizer-section{padding:54px clamp(18px,5vw,28px)}
+ .organizer-stat{width:100%;min-width:0}
+ .trust-strip{grid-template-columns:minmax(0,1fr);padding:28px 20px}
+ .footer-bottom{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;line-height:1.6}
+ .collection-form-grid,.vote-option-row{grid-template-columns:minmax(0,1fr)}
+ .ticket-choice{align-items:flex-start}
+ .ticket-choice button{width:100%}
+ .modal{width:calc(100vw - 20px);max-width:calc(100vw - 20px)}
+ .modal-card{padding:24px 18px;max-height:88dvh}
+ #checkoutDialog .modal-card{padding:24px 18px}
+ .event-modal #eventDetail{padding-inline:18px}
+}
+@media(max-width:420px){
+ .site-header{padding-inline:10px}
+ .brand{font-size:15px;gap:7px}
+ .header-actions .btn{font-size:12px;padding:10px 9px}
+ .hero{padding-inline:18px}
+ .hero h1{font-size:clamp(34px,10vw,42px);overflow-wrap:anywhere}
+ .hero-art{height:235px}
+ .floating-ticket{width:min(170px,58vw)}
+ .section h2,.how-copy h2,.organizer-section h2{font-size:clamp(27px,8vw,36px)}
+ .admin-stats{grid-template-columns:minmax(0,1fr)!important}
+ #accountDialog .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .modal-card,#accountDialog .account-card,#collectionDialog .collection-modal,#voteDialog .vote-modal{
+  max-height:calc(100dvh - 16px)!important;overflow-y:auto!important
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .btn:hover,.event-card:hover{transform:none!important}
+}
+</style>
+
 </body>
 </html>
