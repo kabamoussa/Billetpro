@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/evenements/:eventId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/reservation/:eventId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
