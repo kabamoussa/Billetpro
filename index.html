@@ -2553,7 +2553,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(d.verificationRequired){setMode('verify');say(d.message||'Saisissez le code envoyé par e-mail.');return;}
     if(!d.token||!d.user)throw new Error('Le serveur n’a pas confirmé la connexion.');
     localStorage.setItem('bp_token',d.token);localStorage.setItem('bp_user',JSON.stringify(d.user));
-    say('Connexion réussie. Ouverture de votre espace…');dialog.close();window.location.assign('/?bp_open_account=1');return;
+    say('Connexion réussie. Ouverture de votre espace…');document.getElementById('authDialog')?.close();window.location.assign('/?bp_open_account=1');return;
    }
    if(mode==='register'){
     const d=await post('/auth/register',{name:($('authName')?.value||'').trim(),email,password});
@@ -2563,7 +2563,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const d=await post('/auth/verify-email',{email,code:($('authVerificationCode')?.value||'').trim()});
     if(!d.token||!d.user)throw new Error('Code reçu, mais la session n’a pas été confirmée.');
     localStorage.setItem('bp_token',d.token);localStorage.setItem('bp_user',JSON.stringify(d.user));
-    say('Adresse validée. Ouverture de votre espace…');dialog.close();window.location.assign('/?bp_open_account=1');return;
+    say('Adresse validée. Ouverture de votre espace…');document.getElementById('authDialog')?.close();window.location.assign('/?bp_open_account=1');return;
    }
    if(mode==='forgot'){
     const d=await post('/auth/forgot-password',{email});
