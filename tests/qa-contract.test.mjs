@@ -5,7 +5,7 @@ import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const proxy = readFileSync(new URL("../api/[...path].js", import.meta.url), "utf8");
-const nestedApiPrefixes = ["auth", "admin", "organizer", "orders", "events", "tickets", "votes", "wallet", "collections", "webhooks"];
+const nestedApiPrefixes = ["auth", "organizer", "tickets", "wallet", "webhooks"];
 const nestedProxies = Object.fromEntries(nestedApiPrefixes.map(prefix => [prefix, readFileSync(new URL("../api/" + prefix + "/[...path].js", import.meta.url), "utf8")]));
 
 test("mobile viewport permits user zoom", () => {
@@ -50,7 +50,8 @@ test("frontend API calls use the same-origin Vercel proxy on previews and produc
     assert.match(nestedProxies[prefix], new RegExp('path\\.startsWith\\("/api/' + prefix + '/"\\)'));
   }
   for (const file of [
-    "../api/events/[id]/image.js", "../api/orders/[id]/status.js",
+    "../api/events/[id].js", "../api/events/[id]/image.js", "../api/orders/[id]/status.js",
+    "../api/collections/[id].js", "../api/votes/[id].js",
     "../api/collections/[id]/contributions.js", "../api/collections/[id]/close.js",
     "../api/votes/[id]/purchases.js", "../api/votes/[id]/price.js",
     "../api/votes/[id]/close.js", "../api/votes/[id]/ballots.js",
