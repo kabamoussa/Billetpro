@@ -354,6 +354,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function startEventCarousel(){if(eventCarouselTimer)clearInterval(eventCarouselTimer);const grid=$('#eventsGrid');if(!grid||grid.children.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(max-width:900px), (pointer:coarse)').matches)return;eventCarouselTimer=setInterval(()=>{if(document.hidden||grid.matches(':hover'))return;const card=grid.querySelector('.event-card');if(!card)return;const step=card.getBoundingClientRect().width+18;const atEnd=grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-8;grid.scrollTo({left:atEnd?0:grid.scrollLeft+step,behavior:'smooth'});},9000);}
     // Charger le catalogue dès que les fonctions de rendu sont prêtes, avant les branchements secondaires de l'interface.
   loadEvents();
+  // Après une authentification réussie, rouvrir l’espace client après le rechargement.
+  if(new URLSearchParams(location.search).get('bp_open_account')==='1' && state.token){
+    history.replaceState({},'',location.pathname+location.hash);
+    setTimeout(()=>openAccount('orders'),0);
+  }
   function filterEvents(){const q=$('#searchInput').value.trim().toLocaleLowerCase('fr');const c=$('#categoryFilter').value.toLocaleLowerCase('fr');const list=state.events.filter(e=>(!q||`${e.title} ${e.description||''} ${e.venue||''}`.toLocaleLowerCase('fr').includes(q))&&(!c||String(e.category||'').toLocaleLowerCase('fr').includes(c)));renderEvents(list);}
   function setAuthMode(mode){
     state.authMode=mode;window.__billetProAuthMode=mode;
@@ -2548,7 +2553,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(d.verificationRequired){setMode('verify');say(d.message||'Saisissez le code envoyé par e-mail.');return;}
     if(!d.token||!d.user)throw new Error('Le serveur n’a pas confirmé la connexion.');
     localStorage.setItem('bp_token',d.token);localStorage.setItem('bp_user',JSON.stringify(d.user));
-    say('Connexion réussie. Ouverture de votre espace…');location.reload();return;
+    say('Connexion réussie. Ouverture de votre espace…');dialog.close();window.location.assign('/?bp_open_account=1');return;
    }
    if(mode==='register'){
     const d=await post('/auth/register',{name:($('authName')?.value||'').trim(),email,password});
@@ -2558,7 +2563,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const d=await post('/auth/verify-email',{email,code:($('authVerificationCode')?.value||'').trim()});
     if(!d.token||!d.user)throw new Error('Code reçu, mais la session n’a pas été confirmée.');
     localStorage.setItem('bp_token',d.token);localStorage.setItem('bp_user',JSON.stringify(d.user));
-    say('Adresse validée. Ouverture de votre espace…');location.reload();return;
+    say('Adresse validée. Ouverture de votre espace…');dialog.close();window.location.assign('/?bp_open_account=1');return;
    }
    if(mode==='forgot'){
     const d=await post('/auth/forgot-password',{email});
