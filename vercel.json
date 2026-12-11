@@ -1,0 +1,44 @@
+{
+  "rewrites": [
+    {
+      "source": "/evenements/:eventId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/reservation/:eventId",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/evenements",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/recherche",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/aide",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/organisateurs",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/conditions",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/confidentialite",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/mentions-legales",
+      "destination": "/index.html"
+    }
+  ]
+}
