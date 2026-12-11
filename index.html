@@ -168,10 +168,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #f2bd35;outline-offset:3p
       }
     };
   </script>
-  <script>window.BILLETPRO_API_URL = "";</script>
+  <script>window.BILLETPRO_API_URL = "https://billetpro-backend-production.up.railway.app";</script>
   <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const API = String(window.BILLETPRO_API_URL || '').replace(/\/$/, '');
+  const API = String(window.BILLETPRO_API_URL || 'https://billetpro-backend-production.up.railway.app').replace(/\/$/, '');
   const $ = (s, root=document) => root.querySelector(s);
   const qsa = (s, root=document) => [...root.querySelectorAll(s)];
   const safeStoredUser = (() => { try { return JSON.parse(localStorage.getItem('bp_user') || 'null'); } catch (_) { localStorage.removeItem('bp_user'); return null; } })();
