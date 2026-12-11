@@ -2407,6 +2407,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <script id="billetpro-interaction-and-catalog-safety-net">
 (function(){
   'use strict';
+  const API=String(window.BILLETPRO_API_URL||'https://billetpro-backend-production.up.railway.app').replace(/\/$/,'');
   const $=id=>document.getElementById(id);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const openLogin=()=>{
@@ -2424,7 +2425,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     if(msg)msg.textContent='Chargement des scrutins…';
     list.innerHTML='<div class="vote-empty">Chargement des scrutins…</div>';
     try{
-      const r=await fetch('/api/votes',{headers:{accept:'application/json'},cache:'no-store'});
+      const r=await fetch(`${API}/api/votes`,{headers:{accept:'application/json'},cache:'no-store'});
       const data=await r.json().catch(()=>({}));
       if(!r.ok)throw Error((typeof data.message==='string'&&data.message.trim())?data.message:'Erreur serveur '+r.status);
       const items=Array.isArray(data.votes)?data.votes:[];
@@ -2441,7 +2442,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
     const grid=$('eventsGrid');if(!grid)return;
     if(!grid.textContent.includes('Chargement des événements'))return;
     try{
-      const r=await fetch('/api/events',{headers:{accept:'application/json'},cache:'no-store'});
+      const r=await fetch(`${API}/api/events`,{headers:{accept:'application/json'},cache:'no-store'});
       const data=await r.json().catch(()=>({}));
       if(!r.ok)throw Error(data.message||'Erreur serveur '+r.status);
       const events=extract(data).filter(e=>e&&(e.title||e.name));
@@ -2468,6 +2469,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <script id="billetpro-independent-auth-controller">
 (function(){
  'use strict';
+   const API=String(window.BILLETPRO_API_URL||'https://billetpro-backend-production.up.railway.app').replace(/\/$/,'');
  const $=id=>document.getElementById(id);
  let mode='login';
  const visible=(id,on)=>{const n=$(id);if(!n)return;n.classList.toggle('hidden',!on);n.hidden=!on;};
@@ -2510,7 +2512,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   return fallback;
  }
  async function post(path,payload){
-  const r=await fetch('/api'+path,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),cache:'no-store'});
+  const r=await fetch(`${API}/api${path}`,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),cache:'no-store'});
   const data=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(humanMessage(data.message,'')||humanMessage(data.error,'')||'Erreur serveur ('+r.status+').');
   return data;
