@@ -81,6 +81,12 @@ test("public routes include catalog, search, contact, help, organizers and legal
   assert.ok(vercel.rewrites.some(rule => rule.source === "/:path*"));
 });
 
+test("malformed deep links are handled without decoding the pathname twice", () => {
+  assert.match(pages, /const pathNow=\(\)=>location\.pathname\.replace/);
+  assert.match(pages, /try\{eventId=decodeURIComponent\(path\.split\('\/'\)\.pop\(\)\|\|''\);\}\\s*catch/);
+  assert.match(pages, /if\(!eventId\)\{routePage\.innerHTML=notFoundPage\(\);return;\}/);
+});
+
 test("routed event search prevents the browser native form reload", () => {
   assert.match(pages, /if\(event\.target&&event\.target\.id==='searchForm'\)\{\s*event\.preventDefault\(\)/);
 });
