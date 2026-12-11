@@ -2,7 +2,7 @@
 const BACKEND = "https://billetpro-backend-production.up.railway.app";
 export default async function handler(req, res) {
   const path = req.url || "/";
-  if (!path.startsWith("/api/api/votes/:id/ballots/")) return res.status(404).json({ success:false, message:"Route introuvable" });
+  if (!path.startsWith("/api/votes/")) return res.status(404).json({ success:false, message:"Route introuvable" });
   try {
     const headers = {};
     for (const name of ["accept","content-type","authorization","x-admin-bootstrap-token"]) if (req.headers[name]) headers[name]=req.headers[name];
