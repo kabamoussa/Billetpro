@@ -5,6 +5,8 @@ import vm from "node:vm";
 
 const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const proxy = readFileSync(new URL("../api/[...path].js", import.meta.url), "utf8");
+const nestedApiPrefixes = ["auth", "admin", "organizer", "orders", "events", "tickets", "votes", "wallet", "collections", "webhooks"];
+const nestedProxies = Object.fromEntries(nestedApiPrefixes.map(prefix => [prefix, readFileSync(new URL("../api/" + prefix + "/[...path].js", import.meta.url), "utf8")]));
 
 test("mobile viewport permits user zoom", () => {
   assert.match(html, /name="viewport"[^>]*initial-scale=1/);
@@ -43,6 +45,10 @@ test("frontend API calls use the same-origin Vercel proxy on previews and produc
   assert.match(html, /window\.BILLETPRO_API_URL\s*\?\?/);
   assert.match(proxy, /fetch\(BACKEND\s*\+\s*path/);
   assert.match(proxy, /headers\.origin\s*=\s*"https:\/\/billetpro\.vercel\.app"/);
+  for (const prefix of nestedApiPrefixes) {
+    assert.match(nestedProxies[prefix], new RegExp("fetch\\(BACKEND \\+ path"));
+    assert.match(nestedProxies[prefix], new RegExp('path\\.startsWith\\("/api/' + prefix + '/"\\)'));
+  }
 });
 
 test("authentication has one submit controller and opens the account after server confirmation", () => {
