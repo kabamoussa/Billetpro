@@ -81,6 +81,10 @@ test("public routes include catalog, search, contact, help, organizers and legal
   assert.ok(vercel.rewrites.some(rule => rule.source === "/:path*"));
 });
 
+test("routed event search prevents the browser native form reload", () => {
+  assert.match(pages, /if\(event\.target&&event\.target\.id==='searchForm'\)\{\s*event\.preventDefault\(\)/);
+});
+
 test("contact and newsletter forms only show success after successful server responses", () => {
   assert.match(pages, /postPublicForm\('\/api\/contact'/);
   assert.match(pages, /postPublicForm\('\/api\/newsletter'/);
