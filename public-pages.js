@@ -8,7 +8,7 @@
   const eventsMarker=document.createComment('BilletPro events section original position');
   searchBand.parentNode.insertBefore(searchMarker,searchBand);
   eventsSection.parentNode.insertBefore(eventsMarker,eventsSection);
-  const pathNow=()=>decodeURI(location.pathname.replace(/\/+$/,'')||'/');
+  const pathNow=()=>location.pathname.replace(/\/+$/,'')||'/';
   const pageShell=(kicker,title,lead,body)=>'<section class="bp-page-container"><div class="bp-page-kicker">'+kicker+'</div><h1>'+title+'</h1><p class="bp-page-lead">'+lead+'</p>'+body+'</section>';
   const setActive=path=>{
     document.querySelectorAll('.desktop-nav [data-bp-route],.bp-footer-links [data-bp-route]').forEach(link=>{
@@ -114,7 +114,13 @@
       if(category){category.value=params.get('category')||'';category.dispatchEvent(new Event('change',{bubbles:true}));}
       return;
     }
-    if(path.startsWith('/reservation/')||/^\/evenements\/[^/]+$/.test(path)){openEventRoute(decodeURIComponent(path.split('/').pop()||''));return;}
+    if(path.startsWith('/reservation/')||/^\/evenements\/[^/]+$/.test(path)){
+      let eventId='';
+      try{eventId=decodeURIComponent(path.split('/').pop()||'');}
+      catch(_error){routePage.innerHTML=notFoundPage();return;}
+      if(!eventId){routePage.innerHTML=notFoundPage();return;}
+      openEventRoute(eventId);return;
+    }
     if(path==='/contact')routePage.innerHTML=contactPage();
     else if(path==='/aide')routePage.innerHTML=helpPage();
     else if(path==='/organisateurs')routePage.innerHTML=organizerPage();
