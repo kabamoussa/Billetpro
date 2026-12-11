@@ -2420,6 +2420,39 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  .mobile-app-home{padding:24px 26px}
  .mobile-shortcut{min-height:120px}
 }
+
+/* Correctif de défilement — version stable */
+html {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: clip !important;
+  overflow-y: scroll !important;
+  overscroll-behavior-y: auto !important;
+}
+body {
+  height: auto !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  position: relative !important;
+}
+main,
+#routePage,
+#mobileAppHome,
+.mobile-app-home,
+.mobile-app-screen:not(.bp-mobile-hidden) {
+  height: auto !important;
+  max-height: none !important;
+  overflow-y: visible !important;
+}
+body.bp-page-route #routePage {
+  min-height: calc(100dvh - 180px) !important;
+}
+@media (max-width: 900px) {
+  body { padding-bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
+}
+
 </style>
 <script src="/offline-scanner.js" defer></script>
 
