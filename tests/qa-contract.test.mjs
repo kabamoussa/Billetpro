@@ -49,6 +49,13 @@ test("frontend API calls use the same-origin Vercel proxy on previews and produc
     assert.match(nestedProxies[prefix], new RegExp("fetch\\(BACKEND \\+ path"));
     assert.match(nestedProxies[prefix], new RegExp('path\\.startsWith\\("/api/' + prefix + '/"\\)'));
   }
+  for (const file of [
+    "../api/events/[id]/image.js", "../api/orders/[id]/status.js",
+    "../api/collections/[id]/contributions.js", "../api/collections/[id]/close.js",
+    "../api/votes/[id]/purchases.js", "../api/votes/[id]/price.js",
+    "../api/votes/[id]/close.js", "../api/votes/[id]/ballots.js",
+    "../api/admin/wallet/[...path].js", "../api/admin/events/[...path].js"
+  ]) assert.match(readFileSync(new URL(file, import.meta.url), "utf8"), /fetch\\(BACKEND\\+path/);
 });
 
 test("authentication has one submit controller and opens the account after server confirmation", () => {
