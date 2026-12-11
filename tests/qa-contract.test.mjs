@@ -92,7 +92,10 @@ test("public routes include catalog, search, contact, help, organizers and legal
   for (const route of ["/evenements", "/recherche", "/contact", "/aide", "/organisateurs", "/conditions", "/confidentialite", "/mentions-legales"]) {
     assert.ok(pages.includes("'" + route + "'") || pages.includes('"' + route + '"'), "Missing route: " + route);
   }
-  assert.ok(vercel.rewrites.some(rule => rule.source === "/:path*"));
+  assert.ok(vercel.rewrites.some(rule => rule.source === "/evenements/:eventId"));
+  assert.ok(vercel.rewrites.some(rule => rule.source === "/reservation/:eventId"));
+  assert.ok(["/evenements", "/recherche", "/contact", "/aide", "/organisateurs", "/conditions", "/confidentialite", "/mentions-legales"].every(path => vercel.rewrites.some(rule => rule.source === path)));
+  assert.ok(vercel.rewrites.every(rule => !rule.source.includes(":path*")), "A global SPA rewrite must not swallow /api/* routes.");
 });
 
 test("malformed deep links are handled without decoding the pathname twice", () => {
