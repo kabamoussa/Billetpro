@@ -354,11 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function startEventCarousel(){if(eventCarouselTimer)clearInterval(eventCarouselTimer);const grid=$('#eventsGrid');if(!grid||grid.children.length<2||window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(max-width:900px), (pointer:coarse)').matches)return;eventCarouselTimer=setInterval(()=>{if(document.hidden||grid.matches(':hover'))return;const card=grid.querySelector('.event-card');if(!card)return;const step=card.getBoundingClientRect().width+18;const atEnd=grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-8;grid.scrollTo({left:atEnd?0:grid.scrollLeft+step,behavior:'smooth'});},9000);}
     // Charger le catalogue dès que les fonctions de rendu sont prêtes, avant les branchements secondaires de l'interface.
   loadEvents();
-  // Après une authentification réussie, rouvrir l’espace client après le rechargement.
-  if(new URLSearchParams(location.search).get('bp_open_account')==='1' && state.token){
-    history.replaceState({},'',location.pathname+location.hash);
-    setTimeout(()=>openAccount('orders'),0);
-  }
+
   function filterEvents(){const q=$('#searchInput').value.trim().toLocaleLowerCase('fr');const c=$('#categoryFilter').value.toLocaleLowerCase('fr');const list=state.events.filter(e=>(!q||`${e.title} ${e.description||''} ${e.venue||''}`.toLocaleLowerCase('fr').includes(q))&&(!c||String(e.category||'').toLocaleLowerCase('fr').includes(c)));renderEvents(list);}
   function setAuthMode(mode){
     state.authMode=mode;window.__billetProAuthMode=mode;
@@ -2489,121 +2485,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 </script>
 
 
-<script id="billetpro-independent-auth-controller">
-(function(){
- 'use strict';
-   const API=String(window.BILLETPRO_API_URL||'https://billetpro-backend-production.up.railway.app').replace(/\/$/,'');
- const $=id=>document.getElementById(id);
- let mode='login';
- const visible=(id,on)=>{const n=$(id);if(!n)return;n.classList.toggle('hidden',!on);n.hidden=!on;};
- const visibleField=(id,on)=>{const n=$(id);if(!n)return;const field=n.closest('.field')||n;field.classList.toggle('hidden',!on);field.hidden=!on;n.hidden=false;};
- const say=t=>{const n=$('authMessage');if(n)n.textContent=t||'';};
- function setMode(next){
-  mode=next;
-  const reg=mode==='register',verify=mode==='verify',forgot=mode==='forgot',reset=mode==='reset';
-  if($('authTitle'))$('authTitle').textContent=verify?'Vérifiez votre adresse e-mail.':reg?'Créez votre compte.':forgot?'Mot de passe oublié ?':reset?'Réinitialisez votre mot de passe.':'Connectez-vous.';
-  if($('authDescription'))$('authDescription').textContent=verify?'Saisissez le code à 6 chiffres envoyé par e-mail.':reg?'Inscrivez-vous pour réserver et retrouver vos billets.':forgot?'Saisissez votre adresse e-mail pour recevoir un code de réinitialisation.':reset?'Saisissez le code reçu et choisissez un nouveau mot de passe.':'Accédez à vos réservations et à vos billets.';
-  visible('nameField',reg);visible('verificationField',verify);visible('authResetCodeField',reset);visible('authNewPasswordField',reset);
-  visibleField('authPassword',reg||mode==='login');
-  if($('authPassword'))$('authPassword').minLength=reg?8:0;
-  visible('authForgotPassword',mode==='login');visible('authSwitch',mode==='login'||reg);
-  visible('authBack',forgot||reset);visible('authResendCode',verify);
-  if($('authName'))$('authName').required=reg;
-  if($('authPassword'))$('authPassword').required=reg||mode==='login';
-  if($('authVerificationCode'))$('authVerificationCode').required=verify;
-  if($('authResetCode'))$('authResetCode').required=reset;
-  if($('authNewPassword'))$('authNewPassword').required=reset;
-  if($('authEmail'))$('authEmail').readOnly=verify||reset;
-  if($('authSubmit'))$('authSubmit').innerHTML=(verify?'Valider mon adresse':reg?'Créer mon compte':forgot?'Envoyer le code':reset?'Réinitialiser le mot de passe':'Se connecter')+' →';
-  if($('authSwitch'))$('authSwitch').textContent=reg?'Vous avez déjà un compte ? Se connecter':'Pas encore de compte ? Créer un compte';
-  say('');
- }
- function open(modeName){
-  setMode(modeName==='register'?'register':'login');
-  const d=$('authDialog');if(!d)return;
-  if(!d.open){if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');}
- }
- function humanMessage(value,fallback){
-  if(typeof value==='string'&&value.trim())return value.trim();
-  if(typeof value==='number')return String(value);
-  if(Array.isArray(value)){const parts=value.map(item=>humanMessage(item,'')).filter(Boolean);return parts.join(' · ')||fallback;}
-  if(value&&typeof value==='object'){
-   for(const key of ['message','error','detail','details','description','title']){
-    const result=humanMessage(value[key],'');if(result)return result;
-   }
-  }
-  return fallback;
- }
- async function post(path,payload){
-  const r=await fetch(`${API}/api${path}`,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),cache:'no-store'});
-  const data=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(humanMessage(data.message,'')||humanMessage(data.error,'')||'Erreur serveur ('+r.status+').');
-  return data;
- }
- async function submit(e){
-  e.preventDefault();e.stopImmediatePropagation();
-  const btn=$('authSubmit'),email=($('authEmail')?.value||'').trim().toLowerCase();
-  if(!email){say('Saisissez votre adresse e-mail.');return;}
-  const password=$('authPassword')?.value||'';
-  if(btn){btn.disabled=true;}
-  say('Communication sécurisée avec BilletPro…');
-  try{
-   if(mode==='login'){
-    const d=await post('/auth/login',{email,password});
-    if(d.verificationRequired){setMode('verify');say(d.message||'Saisissez le code envoyé par e-mail.');return;}
-    if(!d.token||!d.user)throw new Error('Le serveur n’a pas confirmé la connexion.');
-    localStorage.setItem('bp_token',d.token);localStorage.setItem('bp_user',JSON.stringify(d.user));
-    say('Connexion réussie. Ouverture de votre espace…');window.location.assign('/?bp_open_account=1');return;
-   }
-   if(mode==='register'){
-    const d=await post('/auth/register',{name:($('authName')?.value||'').trim(),email,password});
-    setMode('verify');say(d.message||'Un code de validation a été envoyé par e-mail.');return;
-   }
-   if(mode==='verify'){
-    const d=await post('/auth/verify-email',{email,code:($('authVerificationCode')?.value||'').trim()});
-    if(!d.token||!d.user)throw new Error('Code reçu, mais la session n’a pas été confirmée.');
-    localStorage.setItem('bp_token',d.token);localStorage.setItem('bp_user',JSON.stringify(d.user));
-    say('Adresse validée. Ouverture de votre espace…');window.location.assign('/?bp_open_account=1');return;
-   }
-   if(mode==='forgot'){
-    const d=await post('/auth/forgot-password',{email});
-    setMode('reset');if($('authEmail'))$('authEmail').value=email;
-    say(d.message||'Si ce compte existe, un code de réinitialisation a été envoyé.');return;
-   }
-   if(mode==='reset'){
-    const d=await post('/auth/reset-password',{email,code:($('authResetCode')?.value||'').trim(),newPassword:$('authNewPassword')?.value||''});
-    setMode('login');if($('authEmail'))$('authEmail').value=email;if($('authPassword'))$('authPassword').value='';
-    say(d.message||'Mot de passe réinitialisé. Connectez-vous avec votre nouveau mot de passe.');return;
-   }
-  }catch(err){say(err.message||'Impossible de joindre le serveur.');}
-  finally{if(btn)btn.disabled=false;}
- }
- document.addEventListener('DOMContentLoaded',function(){
-  const form=$('authForm'),dialog=$('authDialog');if(!form||!dialog)return;
-  window.openBilletProAuth=open;
-  document.addEventListener('click',function(e){
-   const t=e.target.closest('#mobileHomeAuth,#loginOpen,#registerOpen,#authClose,#authSwitch,#authForgotPassword,#authBack,#authResendCode');
-   if(!t)return;
-   e.preventDefault();e.stopImmediatePropagation();
-   if(t.id==='authClose'){dialog.close();return;}
-   if(t.id==='authSwitch'){open(mode==='register'?'login':'register');return;}
-   if(t.id==='authForgotPassword'){setMode('forgot');return;}
-   if(t.id==='authBack'){setMode('login');return;}
-   if(t.id==='authResendCode'){
-    const b=t;b.disabled=true;
-    post('/auth/resend-verification',{email:($('authEmail')?.value||'').trim().toLowerCase()})
-     .then(d=>say(d.message||'Un nouveau code a été envoyé.'))
-     .catch(err=>say(err.message))
-     .finally(()=>b.disabled=false);
-    return;
-   }
-   open(t.id==='registerOpen'?'register':'login');
-  },true);
-  form.addEventListener('submit',submit,true);
-  setMode('login');
- });
-})();
-</script>
+
 
   <script src="/public-pages.js" defer></script>
 </body>
