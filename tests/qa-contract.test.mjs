@@ -50,8 +50,8 @@ test("frontend API calls use the same-origin Vercel proxy on previews and produc
     assert.match(nestedProxies[prefix], new RegExp('path\\.startsWith\\("/api/' + prefix + '/"\\)'));
   }
   for (const file of [
-    "../api/events/[id].js", "../api/events/[id]/image.js", "../api/orders/[id]/status.js",
-    "../api/collections/[id].js", "../api/votes/[id].js",
+    "../api/events/[id]/index.js", "../api/events/[id]/image.js", "../api/orders/[id]/status.js",
+    "../api/collections/[id]/index.js", "../api/votes/[id]/index.js",
     "../api/collections/[id]/contributions.js", "../api/collections/[id]/close.js",
     "../api/votes/[id]/purchases.js", "../api/votes/[id]/price.js",
     "../api/votes/[id]/close.js", "../api/votes/[id]/ballots.js",
