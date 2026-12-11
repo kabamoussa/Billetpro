@@ -149,6 +149,7 @@
   });
   document.addEventListener('submit',event=>{
     if(event.target&&event.target.id==='searchForm'){
+      event.preventDefault();
       const query=$('#searchInput')?.value.trim()||'',category=$('#categoryFilter')?.value||'';
       navigate('/recherche?q='+encodeURIComponent(query)+(category?'&category='+encodeURIComponent(category):''));
     }
