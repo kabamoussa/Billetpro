@@ -83,7 +83,8 @@ test("public routes include catalog, search, contact, help, organizers and legal
 
 test("malformed deep links are handled without decoding the pathname twice", () => {
   assert.match(pages, /const pathNow=\(\)=>location\.pathname\.replace/);
-  assert.match(pages, /try\{eventId=decodeURIComponent\(path\.split\('\/'\)\.pop\(\)\|\|''\);\}\\s*catch/);
+  assert.ok(pages.includes("try{eventId=decodeURIComponent(path.split('/').pop()||'');}"));
+  assert.ok(pages.includes("catch(_error){routePage.innerHTML=notFoundPage();return;}"));
   assert.match(pages, /if\(!eventId\)\{routePage\.innerHTML=notFoundPage\(\);return;\}/);
 });
 
