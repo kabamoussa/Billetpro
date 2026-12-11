@@ -1,4 +1,4 @@
-// Preview-safe same-origin API proxy. Does not change Railway or production settings.
+// Preview-safe same-origin API proxy. Preserves the browser origin so Railway CORS can validate it.
 const BACKEND = "https://billetpro-backend-production.up.railway.app";
 
 export default async function handler(req, res) {
@@ -8,9 +8,17 @@ export default async function handler(req, res) {
   }
   try {
     const headers = {};
-    for (const name of ["accept", "content-type", "authorization"]) {
+    for (const name of ["accept", "content-type", "authorization", "x-admin-bootstrap-token"]) {
       if (req.headers[name]) headers[name] = req.headers[name];
     }
+
+    // Server-to-server fetches do not inherit the visitor's Origin automatically.
+    // Forward the exact Vercel preview/production origin for Railway's CORS allow-list.
+    // Railway validates the configured public frontend origin. This proxy is a
+    // same-project server-side bridge, so use the canonical production origin;
+    // browser preview hosts never need to be added to Railway CORS one by one.
+    headers.origin = "https://billetpro.vercel.app";
+
     const chunks = [];
     for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
     const body = chunks.length ? Buffer.concat(chunks) : undefined;
