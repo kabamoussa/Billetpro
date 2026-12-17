@@ -562,7 +562,7 @@ function openEvent(id){const event=state.events.find(e=>e.id===id);if(!event)ret
       finally{edit.disabled=false;}
       return;
     }
-    const confirmed=window.confirm('Supprimer définitivement « '+event.title+' » ? Cette action est possible uniquement si aucune commande ni aucun billet n’est associé.');
+    const confirmed=window.confirm('Archiver « '+event.title+' » ? Il sera retiré du site public. Les billets, commandes et paiements existants seront conservés.');
     if(!confirmed)return;
     del.disabled=true;
     try{
