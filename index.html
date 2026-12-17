@@ -566,7 +566,7 @@ function openEvent(id){const event=state.events.find(e=>e.id===id);if(!event)ret
     if(!confirmed)return;
     del.disabled=true;
     try{
-      const result=await request('/api/organizer/events/'+encodeURIComponent(id),{method:'DELETE'});
+      const result=await request('/api/admin/events/'+encodeURIComponent(id),{method:'DELETE'});
       toast(result.message||"Événement supprimé.");
       await loadAdminDashboard();await loadEvents();
     }catch(err){toast(err.message||"Suppression impossible.");}
