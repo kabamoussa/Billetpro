@@ -168,10 +168,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #f2bd35;outline-offset:3p
       }
     };
   </script>
-  <script>window.BILLETPRO_API_URL = "https://billetpro-backend-production.up.railway.app";</script>
+  <script>window.BILLETPRO_API_URL = "https://billetpro-backend-testing-billetpro.up.railway.app";</script>
   <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const API = String(window.BILLETPRO_API_URL || 'https://billetpro-backend-production.up.railway.app').replace(/\/$/, '');
+  const API = String(window.BILLETPRO_API_URL || 'https://billetpro-backend-testing-billetpro.up.railway.app').replace(/\/$/, '');
   const $ = (s, root=document) => root.querySelector(s);
   const qsa = (s, root=document) => [...root.querySelectorAll(s)];
   const safeStoredUser = (() => { try { return JSON.parse(localStorage.getItem('bp_user') || 'null'); } catch (_) { localStorage.removeItem('bp_user'); return null; } })();
@@ -1851,7 +1851,7 @@ button,a,input,select,textarea{ -webkit-tap-highlight-color:transparent; }
 </style>
 <script id="billetpro-collections-client">
 document.addEventListener('DOMContentLoaded',()=>{
- const API=String(window.BILLETPRO_API_URL||'https://billetpro-backend-production.up.railway.app').replace(/\/$/,'');
+ const API=String(window.BILLETPRO_API_URL||'https://billetpro-backend-testing-billetpro.up.railway.app').replace(/\/$/,'');
  const $=s=>document.querySelector(s);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const money=n=>Number(n||0).toLocaleString('fr-FR')+' GNF';
