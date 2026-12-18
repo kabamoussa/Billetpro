@@ -5,7 +5,12 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.webkit.CookieManager
 import android.webkit.GeolocationPermissions
 import android.webkit.PermissionRequest
@@ -18,12 +23,49 @@ class MainActivity : Activity() {
     private lateinit var webView: WebView
     private var pendingWebPermission: PermissionRequest? = null
     private val cameraRequestCode = 4102
+    private val homeUrl = "https://billetpro.vercel.app"
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.rgb(11, 27, 61))
+        }
+        val toolbar = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), 0, dp(16), 0)
+            setBackgroundColor(Color.rgb(11, 27, 61))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, dp(52)
+            )
+        }
+        val backButton = TextView(this).apply {
+            text = "‹"
+            textSize = 36f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            contentDescription = "Retour au menu principal"
+            minWidth = dp(48)
+            setOnClickListener { webView.loadUrl(homeUrl) }
+        }
+        val title = TextView(this).apply {
+            text = "BilletPro"
+            textSize = 18f
+            setTextColor(Color.WHITE)
+            setPadding(dp(12), 0, 0, 0)
+        }
+        toolbar.addView(backButton)
+        toolbar.addView(title)
+        root.addView(toolbar)
+
         webView = WebView(this)
-        setContentView(webView)
+        root.addView(webView, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+        ))
+        setContentView(root)
 
         CookieManager.getInstance().setAcceptCookie(true)
         CookieManager.getInstance().setAcceptThirdPartyCookies(webView, false)
@@ -73,9 +115,11 @@ class MainActivity : Activity() {
             }
         }
 
-        if (savedInstanceState == null) webView.loadUrl("https://billetpro.vercel.app")
+        if (savedInstanceState == null) webView.loadUrl(homeUrl)
         else webView.restoreState(savedInstanceState)
     }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
@@ -95,7 +139,7 @@ class MainActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
-        if (webView.canGoBack()) webView.goBack() else super.onBackPressed()
+        if (webView.canGoBack()) webView.goBack() else webView.loadUrl(homeUrl)
     }
 
     override fun onDestroy() {
