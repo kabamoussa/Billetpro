@@ -10,6 +10,7 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.TextView
 import android.webkit.CookieManager
 import android.webkit.GeolocationPermissions
@@ -51,13 +52,19 @@ class MainActivity : Activity() {
             minWidth = dp(48)
             setOnClickListener { webView.loadUrl(homeUrl) }
         }
+        val brandMark = ImageView(this).apply {
+            setImageResource(R.drawable.billetpro_mark)
+            contentDescription = "Logo BilletPro"
+            scaleType = ImageView.ScaleType.FIT_CENTER
+        }
+        toolbar.addView(backButton)
+        toolbar.addView(brandMark, LinearLayout.LayoutParams(dp(34), dp(34)))
         val title = TextView(this).apply {
             text = "BilletPro"
             textSize = 18f
-            setTextColor(Color.WHITE)
-            setPadding(dp(12), 0, 0, 0)
+            setTextColor(Color.rgb(246, 215, 122))
+            setPadding(dp(10), 0, 0, 0)
         }
-        toolbar.addView(backButton)
         toolbar.addView(title)
         root.addView(toolbar)
 
