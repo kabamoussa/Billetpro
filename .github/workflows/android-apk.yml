@@ -36,7 +36,8 @@ jobs:
       - name: Restore official production logo
         run: |
           mkdir -p app/src/main/res/drawable-nodpi
-          base64 --decode app/src/main/launcher-assets/billetpro-production-logo.png.b64 > app/src/main/res/drawable-nodpi/billetpro_launcher.png
+          base64 -d app/src/main/launcher-assets/billetpro-production-logo.png.b64 > app/src/main/res/drawable-nodpi/billetpro_launcher.png
+          test -s app/src/main/res/drawable-nodpi/billetpro_launcher.png
           file app/src/main/res/drawable-nodpi/billetpro_launcher.png
 
       - name: Install Gradle
