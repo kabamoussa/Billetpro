@@ -33,6 +33,12 @@ jobs:
           cmdline-tools-version: '12266719'
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
+      - name: Restore official production logo
+        run: |
+          mkdir -p app/src/main/res/drawable-nodpi
+          base64 --decode app/src/main/launcher-assets/billetpro-production-logo.png.b64 > app/src/main/res/drawable-nodpi/billetpro_launcher.png
+          file app/src/main/res/drawable-nodpi/billetpro_launcher.png
+
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
