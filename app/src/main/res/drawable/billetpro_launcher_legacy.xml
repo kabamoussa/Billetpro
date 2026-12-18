@@ -1,0 +1,4 @@
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/billetpro_launcher"
+    android:gravity="center"
+    android:filter="true" />
