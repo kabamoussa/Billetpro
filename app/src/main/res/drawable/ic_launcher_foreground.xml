@@ -1,5 +1,1 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:fillColor="#FFC21A" android:pathData="M22,29 L86,29 L86,42 C80,42 77,46 77,52 C77,58 80,62 86,62 L86,79 L22,79 L22,62 C28,62 31,58 31,52 C31,46 28,42 22,42 Z"/>
-    <path android:fillColor="#0B1B3D" android:pathData="M44,43 L44,48 L62,48 L62,41 L76,54 L62,67 L62,60 L44,60 Z"/>
-    <path android:fillColor="#0B1B3D" android:pathData="M76,43 L79,43 L79,62 L76,62 Z M82,43 L85,43 L85,62 L82,62 Z"/>
-</vector>
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android" android:src="@drawable/billetpro_full_logo" android:gravity="center" />
