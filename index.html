@@ -4,7 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover" />
   <meta name="theme-color" content="#080d18" />
-  <meta name="description" content="BilletPro — découvrez les événements, réservez vos places et retrouvez vos billets au même endroit." />
+  <meta name="description" content="BilletPro : découvrez les événements en Guinée, réservez vos places en ligne et recevez vos billets sécurisés avec QR code." />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://billetpro.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BilletPro" />
+  <meta property="og:title" content="BilletPro — Vos événements, vos billets" />
+  <meta property="og:description" content="Découvrez les événements, réservez vos places et retrouvez vos billets sécurisés au même endroit." />
+  <meta property="og:url" content="https://billetpro.vercel.app/" />
+  <meta property="og:image" content="https://billetpro.vercel.app/og-billetpro.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BilletPro — Vos événements, vos billets" />
+  <meta name="twitter:description" content="Découvrez les événements et réservez vos places en ligne." />
+  <meta name="twitter:image" content="https://billetpro.vercel.app/og-billetpro.svg" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.svg" />
   <title>BilletPro — Vos événements, vos billets</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -743,7 +757,49 @@ $('#adminChapchapTest').addEventListener('click',async()=>{const btn=$('#adminCh
       const event=ticket.event||{},order=ticket.order||{};
       const w=window.open('','_blank');if(!w)throw new Error('Autorisez les fenêtres pop-up pour télécharger le billet.');
       const certified=event.isVerified?'<div class="cert">✓ CERTIFIÉ</div>':'';
-      w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Billet BilletPro</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f2f5fa;color:#101a2d;padding:28px}.ticket{max-width:620px;margin:20px auto;background:#fff;border:1px solid #dce4ef;border-radius:20px;padding:30px;text-align:center}.brand{font-weight:900;letter-spacing:2px;color:#0f1b33;font-size:22px}.event{font-size:25px;font-weight:800;margin:24px 0 8px}.cert{display:inline-block;margin:12px auto;background:#0878f9;color:#fff;border:2px solid #fff;border-radius:30px;padding:10px 16px;font-weight:900;font-size:12px}.meta{color:#586579;line-height:1.8}.qr{width:210px;height:210px;object-fit:contain;margin:18px auto}.code{font-family:monospace;font-size:18px;font-weight:800;letter-spacing:1px;overflow-wrap:anywhere}.note{font-size:12px;color:#6b7280;margin-top:20px}.print{margin:16px;padding:12px 24px;background:#0f1b33;color:#fff;border:0;border-radius:8px;font-weight:700}@media print{body{background:#fff;padding:0}.ticket{border:1px solid #bbb;box-shadow:none}.print{display:none}}</style>\n<style id="billetpro-mobile-ticket-layout-v2">\n/* Cartes Mes billets : QR visible, code lisible et aucune fuite horizontale */\n#mobileTicketsScreen,#mobileTicketsList{min-width:0;width:100%;max-width:100%;box-sizing:border-box}\n.mobile-ticket{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:14px;padding:16px;margin:12px 0;border:1px solid #e3e8ef;border-radius:20px;background:#fff}\n.mobile-ticket-info{min-width:0;max-width:100%}\n.mobile-ticket-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}\n.mobile-ticket-heading strong{min-width:0;overflow-wrap:anywhere;font-size:16px;line-height:1.35;color:#101a2d}\n.mobile-ticket-certified{margin:0!important;flex:0 0 auto}\n.mobile-ticket-status{display:inline-flex;margin-top:10px;padding:5px 10px;border-radius:20px;background:#eef3f8;color:#42536a;font-size:11px;font-weight:800;text-transform:uppercase}\n.mobile-ticket-code{display:flex;flex-direction:column;gap:5px;margin-top:10px;min-width:0}\n.mobile-ticket-code span{font-size:11px;color:#778294;font-weight:600}\n.mobile-ticket-code strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.5;letter-spacing:.1px;color:#344054;overflow-wrap:anywhere;word-break:break-word}\n.mobile-ticket-download{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:14px;padding:11px 12px!important;white-space:normal;line-height:1.35}\n.ticket-qr-wrap{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}\n.ticket-qr{box-sizing:border-box;width:116px;height:116px;max-width:100%;display:grid;place-items:center;padding:4px;border:1px solid #edf0f4;border-radius:12px;background:#fff;overflow:hidden}\n.ticket-qr canvas,.ticket-qr img{display:block;width:100%!important;height:auto!important;max-width:108px!important;object-fit:contain}\n.ticket-qr-wrap>span{font-size:9px;line-height:1.3;text-align:center;color:#7a8492}\n@media(max-width:420px){.mobile-ticket{grid-template-columns:minmax(0,1fr) 108px;gap:8px;padding:12px}.ticket-qr{width:100px;height:100px}.ticket-qr canvas,.ticket-qr img{max-width:92px!important}.mobile-ticket-download{font-size:11px}}\n@media(min-width:651px){.mobile-ticket{grid-template-columns:minmax(0,1fr) 140px;max-width:760px}.ticket-qr{width:124px;height:124px}}\n</style>\n\n\n\n</head><body><main class="ticket"><div class="brand">BILLETPRO</div><div class="event">'+esc(event.title||'Événement')+'</div>'+certified+'<div class="meta">'+esc(date(event.eventDate))+'<br>'+esc(event.venue||'Lieu à confirmer')+'<br>Statut : '+esc(ticket.status||'Billet')+'</div><img class="qr" src="'+qr+'" alt="QR code du billet"><div class="code">'+esc(ticket.code)+'</div><div class="meta">Commande : '+esc(order.id||'—')+'</div><p class="note">Présentez ce QR code à l’entrée. Un billet ne peut être validé qu’une seule fois.</p><button class="print" onclick="window.print()">Imprimer / Enregistrer en PDF</button></main></body></html>');
+      w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Billet BilletPro</title><style>*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#f2f5fa;color:#101a2d;padding:28px}.ticket{max-width:620px;margin:20px auto;background:#fff;border:1px solid #dce4ef;border-radius:20px;padding:30px;text-align:center}.brand{font-weight:900;letter-spacing:2px;color:#0f1b33;font-size:22px}.event{font-size:25px;font-weight:800;margin:24px 0 8px}.cert{display:inline-block;margin:12px auto;background:#0878f9;color:#fff;border:2px solid #fff;border-radius:30px;padding:10px 16px;font-weight:900;font-size:12px}.meta{color:#586579;line-height:1.8}.qr{width:210px;height:210px;object-fit:contain;margin:18px auto}.code{font-family:monospace;font-size:18px;font-weight:800;letter-spacing:1px;overflow-wrap:anywhere}.note{font-size:12px;color:#6b7280;margin-top:20px}.print{margin:16px;padding:12px 24px;background:#0f1b33;color:#fff;border:0;border-radius:8px;font-weight:700}@media print{body{background:#fff;padding:0}.ticket{border:1px solid #bbb;box-shadow:none}.print{display:none}}</style>\n<style id="billetpro-mobile-ticket-layout-v2">\n/* Cartes Mes billets : QR visible, code lisible et aucune fuite horizontale */\n#mobileTicketsScreen,#mobileTicketsList{min-width:0;width:100%;max-width:100%;box-sizing:border-box}\n.mobile-ticket{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 128px;align-items:center;gap:14px;padding:16px;margin:12px 0;border:1px solid #e3e8ef;border-radius:20px;background:#fff}\n.mobile-ticket-info{min-width:0;max-width:100%}\n.mobile-ticket-heading{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}\n.mobile-ticket-heading strong{min-width:0;overflow-wrap:anywhere;font-size:16px;line-height:1.35;color:#101a2d}\n.mobile-ticket-certified{margin:0!important;flex:0 0 auto}\n.mobile-ticket-status{display:inline-flex;margin-top:10px;padding:5px 10px;border-radius:20px;background:#eef3f8;color:#42536a;font-size:11px;font-weight:800;text-transform:uppercase}\n.mobile-ticket-code{display:flex;flex-direction:column;gap:5px;margin-top:10px;min-width:0}\n.mobile-ticket-code span{font-size:11px;color:#778294;font-weight:600}\n.mobile-ticket-code strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.5;letter-spacing:.1px;color:#344054;overflow-wrap:anywhere;word-break:break-word}\n.mobile-ticket-download{display:block;width:100%;max-width:100%;box-sizing:border-box;margin-top:14px;padding:11px 12px!important;white-space:normal;line-height:1.35}\n.ticket-qr-wrap{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}\n.ticket-qr{box-sizing:border-box;width:116px;height:116px;max-width:100%;display:grid;place-items:center;padding:4px;border:1px solid #edf0f4;border-radius:12px;background:#fff;overflow:hidden}\n.ticket-qr canvas,.ticket-qr img{display:block;width:100%!important;height:auto!important;max-width:108px!important;object-fit:contain}\n.ticket-qr-wrap>span{font-size:9px;line-height:1.3;text-align:center;color:#7a8492}\n@media(max-width:420px){.mobile-ticket{grid-template-columns:minmax(0,1fr) 108px;gap:8px;padding:12px}.ticket-qr{width:100px;height:100px}.ticket-qr canvas,.ticket-qr img{max-width:92px!important}.mobile-ticket-download{font-size:11px}}\n@media(min-width:651px){.mobile-ticket{grid-template-columns:minmax(0,1fr) 140px;max-width:760px}.ticket-qr{width:124px;height:124px}}\n</style>\n\n\n\n</head><body><main class="ticket"><div class="brand">BILLETPRO</div><div class="event">'+esc(event.title||'Événement')+'</div>'+certified+'<div class="meta">'+esc(date(event.eventDate))+'<br>'+esc(event.venue||'Lieu à confirmer')+'<br>Statut : '+esc(ticket.status||'Billet')+'</div><img class="qr" src="'+qr+'" alt="QR code du billet"><div class="code">'+esc(ticket.code)+'</div><div class="meta">Commande : '+esc(order.id||'—')+'</div><p class="note">Présentez ce QR code à l’entrée. Un billet ne peut être validé qu’une seule fois.</p><button class="print" onclick="window.print()">Imprimer / Enregistrer en PDF</button></main>
+<style id="billetpro-privacy-ui">
+#bp-cookie-banner{position:fixed;z-index:99999;left:16px;right:16px;bottom:16px;max-width:760px;margin:auto;padding:18px 20px;background:#101b30;color:#f7f8fb;border:1px solid #d6b45f;border-radius:14px;box-shadow:0 18px 55px #0005;font:14px/1.55 'DM Sans',Arial,sans-serif}
+#bp-cookie-banner p{margin:6px 0 12px;color:#d1d8e4;font-size:12px}
+#bp-cookie-banner a{color:#ead9ad;text-decoration:underline}
+.bp-cookie-actions{display:flex;gap:9px;flex-wrap:wrap}
+.bp-cookie-actions button{border:1px solid #d6b45f;border-radius:7px;padding:10px 14px;font-weight:700;cursor:pointer}
+.bp-cookie-accept{background:#d6b45f;color:#101b30}.bp-cookie-reject{background:transparent;color:#fff}
+.bp-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+@media(max-width:520px){#bp-cookie-banner{left:10px;right:10px;bottom:10px;padding:15px}.bp-cookie-actions button{flex:1}}
+</style>
+<script id="billetpro-privacy-and-antispam">
+(function(){
+  var key='billetpro_cookie_choice_v1';
+  function addCookieBanner(){
+    try{if(localStorage.getItem(key))return;}catch(e){}
+    if(document.getElementById('bp-cookie-banner'))return;
+    var box=document.createElement('section');box.id='bp-cookie-banner';box.setAttribute('role','dialog');box.setAttribute('aria-label','Choix des cookies');
+    box.innerHTML='<strong>Votre confidentialité compte</strong><p>BilletPro utilise les stockages nécessaires au fonctionnement du service. Aucun cookie publicitaire ou outil de mesure non essentiel ne sera activé par ce bandeau. Consultez notre <a href="/confidentialite.html">politique de confidentialité</a>.</p><div class="bp-cookie-actions"><button type="button" class="bp-cookie-accept">Accepter</button><button type="button" class="bp-cookie-reject">Refuser les cookies non essentiels</button></div>';
+    function save(choice){try{localStorage.setItem(key,choice);}catch(e){}box.remove();}
+    box.querySelector('.bp-cookie-accept').addEventListener('click',function(){save('accepted');});
+    box.querySelector('.bp-cookie-reject').addEventListener('click',function(){save('rejected');});
+    document.body.appendChild(box);
+  }
+  function protectForm(form){
+    if(form.dataset.bpProtected)return;form.dataset.bpProtected='1';
+    var wrap=document.createElement('div');wrap.className='bp-honeypot';wrap.setAttribute('aria-hidden','true');
+    var input=document.createElement('input');input.type='text';input.name='website_url';input.tabIndex=-1;input.autocomplete='off';input.setAttribute('aria-label','Ne pas remplir');
+    wrap.appendChild(input);form.appendChild(wrap);
+  }
+  function scanForms(){document.querySelectorAll('form').forEach(protectForm);}
+  document.addEventListener('DOMContentLoaded',function(){addCookieBanner();scanForms();});
+  if(document.readyState!=='loading'){addCookieBanner();scanForms();}
+  document.addEventListener('submit',function(event){
+    var form=event.target;if(!(form instanceof HTMLFormElement))return;
+    var trap=form.querySelector('input[name="website_url"]');
+    if(trap&&trap.value.trim()){event.preventDefault();event.stopImmediatePropagation();}
+  },true);
+  if(window.MutationObserver){new MutationObserver(scanForms).observe(document.documentElement,{childList:true,subtree:true});}
+})();
+</script>
+
+</body></html>');
       w.document.close();w.focus();
     }catch(err){toast(err.message||'Téléchargement du billet impossible.');}
   }
